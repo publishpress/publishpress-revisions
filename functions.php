@@ -227,6 +227,7 @@ function revisionary_copy_postmeta($from_post, $to_post_id, $args = []) {
     );
 
     $copy_values = [];
+    $unsafe_meta_keys = [];
     foreach ($meta_keys as $meta_key) {
         if ($empty_target_only && in_array($meta_key, (array) $target_meta_keys, true)) {
             continue;
@@ -245,6 +246,16 @@ function revisionary_copy_postmeta($from_post, $to_post_id, $args = []) {
             }
         }
         if (!rvy_revision_metadata_values_are_safe($copy_values[$meta_key])) {
+            if (!empty($args['skip_unsafe_meta'])) {
+                unset($copy_values[$meta_key]);
+                $unsafe_meta_keys[] = $meta_key;
+                if (empty($args['validate_only']) && defined('WP_DEBUG') && WP_DEBUG) {
+                    // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Log the key only, never its value.
+                    error_log(sprintf('PublishPress Revisions: skipped unsafe metadata key %s from post %d.', wp_json_encode($meta_key), $from_post->ID));
+                }
+                continue;
+            }
+
             if (empty($args['validate_only'])) {
                 do_action('revisionary_post_copy_postmeta', $from_post, $to_post_id, $args);
             }
@@ -254,6 +265,9 @@ function revisionary_copy_postmeta($from_post, $to_post_id, $args = []) {
     if (!empty($args['validate_only'])) {
         return true;
     }
+    $meta_keys = array_diff($meta_keys, $unsafe_meta_keys);
+    $skip_meta_keys = array_merge($skip_meta_keys, $unsafe_meta_keys);
+
     // Copy the validated snapshot, without re-reading values during writes.
     foreach ( $meta_keys as $meta_key ) {
         if ($empty_target_only && !empty($target_meta_keys) && is_array($target_meta_keys)) {
@@ -297,6 +311,13 @@ function revisionary_copy_postmeta($from_post, $to_post_id, $args = []) {
         
         foreach($delete_meta_keys as $meta_key) {
             if (in_array($meta_key, $deletable_keys, true) || !empty($args['apply_deletions']) || defined('PP_REVISIONS_APPLY_POSTMETA_DELETION')) {
+                // A key skipped during creation is absent from the revision. Keep its live value.
+                if (('revision' === $from_post->post_type || rvy_in_revision_workflow($from_post))
+                    && !rvy_revision_metadata_values_are_safe((array) get_post_custom_values($meta_key, $to_post_id))
+                ) {
+                    continue;
+                }
+
                 // delete_post_meta() redirects native revisions to the live post.
                 delete_metadata('post', $to_post_id, $meta_key);
             }
