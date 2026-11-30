@@ -548,9 +548,36 @@ function rvy_configuration_late_init() {
 /** Native custom-type role additions, shared with callers that must review proposed grants. */
 function rvy_custom_type_rolecaps($post_type, $type_obj, $listing_only = false) {
     $cap = $type_obj->cap;
-    $caps = $listing_only ? [] : array_fill_keys([$cap->read_private_posts, $cap->edit_posts, $cap->edit_others_posts, "delete_{$post_type}s"], true);
+    $caps = [];
+
+    // Only derive role grants from names scoped to this actual post type.
+    // Registered capability aliases can also be used for unrelated privileges.
+    $plural = "{$post_type}s";
+    $protected = [
+        'edit_posts', 'edit_pages', 'edit_users', 'edit_files', 'edit_plugins', 'edit_themes',
+        'edit_theme_options', 'delete_posts', 'delete_pages', 'delete_users', 'delete_plugins',
+        'delete_themes', 'delete_sites', 'delete_site',
+    ];
+
+    if (!$listing_only) {
+        foreach (['read_private_posts', 'edit_posts', 'edit_others_posts'] as $property) {
+            $expected = substr($property, 0, -strlen('posts')) . $plural;
+            if (($cap->$property ?? null) === $expected && !in_array($expected, $protected, true)) {
+                $caps[$expected] = true;
+            }
+        }
+
+        $delete_cap = "delete_{$plural}";
+        if (!in_array($delete_cap, $protected, true)) {
+            $caps[$delete_cap] = true;
+        }
+    }
+
     foreach (['edit_published_posts', 'edit_private_posts'] as $property) {
-        if (!empty($cap->$property)) { $caps[str_replace('edit_', 'list_', $cap->$property)] = true; }
+        $expected = substr($property, 0, -strlen('posts')) . $plural;
+        if (($cap->$property ?? null) === $expected) {
+            $caps['list_' . substr($expected, strlen('edit_'))] = true;
+        }
     }
     return $caps;
 }
