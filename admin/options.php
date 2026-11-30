@@ -2458,7 +2458,7 @@ if (!empty($this->form_options[$tab][$section])) :?>
 			<h2><?php esc_html_e('WPML Translation Management', 'revisionary') ?></h2>
 			<p>
 			<?php
-			$url = admin_url('admin.php?page=revisionary-settings&rvy_wpml_sync_needs_update=1');
+			$url = wp_nonce_url(admin_url('admin.php?page=revisionary-settings&rvy_wpml_sync_needs_update=1'), 'wpml-sync-update');
 			?>
 			<a href="<?php echo esc_url($url);?>"><?php esc_html_e('Sync "Needs Update" flags', 'revisionary');?></a>
 
