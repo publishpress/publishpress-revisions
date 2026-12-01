@@ -184,7 +184,8 @@ class RevisionCreation {
 		$data['post_name'] = wp_unique_post_slug($base_post->post_name, $post_id, $post_status, $base_post->post_type, $base_post->post_parent);
 
         $skip_meta_keys = is_array($enabled_fields) ? array_keys(array_filter($enabled_fields, static function ($value) { return !$value; })) : [];
-        $meta_check = revisionary_copy_postmeta($post_id, 0, ['skip_meta_keys' => $skip_meta_keys, 'validate_only' => true]);
+        $skip_unsafe_meta = !empty($args['force_revision_copy']) && rvy_is_revision_status($data['post_mime_type'] ?? '');
+        $meta_check = revisionary_copy_postmeta($post_id, 0, compact('skip_meta_keys', 'skip_unsafe_meta') + ['validate_only' => true]);
         if (is_wp_error($meta_check)) { return $meta_check; }
 
 		do_action( 'revisionary_pre_copy_post', $post_id, $data );
@@ -240,7 +241,8 @@ class RevisionCreation {
 			$skip_meta_keys = [];
 		}
 
-		$meta_result = revisionary_copy_postmeta($post_id, $copy_id, compact('skip_meta_keys'));
+		$skip_unsafe_meta = $skip_unsafe_meta && rvy_in_revision_workflow($copy_id);
+		$meta_result = revisionary_copy_postmeta($post_id, $copy_id, compact('skip_meta_keys', 'skip_unsafe_meta'));
 
     if (is_wp_error($meta_result)) {
         wp_delete_post($copy_id, true);
@@ -475,15 +477,16 @@ class RevisionCreation {
 
 		do_action( 'revisionary_pre_insert_revision', $main_post_id, $data );
 
-        // Reject unsupported source fields before creating a partial revision.
+        // Validate the sources before insertion. Unsupported keys are omitted from the working copy.
         $meta_post = !empty($args['meta_post_id']) ? get_post($args['meta_post_id']) : null;
         $meta_source = $meta_post && !empty($meta_post->post_type)
             && apply_filters('revisionary_use_autodraft_meta', true, $data) ? (int) $args['meta_post_id'] : $main_post_id;
-        $meta_check = revisionary_copy_postmeta($meta_source, 0, ['validate_only' => true]);
+        $meta_check = revisionary_copy_postmeta($meta_source, 0, ['validate_only' => true, 'skip_unsafe_meta' => true]);
         if (is_wp_error($meta_check)) { return $meta_check; }
         if ($meta_source !== $main_post_id) {
             $meta_check = revisionary_copy_postmeta($main_post_id, 0, [
                 'validate_only' => true,
+                'skip_unsafe_meta' => true,
                 // Autosave fields supersede these parent fields.
                 'skip_meta_keys' => (array) get_post_custom_keys($meta_source),
             ]);
@@ -545,17 +548,17 @@ class RevisionCreation {
 
 		if ($meta_source !== $main_post_id) {
 			revisionary_copy_terms($meta_source, $revision_id);
-			$meta_result = revisionary_copy_postmeta($meta_source, $revision_id);
+			$meta_result = revisionary_copy_postmeta($meta_source, $revision_id, ['skip_unsafe_meta' => true]);
 
 			// For taxonomies and meta keys not stored for the autosave, use published copies
 			revisionary_copy_terms($main_post_id, $revision_id, ['empty_target_only' => true]);
 			if (!is_wp_error($meta_result)) {
-                $meta_result = revisionary_copy_postmeta($main_post_id, $revision_id, ['empty_target_only' => true]);
+                $meta_result = revisionary_copy_postmeta($main_post_id, $revision_id, ['empty_target_only' => true, 'skip_unsafe_meta' => true]);
             }
 		} else {
 			// If term selections are not posted for revision, store current published terms
 			revisionary_copy_terms($main_post_id, $revision_id);
-			$meta_result = revisionary_copy_postmeta($main_post_id, $revision_id);
+			$meta_result = revisionary_copy_postmeta($main_post_id, $revision_id, ['skip_unsafe_meta' => true]);
 		}
 
         if (is_wp_error($meta_result)) {
