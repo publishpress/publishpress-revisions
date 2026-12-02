@@ -1348,7 +1348,11 @@ class Revisionary
 
 			$filter_args = [];
 
-			if ($can_approve = current_user_can('edit_post', $post_id)) {  // require basic editing capabilties for revision ID
+			// Content administrators bypass the optional role-specific approval
+			// capability, matching the approval action handlers.
+			$can_approve = is_content_administrator_rvy();
+
+			if (!$can_approve && current_user_can('edit_post', $post_id)) {  // require basic editing capabilties for revision ID
 				$main_post_id = rvy_post_id($post_id);
 
 				// Normally, it does not make sense to allow direct post editing but not revision approval, so don't comp the settings UI with that option.
