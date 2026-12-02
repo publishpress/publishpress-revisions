@@ -756,7 +756,7 @@ function revisionary_count_revisions($post_id, $args = []) {
 	$ignore_revisions = array_map('intval', $ignore_revisions);
 	$ignore_clause = ($ignore_revisions) ? ' AND ID NOT IN (' . implode(', ', array_fill(0, count($ignore_revisions), '%d')) . ')' : '';
 
-	if (defined('REVISIONARY_LIMIT_IGNORE_UNSUBMITTED')) {
+	if (defined('REVISIONARY_LIMIT_IGNORE_UNSUBMITTED') || !empty($args['submitted_only'])) {
 		$ignore_clause .= " AND post_mime_type != 'draft-revision'";
 	}
 
@@ -821,20 +821,14 @@ function rvy_post_revision_blocked($post, $args = []) {
 
 	$post_id = (is_scalar($post)) ? $post : $post->ID;
 
-	if ($limit_per_post = rvy_get_option('revision_limit_per_post')) {
-		if (rvy_get_post_meta($post_id, '_rvy_has_revisions')) {
-			if ('submitted' === $limit_per_post) {
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-				if (!$wpdb->get_var(
-					$wpdb->prepare(
-						"SELECT COUNT(r.ID) FROM $wpdb->posts r INNER JOIN $wpdb->posts p ON r.comment_count = p.ID WHERE p.ID = %d AND r.post_status NOT IN ('draft', 'draft-revision')",
-						$post_id
-					)
-				)) {
-					return false;
-				}
-			}
-			
+	if (($limit_per_post = rvy_get_option('revision_limit_per_post')) && rvy_get_post_meta($post_id, '_rvy_has_revisions')) {
+		$num_revisions = revisionary_count_revisions($post_id);
+
+		if (0 === (int) $num_revisions && null !== $num_revisions) {
+			rvy_delete_post_meta($post_id, '_rvy_has_revisions');
+			// The flag may exist only in a persistent metadata cache.
+			wp_cache_delete($post_id, 'post_meta');
+		} elseif ('submitted' !== $limit_per_post || revisionary_count_revisions($post_id, ['submitted_only' => true])) {
 			return [
 				'code' => 'blocked_revision_limit',
 				'description' => esc_html__('The post already has a revision in process.', 'revisionary')
@@ -901,27 +895,12 @@ function revisionary_refresh_revision_flags($published_post_id = 0, $args = []) 
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 	$arr_have_revisions = $wpdb->get_col($wpdb->prepare($query, $query_args));
 
-	$have_revisions = array_map('intval', array_unique($arr_have_revisions));
-
-	if ($have_revisions) {
-		$have_revision_placeholders = implode(', ', array_fill(0, count($have_revisions), '%d'));
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$ids = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT meta_id FROM $wpdb->postmeta WHERE meta_key = '_rvy_has_revisions' AND post_id NOT IN ($have_revision_placeholders)",  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Placeholders are generated from the value count.
-				$have_revisions
-			)
-		);
-	} else {
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$ids = $wpdb->get_col("SELECT meta_id FROM $wpdb->postmeta WHERE meta_key = '_rvy_has_revisions'");
+	// A failed lookup must not clear flags.
+	if ($wpdb->last_error) {
+		return;
 	}
 
-	if ($ids) {
-		foreach ($ids as $post_id) {
-			rvy_delete_post_meta($post_id, '_rvy_has_revisions');
-		}
-	}
+	$arr_have_revisions = array_unique($arr_have_revisions);
 
 	$query = "SELECT post_id FROM $wpdb->postmeta WHERE meta_key = '_rvy_has_revisions'";
 
@@ -939,7 +918,7 @@ function revisionary_refresh_revision_flags($published_post_id = 0, $args = []) 
 	}
 
 	if ($posts_invalid_flag = array_diff($have_flag_ids, $arr_have_revisions)) {
-		foreach($posts_missing_flag as $post_id) {
+		foreach($posts_invalid_flag as $post_id) {
 			rvy_delete_post_meta($post_id, '_rvy_has_revisions');
 		}
 	}
