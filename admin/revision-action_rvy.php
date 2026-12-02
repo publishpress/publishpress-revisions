@@ -594,7 +594,7 @@ function rvy_revision_approve($revision_id = 0, $args = []) {
 				$message .= esc_html__( 'View it online: ', 'revisionary' ) . $published_url . "\r\n";	
 			}
 			
-			if ( $db_action && rvy_get_option( 'rev_approval_notify_author' ) ) {
+			if ( $db_action && rvy_get_option( 'rev_approval_notify_author' ) && rvy_get_option('legacy_notifications') ) {
 				if (function_exists('get_multiple_authors')) {
 					$authors = get_multiple_authors($post);
 				} else {
