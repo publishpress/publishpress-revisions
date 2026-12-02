@@ -183,6 +183,7 @@ function rvy_default_options() {
         'builder_compare_external_requests' => 1,
         'divi4_revisor_backend_workaround' => 0,
 		'rvy_compare_other_internal_fields' => 1,
+		'revision_excluded_terms' => [],
 	);
 
 	return $def;

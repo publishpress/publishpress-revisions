@@ -65,6 +65,10 @@ class Revisionary_Submittee {
 	
     /** Sanitize one unslashed native setting independently of form transport. */
     public function sanitizeSettingValue($name, $value) {
+      if ('revision_excluded_terms' === $name) {
+          return rvy_sanitize_excluded_terms($value);
+      }
+
       $post_type_options = ['enabled_post_types', 'enabled_post_types_archive', 'enabled_post_types_copy'];
       
       if (is_array($value)) {
