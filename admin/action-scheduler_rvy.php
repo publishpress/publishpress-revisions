@@ -66,8 +66,9 @@ function rvy_legacy_scheduled_revision_ids() {
 
 function rvy_scheduled_revision_migration_ui() {
 	if ( ! is_content_administrator_rvy() || ! function_exists( 'as_schedule_single_action' ) ) return;
-	if ( ! rvy_legacy_scheduled_revision_ids() ) return;
-	$count = array_sum( array_map( 'count', rvy_scheduled_revision_cron_events() ) );
+	$revision_ids = rvy_legacy_scheduled_revision_ids();
+	$count = count( $revision_ids );
+	if ( ! $count ) return;
 	?>
 	<div class="publish_revision_rvy_action_scheduler" data-nonce="<?php echo esc_attr( wp_create_nonce( 'rvy-migrate-scheduled-revisions' ) ); ?>">
 		<button type="button" class="button rvy-migrate-scheduled-revisions">
