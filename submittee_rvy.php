@@ -65,6 +65,10 @@ class Revisionary_Submittee {
 	
     /** Sanitize one unslashed native setting independently of form transport. */
     public function sanitizeSettingValue($name, $value) {
+      if ('max_revision_days' === $name) {
+          return \PublishPress\Revisions\PastRevisionRetention::sanitizeDays($value);
+      }
+
       $post_type_options = ['enabled_post_types', 'enabled_post_types_archive', 'enabled_post_types_copy'];
       
       if (is_array($value)) {
