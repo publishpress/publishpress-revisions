@@ -3205,6 +3205,13 @@
 			) : statusCaption(comparison.revision) || __('Revision', 'revisionary')) : null,
 			el('strong', null, comparison.revision.title || sprintf(__('Revision %d', 'revisionary'), comparison.revision.id)),
 			...details(comparison.revision),
+			comparison.revision.submitURL
+				? el(Button, {
+					variant: 'secondary',
+					href: comparison.revision.submitURL,
+					className: 'visual-post-compare-revision__submit',
+				}, __('Submit', 'revisionary'))
+				: null,
 			comparison.revision.canApprove
 				? el(Button, {
 					variant: 'primary',

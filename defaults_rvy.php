@@ -145,6 +145,7 @@ function rvy_default_options() {
 		'preview_link_type' => 'published_slug',
 		'preview_link_alternate_preview_arg' => 1,
 		'home_preview_set_home_flag' => 0,
+		'hide_submit_if_can_approve' => 0,
 		'compare_revisions_direct_approval' => 0,
 		'revision_update_notifications' => 0,
 		'trigger_post_update_actions' => 0,
