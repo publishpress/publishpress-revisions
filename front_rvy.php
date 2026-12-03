@@ -741,7 +741,7 @@ class RevisionaryFront {
 
 					$approve_caption = rvy_approval_will_schedule($post) ? esc_html__('Schedule', 'revisionary') : esc_html__('Approve', 'revisionary');
 
-					if (!empty($submit_url) && current_user_can("set_revision_pending-revision", $revision_id)) {
+					if (!empty($submit_url) && !rvy_hide_submit_button($revision_id) && current_user_can("set_revision_pending-revision", $revision_id)) {
 						$submit_caption = esc_html__( 'Submit', 'revisionary' );
 						$publish_button = '<a href="' . $submit_url . '" class="button button-secondary rvy-submit-revision">' . $submit_caption . '</a>';
 					} else {
