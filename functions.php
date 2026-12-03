@@ -432,6 +432,11 @@ function rvy_in_revision_workflow($post, $args = []) {
     return rvy_is_revision_status($post->post_mime_type) ? $post->post_mime_type : false;
 }
 
+/** Whether approval will schedule publication for a future revision date. */
+function rvy_approval_will_schedule($revision) {
+    return strtotime($revision->post_date_gmt) > agp_time_gmt();
+}
+
 function rvy_from_revision_workflow($post, $args=[]) {
     if (!empty($post) && is_numeric($post)) {
 		$post = get_post($post);
