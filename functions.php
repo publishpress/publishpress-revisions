@@ -730,14 +730,57 @@ function publishpress_get_revision_info($post) {
     ]);
 }
 
-function pp_revisions_plugin_updated($current_version, $args = []) {
-    global $wpdb;
-    
-    $last_ver = get_option('revisionary_last_version');
+function rvy_version_updates_disabled() {
+    return defined('REVISIONARY_DISABLE_VERSION_UPDATE') && REVISIONARY_DISABLE_VERSION_UPDATE;
+}
 
-    if ($current_version == $last_ver) {
+/** Serialize automatic upgrade work across requests sharing the site's database. */
+function rvy_with_version_update_lock($callback) {
+    global $wpdb;
+    static $running = false;
+
+    if ($running || rvy_version_updates_disabled()) {
         return;
     }
+
+    $key = 'rvy-version-' . md5(DB_NAME . ':' . $wpdb->options);
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Database session lock.
+    if ('1' !== (string) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 0)', $key))) {
+        return;
+    }
+
+    $running = true;
+    try {
+        $callback();
+    } finally {
+        $running = false;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Release the database session lock.
+        $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $key));
+    }
+}
+
+function pp_revisions_plugin_updated($current_version, $args = []) {
+    if (rvy_version_updates_disabled() || !is_string($current_version) || '' === $current_version
+        || !version_compare($current_version, (string) get_option('revisionary_last_version'), '>')) {
+        return;
+    }
+
+    rvy_with_version_update_lock(static function () use ($current_version, $args) {
+        global $wpdb;
+
+        // Another request may have completed the update since the cached read.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Read the shared version marker under the lock.
+        $last_ver = $wpdb->get_var($wpdb->prepare("SELECT option_value FROM $wpdb->options WHERE option_name = %s", 'revisionary_last_version'));
+        if ($wpdb->last_error || !version_compare($current_version, (string) $last_ver, '>')) {
+            return;
+        }
+
+        rvy_run_plugin_update((string) $last_ver, $current_version, $args);
+    });
+}
+
+function rvy_run_plugin_update($last_ver, $current_version, $args) {
+    global $wpdb;
 
     do_action('revisionary_plugin_updated', $last_ver, $current_version);
 
@@ -815,26 +858,21 @@ function pp_revisions_plugin_updated($current_version, $args = []) {
         }
     } 
 
-    if ($current_version != $last_ver) {
-        require_once( dirname(__FILE__).'/lib/agapetry_wp_core_lib.php');
-        require_once(dirname(__FILE__).'/rvy_init.php');
-        // Silent update reactivation skips activation hooks. Reconcile with the
-        // selected schema; enhanced mode intentionally retains custom statuses.
-        rvy_sync_revision_storage_schema();
-        revisionary_refresh_revision_flags();
+    require_once dirname(__FILE__) . '/lib/agapetry_wp_core_lib.php';
+    require_once dirname(__FILE__) . '/rvy_init.php';
 
-        // mirror to REVISIONARY_VERSION
-        update_option('revisionary_last_version', $current_version);
+    // Silent update reactivation skips activation hooks. Honor the selected schema.
+    rvy_sync_revision_storage_schema();
+    revisionary_refresh_revision_flags();
 
-        delete_option('revisionary_sent_mail');
+    delete_option('revisionary_sent_mail');
 
-        // Default-enable legacy notifications for existing installations
-        if (!empty($last_ver)) {
-            if (null === get_option('rvy_legacy_notifications', null)) {
-                update_option('rvy_legacy_notifications', 1);
-            }
-        }
+    // Default-enable legacy notifications for existing installations.
+    if (!empty($last_ver) && null === get_option('rvy_legacy_notifications', null)) {
+        update_option('rvy_legacy_notifications', 1);
     }
+
+    update_option('revisionary_last_version', $current_version);
 }
 
 function pp_revisions_get_revision_statuses() {
