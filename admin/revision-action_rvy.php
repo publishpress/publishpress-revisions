@@ -210,7 +210,7 @@ function rvy_revision_submit($revision_id = 0) {
 		$last_arg = array( 'revision_action' => 1, 'published_post' => $revision->ID );
 		$redirect = add_query_arg( $last_arg, "post.php?post=$revision_id&action=edit" );
 	} else {
-		$redirect = rvy_preview_url($revision, ['post_type' => $post->post_type]);
+		$redirect = rvy_preview_url($revision, ['post_type' => $post->post_type]) ?: rvy_compare_url($revision);
 	}
 
 	if (!$batch_process) {	
@@ -327,7 +327,7 @@ function rvy_revision_decline($revision_id = 0) {
 		$last_arg = array( 'revision_action' => 1, 'published_post' => $revision->ID );
 		$redirect = add_query_arg( $last_arg, "post.php?post=$revision_id&action=edit" );
 	} else {
-		$redirect = rvy_preview_url($revision, ['post_type' => $post->post_type]);
+		$redirect = rvy_preview_url($revision, ['post_type' => $post->post_type]) ?: rvy_compare_url($revision);
 	}
 
 
@@ -584,7 +584,7 @@ function rvy_revision_approve($revision_id = 0, $args = []) {
 				$datef = get_option('date_format') . ' ' . get_option('time_format');
 				$message .= sprintf( esc_html__('It will be published on %s', 'revisionary' ), agp_date_i18n( $datef, strtotime($revision->post_date) ) ) . "\r\n\r\n";
 				
-				if (rvy_get_option('revision_preview_links')) {
+				if (rvy_get_option('revision_preview_links') && rvy_revision_has_public_preview($revision)) {
 					$preview_link = rvy_preview_url($revision);
 					$message .= esc_html__( 'Preview it here: ', 'revisionary' ) . $preview_link . "\r\n\r\n";
 				}
@@ -594,7 +594,7 @@ function rvy_revision_approve($revision_id = 0, $args = []) {
 				$message .= esc_html__( 'View it online: ', 'revisionary' ) . $published_url . "\r\n";	
 			}
 			
-			if ( $db_action && rvy_get_option( 'rev_approval_notify_author' ) ) {
+			if ( $db_action && rvy_get_option( 'rev_approval_notify_author' ) && rvy_get_option('legacy_notifications') ) {
 				if (function_exists('get_multiple_authors')) {
 					$authors = get_multiple_authors($post);
 				} else {
@@ -670,7 +670,7 @@ function rvy_revision_approve($revision_id = 0, $args = []) {
 					$datef = get_option('date_format') . ' ' . get_option('time_format');
 					$message .= sprintf( esc_html__('It will be published on %s', 'revisionary' ), agp_date_i18n( $datef, strtotime($revision->post_date) ) ) . "\r\n\r\n";
 					
-					if (rvy_get_option('revision_preview_links')) {
+					if (rvy_get_option('revision_preview_links') && rvy_revision_has_public_preview($revision)) {
 						$preview_link = rvy_preview_url($revision);
 						$message .= esc_html__( 'Preview it here: ', 'revisionary' ) . $preview_link . "\r\n\r\n";
 					}
@@ -704,16 +704,18 @@ function rvy_revision_approve($revision_id = 0, $args = []) {
 			|| apply_filters('revisionary_revision_schedule_continue_editing', false, $revision->ID)
 		);
 
-		if ( empty( $_REQUEST['rvy_redirect'] ) && ! $scheduled && is_post_type_viewable($type_obj) ) {
+		if (empty($_REQUEST['rvy_redirect']) && !$scheduled && rvy_revision_has_public_preview($post)) {
 			$redirect = add_query_arg('rvy_approval', 1, $published_url);
 
 		} elseif ($edit_redirect) {
 			$redirect = add_query_arg( $last_arg, "post.php?post=$revision_id&action=edit" );
 
-		} elseif (is_post_type_viewable($type_obj)) {
+		} elseif (rvy_revision_has_public_preview($post)) {
 			$redirect = rvy_preview_url($revision, ['post_type' => $post->post_type]);
+		} elseif ($scheduled) {
+			$redirect = rvy_compare_url($revision);
 		} else {
-			$redirect = admin_url("post.php?post={$post->ID}&action=edit");
+			$redirect = get_edit_post_link($post, 'raw') ?: rvy_admin_url('admin.php?page=revisionary-q');
 		}
 
 	

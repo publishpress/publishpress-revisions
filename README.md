@@ -2,6 +2,20 @@
 
 Maintain published content with teamwork and precision using the Revisions model to submit, moderate and schedule changes.
 
+## Deferring database updates during a deployment
+
+To defer the Revisions version update and pending storage repair, set this in
+`wp-config.php` before WordPress loads the plugin:
+
+```php
+define('REVISIONARY_DISABLE_VERSION_UPDATE', true);
+```
+
+Once all instances are running the same release, remove the constant or set it
+to `false`. The next request can run the deferred update. Keep the setting
+consistent across instances sharing the database. Plugin versions released
+before this constant was introduced do not honor it.
+
 ## Description
 
 WordPress Revisions are a powerful way to track where your site has been. But what about where it's going?

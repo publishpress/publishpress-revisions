@@ -122,9 +122,20 @@ function rvy_sync_revision_storage_schema() {
 // WordPress silently reactivates updates without activation hooks. The pending
 // marker also covers reinstalling the same version, which has no version change.
 add_action('init', function () {
-    if (get_option('rvy_storage_schema_pending')) {
-        rvy_sync_revision_storage_schema();
+    if (rvy_version_updates_disabled() || !get_option('rvy_storage_schema_pending')) {
+        return;
     }
+
+    rvy_with_version_update_lock(static function () {
+        global $wpdb;
+
+        // Bypass the option cache in case the version updater cleared the marker.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Read the shared marker under the lock.
+        $pending = $wpdb->get_var($wpdb->prepare("SELECT option_value FROM $wpdb->options WHERE option_name = %s", 'rvy_storage_schema_pending'));
+        if ($pending) {
+            rvy_sync_revision_storage_schema();
+        }
+    });
 }, 50);
 
 /** List active supported builders without treating Gutenberg as a page builder. */

@@ -232,8 +232,19 @@ class RevisionCreation {
 			$_args['skip_taxonomies'] []= 'post_tag';
 		}
 
+		// A duplicate belongs to the user who created it, so it must not inherit the source post's PublishPress Authors terms.
+		$assign_duplicate_author = empty($args['force_revision_copy']) && defined('PUBLISHPRESS_MULTIPLE_AUTHORS_VERSION') && taxonomy_exists('author');
+
+		if ($assign_duplicate_author) {
+			$_args['skip_taxonomies'] []= 'author';
+		}
+
 		// If term selections are not posted for revision, store current published terms
 		revisionary_copy_terms($post_id, $copy_id, $_args);
+
+		if ($assign_duplicate_author) {
+			rvy_set_duplicate_author_term($copy_id, (int) get_post_field('post_author', $copy_id));
+		}
 
 		if (is_array($enabled_fields)) {
 			$skip_meta_keys = revisionary_disabled_meta_keys($enabled_fields);
@@ -290,6 +301,12 @@ class RevisionCreation {
 		$main_post_id = $is_revision ? rvy_post_id($post_id) : $post_id;
 
         $published_post = get_post($main_post_id);
+        if ($published_post && 'wp_block' === $published_post->post_type
+            && (!rvy_is_supported_post_type('wp_block') || 'publish' !== $published_post->post_status
+                || 'unsynced' === get_post_meta($main_post_id, 'wp_pattern_sync_status', true))) {
+            return 0;
+        }
+
         if (rvy_builder_schema_blocked($published_post)) {
             return new \WP_Error('builder_storage_schema', __('Page Builder integration requires Revisions Pro to be set to standard storage schema.', 'revisionary'));
         }
