@@ -845,6 +845,10 @@ $show_notifications_promo = !empty($this->section_captions['features']['notifica
 			$revisionary->getAvailablePrivatePostTypes()
 		);
 
+		if ($attachment_type = get_post_type_object('attachment')) {
+			$types['attachment'] = $attachment_type;
+		}
+
 		$type_names = [];
 
 		foreach ($types as $key => $obj) {

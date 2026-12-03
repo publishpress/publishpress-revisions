@@ -906,6 +906,11 @@ function rvy_apply_revision( $revision_id, $actual_revision_status = '' ) {
 		return false;
 	}
 
+	$is_attachment_revision = 'attachment' === $published->post_type && 'attachment' === $revision->post_type;
+	if ($is_attachment_revision && !revisionary_attachment_revision_paths($revision_id, $published->ID)) {
+		return new WP_Error('revisionary_media_invalid', __('The staged media file is missing or does not match the original file type.', 'revisionary'));
+	}
+
 	// Retain a valid existing parent without perpetuating a self-parent link.
 	$existing_parent = (int) $published->post_parent;
 	if ((int) $published->ID === $existing_parent) {
@@ -1133,6 +1138,13 @@ function rvy_apply_revision( $revision_id, $actual_revision_status = '' ) {
 
 	$meta_result = revisionary_copy_postmeta($revision, $published->ID, ['skip_meta_keys' => $skip_post_meta, 'apply_empty' => !$is_imported]);
   if (is_wp_error($meta_result)) { return $meta_result; }
+
+	if ($is_attachment_revision) {
+		$media_result = revisionary_apply_attachment_revision_files($revision_id, $published->ID);
+		if (is_wp_error($media_result)) {
+			return $media_result;
+		}
+	}
 
 	$_args = ['apply_empty' => !$is_imported, 'applying_revision' => true, 'skip_taxonomies' => []];
 

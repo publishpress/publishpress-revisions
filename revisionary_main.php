@@ -563,7 +563,7 @@ class Revisionary
         $enabled = array_fill_keys(['post', 'page'], true);
         $hidden = $this->getHiddenPostTypes();
         foreach ($registered as $post_type => $type_obj) {
-            if (isset($hidden[$post_type]) || in_array($post_type, ['order', 'shop_order'], true)) {
+            if (isset($hidden[$post_type]) || in_array($post_type, ['order', 'shop_order', 'attachment'], true)) {
                 continue;
             }
             $specific_caps = !empty($type_obj->cap->edit_posts)
@@ -603,8 +603,11 @@ class Revisionary
 
 		$this->enabled_post_types = array_merge($this->enabled_post_types, $enabled_post_types);
 
-		unset($this->enabled_post_types['attachment']);
 		$this->enabled_post_types = array_filter($this->enabled_post_types);
+
+		if (!empty($this->enabled_post_types['attachment'])) {
+			add_post_type_support('attachment', 'revisions');
+		}
 	}
 	
 	function getAvailablePrivatePostTypes() {
@@ -639,7 +642,7 @@ class Revisionary
 	}
 
 	function getHiddenPostTypes() {
- 		return ['attachment' => false, 'ppcart_order' => false, 'ppcart_subscription' => false, 'psppnotif_workflow' => false, 'tablepress_table' => false, 'acf-field-group' => false, 'acf-field' => false, 'acf-post-type' => false, 'acf-taxonomy' => false, 'nav_menu_item' => false, 'custom_css' => false, 'customize_changeset' => false, 'wp_block' => false, 'wp_template' => false, 'wp_template_part' => false, 'wp_global_styles' => false, 'wp_navigation' => false, 'wp_font_family' => false, 'wp_font_face' => false, 'ppma_boxes' => false, 'ppmacf_field' => false, 'product_variation' => false, 'shop_order_refund' => false, 'wpcf7_contact_form' => false];
+		return ['ppcart_order' => false, 'ppcart_subscription' => false, 'psppnotif_workflow' => false, 'tablepress_table' => false, 'acf-field-group' => false, 'acf-field' => false, 'acf-post-type' => false, 'acf-taxonomy' => false, 'nav_menu_item' => false, 'custom_css' => false, 'customize_changeset' => false, 'wp_block' => false, 'wp_template' => false, 'wp_template_part' => false, 'wp_global_styles' => false, 'wp_navigation' => false, 'wp_font_family' => false, 'wp_font_face' => false, 'ppma_boxes' => false, 'ppmacf_field' => false, 'product_variation' => false, 'shop_order_refund' => false, 'wpcf7_contact_form' => false];
 	}
 
 	function getHiddenPostTypesArchive() {
