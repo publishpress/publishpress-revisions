@@ -232,8 +232,19 @@ class RevisionCreation {
 			$_args['skip_taxonomies'] []= 'post_tag';
 		}
 
+		// A duplicate belongs to the user who created it, so it must not inherit the source post's PublishPress Authors terms.
+		$assign_duplicate_author = empty($args['force_revision_copy']) && defined('PUBLISHPRESS_MULTIPLE_AUTHORS_VERSION') && taxonomy_exists('author');
+
+		if ($assign_duplicate_author) {
+			$_args['skip_taxonomies'] []= 'author';
+		}
+
 		// If term selections are not posted for revision, store current published terms
 		revisionary_copy_terms($post_id, $copy_id, $_args);
+
+		if ($assign_duplicate_author) {
+			rvy_set_duplicate_author_term($copy_id, (int) get_post_field('post_author', $copy_id));
+		}
 
 		if (is_array($enabled_fields)) {
 			$skip_meta_keys = revisionary_disabled_meta_keys($enabled_fields);
