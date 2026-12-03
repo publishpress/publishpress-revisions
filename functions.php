@@ -58,6 +58,25 @@ function pp_revisions_sanitize_key( $key ) {
  * 
  * @return void
  */
+/**
+ * Make the user who created a duplicate its PublishPress Authors author.
+ */
+function rvy_set_duplicate_author_term($post_id, $user_id) {
+    if (!$post_id || !$user_id || !class_exists('\MultipleAuthors\Classes\Objects\Author') || !class_exists('\MultipleAuthors\Classes\Utils')) {
+        return;
+    }
+
+    $author = \MultipleAuthors\Classes\Objects\Author::get_by_user_id($user_id);
+
+    if (!$author && ($user = get_userdata($user_id))) {
+        $author = \MultipleAuthors\Classes\Objects\Author::create_from_user($user);
+    }
+
+    if ($author && !is_wp_error($author)) {
+        \MultipleAuthors\Classes\Utils::set_post_authors($post_id, [$author]);
+    }
+}
+
 function revisionary_copy_terms($from_post, $target_id, $args = []) {
     global $wpdb;
 
