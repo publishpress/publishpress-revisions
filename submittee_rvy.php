@@ -65,6 +65,10 @@ class Revisionary_Submittee {
 	
     /** Sanitize one unslashed native setting independently of form transport. */
     public function sanitizeSettingValue($name, $value) {
+      if ('revision_excluded_terms' === $name) {
+          return rvy_sanitize_excluded_terms($value);
+      }
+      
       if ('max_revision_days' === $name) {
           return \PublishPress\Revisions\PastRevisionRetention::sanitizeDays($value);
       }
