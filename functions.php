@@ -432,6 +432,11 @@ function rvy_in_revision_workflow($post, $args = []) {
     return rvy_is_revision_status($post->post_mime_type) ? $post->post_mime_type : false;
 }
 
+/** Whether approval will schedule publication for a future revision date. */
+function rvy_approval_will_schedule($revision) {
+    return strtotime($revision->post_date_gmt) > agp_time_gmt();
+}
+
 /** Hide the submit action when an approver has opted to approve directly. */
 function rvy_hide_submit_button($revision_id) {
     return rvy_get_option('hide_submit_if_can_approve')
