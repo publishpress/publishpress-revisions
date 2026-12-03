@@ -288,7 +288,7 @@ jQuery(document).ready(function ($) {
                 var url = 'javascript:void(0)';
 			}
 			
-            if (rvyObjEdit[rvyObjEdit.currentStatus + 'ActionCaption']) {
+            if (rvyObjEdit[rvyObjEdit.currentStatus + 'ActionCaption'] || ('draft' === rvyObjEdit.currentStatus && rvyObjEdit.canPublish)) {
                 var approveButtonHTML = '';
 				var mainDashicon = '';
 				
@@ -336,7 +336,7 @@ jQuery(document).ready(function ($) {
                 if (!$('div.rvy-creation-ui').length) {
                     var buttonUI = '<div class="rvy-creation-ui rvy-submission-div' + divClass + '">';
                     
-                    if (('pending' != rvyObjEdit.currentStatus) && ((!approveButtonHTML && rvyObjEdit.canPublish) || !rvyObjEdit.approveButtonReplacesSubmit)) {
+                    if (rvyObjEdit[rvyObjEdit.currentStatus + 'ActionCaption'] && ('pending' != rvyObjEdit.currentStatus) && ((!approveButtonHTML && rvyObjEdit.canPublish) || !rvyObjEdit.approveButtonReplacesSubmit)) {
                         buttonUI += '<a tabindex="-1" href="' + url + '" class="revision-approve">'
                         + '<button type="button" class="components-button revision-approve is-button is-primary ppr-purple-button">'
                         + '<span class="dashicons ' + mainDashicon + '" aria-hidden="true"></span>'

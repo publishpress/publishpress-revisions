@@ -432,6 +432,12 @@ function rvy_in_revision_workflow($post, $args = []) {
     return rvy_is_revision_status($post->post_mime_type) ? $post->post_mime_type : false;
 }
 
+/** Hide the submit action when an approver has opted to approve directly. */
+function rvy_hide_submit_button($revision_id) {
+    return rvy_get_option('hide_submit_if_can_approve')
+        && current_user_can('approve_revision', $revision_id);
+}
+
 function rvy_from_revision_workflow($post, $args=[]) {
     if (!empty($post) && is_numeric($post)) {
 		$post = get_post($post);
