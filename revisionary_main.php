@@ -563,7 +563,7 @@ class Revisionary
         $enabled = array_fill_keys(['post', 'page'], true);
         $hidden = $this->getHiddenPostTypes();
         foreach ($registered as $post_type => $type_obj) {
-            if (isset($hidden[$post_type]) || in_array($post_type, ['order', 'shop_order'], true)) {
+            if (isset($hidden[$post_type]) || in_array($post_type, ['order', 'shop_order', 'wp_block'], true)) {
                 continue;
             }
             $specific_caps = !empty($type_obj->cap->edit_posts)
@@ -639,7 +639,7 @@ class Revisionary
 	}
 
 	function getHiddenPostTypes() {
- 		return ['attachment' => false, 'ppcart_order' => false, 'ppcart_subscription' => false, 'psppnotif_workflow' => false, 'tablepress_table' => false, 'acf-field-group' => false, 'acf-field' => false, 'acf-post-type' => false, 'acf-taxonomy' => false, 'nav_menu_item' => false, 'custom_css' => false, 'customize_changeset' => false, 'wp_block' => false, 'wp_template' => false, 'wp_template_part' => false, 'wp_global_styles' => false, 'wp_navigation' => false, 'wp_font_family' => false, 'wp_font_face' => false, 'ppma_boxes' => false, 'ppmacf_field' => false, 'product_variation' => false, 'shop_order_refund' => false, 'wpcf7_contact_form' => false];
+		return ['attachment' => false, 'ppcart_order' => false, 'ppcart_subscription' => false, 'psppnotif_workflow' => false, 'tablepress_table' => false, 'acf-field-group' => false, 'acf-field' => false, 'acf-post-type' => false, 'acf-taxonomy' => false, 'nav_menu_item' => false, 'custom_css' => false, 'customize_changeset' => false, 'wp_template' => false, 'wp_template_part' => false, 'wp_global_styles' => false, 'wp_navigation' => false, 'wp_font_family' => false, 'wp_font_face' => false, 'ppma_boxes' => false, 'ppmacf_field' => false, 'product_variation' => false, 'shop_order_refund' => false, 'wpcf7_contact_form' => false];
 	}
 
 	function getHiddenPostTypesArchive() {
@@ -1052,9 +1052,7 @@ class Revisionary
 				$args['nc'] = sanitize_key($_REQUEST['nc']);
 			}
 
-			$type_obj = get_post_type_object(get_post_field('post_type', $published_post_id));
-
-			$preview_link = (!empty($type_obj) && !empty($type_obj->public)) ? rvy_preview_url($revision, $args) : admin_url("post.php?post={$published_post_id}&action=edit");
+			$preview_link = rvy_preview_url($revision, $args) ?: rvy_compare_url($revision);
 
 			wp_safe_redirect($preview_link);
 			exit;

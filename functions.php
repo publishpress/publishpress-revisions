@@ -1418,3 +1418,25 @@ function rvy_revision_author_diff($compare_from, $compare_to) {
         ),
     ];
 }
+
+add_filter('preview_post_link', static function ($url, $post) {
+    return rvy_in_revision_workflow($post) && !rvy_revision_has_public_preview($post) ? '' : $url;
+}, 100, 2);
+
+add_filter('rest_wp_block_query', static function ($args) {
+    $args['rvy_hide_workflow_patterns'] = true;
+    return $args;
+});
+
+add_filter('posts_where', static function ($where, $query) {
+    if ($query->get('rvy_hide_workflow_patterns') && 'wp_block' === $query->get('post_type')) {
+        global $wpdb;
+        $statuses = rvy_revision_statuses();
+        if ($statuses) {
+            $placeholders = implode(', ', array_fill(0, count($statuses), '%s'));
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            $where .= $wpdb->prepare(" AND $wpdb->posts.post_mime_type NOT IN ($placeholders)", array_values($statuses));
+        }
+    }
+    return $where;
+}, 10, 2);

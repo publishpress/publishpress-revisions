@@ -820,6 +820,12 @@ function rvy_post_revision_blocked($post, $args = []) {
 	}
 
 	$post_id = (is_scalar($post)) ? $post : $post->ID;
+	$source = is_scalar($post) ? get_post($post_id) : $post;
+
+	if ($source && 'wp_block' === $source->post_type && !rvy_in_revision_workflow($source)
+	&& ('publish' !== $source->post_status || 'unsynced' === get_post_meta($post_id, 'wp_pattern_sync_status', true))) {
+		return ['code' => 'blocked_pattern_revision', 'description' => __('Only published synced patterns support new revisions.', 'revisionary')];
+	}
 
 	if ($limit_per_post = rvy_get_option('revision_limit_per_post')) {
 		if (rvy_get_post_meta($post_id, '_rvy_has_revisions')) {
@@ -1371,7 +1377,7 @@ function rvy_get_manageable_types() {
 	$types = array_diff_key(
 		$types, 
 		array_fill_keys(
-			['attachment', 'psppnotif_workflow', 'tablepress_table', 'acf-field-group', 'acf-field', 'nav_menu_item', 'custom_css', 'customize_changeset', 'wp_block', 'wp_template', 'wp_template_part', 'wp_global_styles', 'wp_navigation'], 
+			['attachment', 'psppnotif_workflow', 'tablepress_table', 'acf-field-group', 'acf-field', 'nav_menu_item', 'custom_css', 'customize_changeset', 'wp_template', 'wp_template_part', 'wp_global_styles', 'wp_navigation'],
 			true
 		)
 	);
@@ -1598,6 +1604,11 @@ function rvy_compare_url($revision, $args = []) {
 	}
 
 	$use_visual = (isset($args['use_visual'])) ? $args['use_visual'] : rvy_use_visual_compare();
+	$comparison_id = $post_id ?? $revision_id;
+	$comparison_post = $comparison_id ? get_post($comparison_id) : null;
+	if ($comparison_post && !rvy_revision_has_public_preview($comparison_post)) {
+		$use_visual = false;
+	}
 
 	if ($use_visual) {
 		if (empty($post_id)) {
@@ -1613,13 +1624,28 @@ function rvy_compare_url($revision, $args = []) {
 		$url = admin_url('revision.php');
 		
 		if (!empty($post_id)) {
-			$url = add_query_arg('post', $post_id, $url);
+			$url = add_query_arg('post_id', $post_id, $url);
 		}
 
-		$url = add_query_arg('revision', $revision_id, $url);
+		$url = add_query_arg('revision', $revision_id ?: $revision_status, $url);
 	}
 
 	return $url;
+}
+
+function rvy_revision_has_public_preview($post) {
+	if (!$post) {
+		return false;
+	}
+	$post = get_post($post);
+	if (!$post) {
+		return false;
+	}
+	if ('revision' === $post->post_type) {
+		$post = get_post($post->post_parent);
+	}
+	$type = $post ? get_post_type_object($post->post_type) : null;
+	return $type && $type->public && is_post_type_viewable($type);
 }
 
 function rvy_preview_url($revision, $args = []) {
@@ -1627,19 +1653,13 @@ function rvy_preview_url($revision, $args = []) {
 		$revision = get_post($revision);
 	}
 
-	$defaults = ['post_type' => $revision->post_type];  // support preview url for past revisions, which are stored with post_type = 'revision'
-	foreach(array_keys($defaults) as $var) {
-		$$var = (!empty($args[$var])) ? $args[$var] : $defaults[$var]; 
+	if (!$revision || !rvy_revision_has_public_preview($revision)) {
+		return '';
 	}
 
-	if ('revision' == $post_type) {
+	$post_type = !empty($args['post_type']) ? $args['post_type'] : $revision->post_type;
+	if ('revision' === $post_type) {
 		$post_type = get_post_field('post_type', $revision->post_parent);
-	} else {
-		if ($post_type_obj = get_post_type_object($revision->post_type)) {
-			if (empty($post_type_obj->public) && !defined('FL_BUILDER_VERSION') && !apply_filters('revisionary_private_type_use_preview_url', false, $revision)) { // For non-public types, preview is not available so default to Compare Revisions screen
-				return apply_filters('revisionary_preview_url', rvy_admin_url("revision.php?revision=$revision->ID"), $revision, $args);
-			}
-		}
 	}
 	$post_type = sanitize_key($post_type);
 

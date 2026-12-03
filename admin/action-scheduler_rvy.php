@@ -275,8 +275,11 @@ function rvy_get_scheduling_log_table() {
 
 			public function column_preview( $row ) {
 				$revision_id = rvy_scheduling_log_revision_id( $row );
-				if ( ! $revision_id ) return '';
-				return sprintf( '<a href="%s" aria-label="%s"><span class="dashicons dashicons-cover-image" title="%s" aria-hidden="true"></span></a>', esc_url( rvy_preview_url( $revision_id ) ), esc_attr__( 'View preview', 'revisionary' ), esc_attr__( 'View preview', 'revisionary' ) );
+				$preview_url = $revision_id ? rvy_preview_url($revision_id) : '';
+				if (!$preview_url) {
+					return '';
+				}
+				return sprintf( '<a href="%s" aria-label="%s"><span class="dashicons dashicons-cover-image" title="%s" aria-hidden="true"></span></a>', esc_url( $preview_url ), esc_attr__( 'View preview', 'revisionary' ), esc_attr__( 'View preview', 'revisionary' ) );
 				}
 			}
 	}

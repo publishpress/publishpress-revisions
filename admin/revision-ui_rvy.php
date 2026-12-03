@@ -91,7 +91,9 @@ function rvy_post_revision_title( $revision, $link = true, $date_field = 'post_d
 			$link = rvy_preview_url($revision);
 		}
 
-		$date = "<a href='$link' target='_blank'>$date</a>";
+		if ($link) {
+			$date = '<a href="' . esc_url($link) . '" target="_blank">' . $date . '</a>';
+		}
 	}
 
 	$status_obj = get_post_status_object( $revision->post_status );
@@ -262,7 +264,9 @@ function rvy_list_post_revisions( $post_id = 0, $status = '', $args = null ) {
 			$rows .= "<tr class='" . esc_attr($class) . "'>";
 
 			if ( $post->ID != $revision->ID ) {
-				if ('inherit' == $revision->post_status) {
+				if (!rvy_revision_has_public_preview($revision)) {
+					$preview_url = '';
+				} elseif ('inherit' == $revision->post_status) {
 					// @todo: need this case?
 					$preview_arg = (defined('RVY_PREVIEW_ARG')) ? sanitize_key(constant('RVY_PREVIEW_ARG')) : 'rv_preview';
 					$preview_url = add_query_arg($preview_arg, '1', get_post_permalink( $revision->ID ) . '&post_type=revision' );
@@ -272,9 +276,9 @@ function rvy_list_post_revisions( $post_id = 0, $status = '', $args = null ) {
 
 				$rows .= "<td>$date</td>";
 
-				$rows .= "<td>"
-				. '<a href="' . esc_url($preview_url) . '" title="' . esc_attr( sprintf( esc_html__( 'Preview &#8220;%s&#8221;', 'revisionary' ), $revision->post_title ) ) . '" rel="permalink">' . esc_html_x( 'Preview', 'verb', 'revisionary' ) . '</a>'
-				. "</td>";
+				$rows .= "<td>" . ($preview_url
+				? '<a href="' . esc_url($preview_url) . '" title="' . esc_attr( sprintf( esc_html__( 'Preview &#8220;%s&#8221;', 'revisionary' ), $revision->post_title ) ) . '" rel="permalink">' . esc_html_x( 'Preview', 'verb', 'revisionary' ) . '</a>'
+				: '') . "</td>";
 
 				$rows .= "<td>" . esc_html($name) . "</td>";
 

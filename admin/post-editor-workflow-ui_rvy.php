@@ -61,15 +61,14 @@ class PostEditorWorkflowUI {
         $vars['disableRecaption'] = version_compare($wp_version, '5.9-beta', '>=') || is_plugin_active('gutenberg/gutenberg.php');
         $vars['viewTitle'] = '';
 
-        if (rvy_get_option('revision_preview_links') || is_content_administrator_rvy()) {
+        if (!rvy_revision_has_public_preview($post)) {
+            $vars['viewURL'] = rvy_compare_url($post);
+            $vars['viewCaption'] = esc_html__('Compare Changes', 'revisionary');
+            $vars['viewTitle'] = $vars['viewCaption'];
+        } elseif (rvy_get_option('revision_preview_links') || is_content_administrator_rvy()) {
             $vars['viewURL'] = rvy_preview_url($post);
 
-            if ($type_obj && empty($type_obj->public)) {
-                $vars['viewURL']  = '';
-                $vars['viewCaption'] = '';
-                $vars['viewTitle'] = '';
-
-            } elseif ($can_publish) {
+            if ($can_publish) {
                 if (version_compare($wp_version, '5.5-beta', '>=')) {
                     $vars['viewCaption'] = ($block_editor) ? esc_html__('Preview Revision', 'revisionary') : esc_html__('Preview', 'revisionary');
                 } else {
@@ -114,8 +113,11 @@ class PostEditorWorkflowUI {
 
             $preview_caption = ($block_editor) ? esc_html__('Preview this Revision', 'revisionary') : esc_html__('Preview', 'revisionary');
 
-            $vars['draftCompletedLinkCaption'] = (!empty($type_obj->public)) ? $preview_caption : '';
-            $vars['draftCompletedURL'] = (!empty($type_obj->public)) ? rvy_preview_url($post) : '';
+            $vars['draftCompletedURL'] = rvy_preview_url($post);
+            $vars['draftCompletedLinkCaption'] = $vars['draftCompletedURL'] ? $preview_caption : __('Compare Changes', 'revisionary');
+            if (!$vars['draftCompletedURL']) {
+                $vars['draftCompletedURL'] = rvy_compare_url($post);
+            }
 
             $vars['draftCompletedEditCaption'] = esc_html__('Edit', 'revisionary');
             $vars['draftCompletedEditURL'] = admin_url("post.php?post={$post->ID}&action=edit");

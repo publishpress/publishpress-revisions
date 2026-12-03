@@ -855,6 +855,9 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 
 			case 'preview':
 				$url = rvy_preview_url($post->ID);
+				if (!$url) {
+					break;
+				}
 				echo "<a href='" . esc_url($url) . "' aria-label='" . esc_attr__('View preview', 'revisionary') . "'><span class='dashicons dashicons-cover-image' title='" . esc_attr__('View preview', 'revisionary') . "' aria-hidden='true'></span></a>";
 				break;
 
@@ -2392,10 +2395,11 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 		}
 
 		// todo: make this work for Author with Revision exceptions
-		if ( $can_edit_post && ! $is_scheduled_history ) {
+		if (!$is_scheduled_history && ($can_edit_post
+			|| (!rvy_revision_has_public_preview($post) && rvy_can_read_revision_and_parent($post->ID)))) {
 			$actions['diff'] = sprintf(
 				'<a href="%1$s" class="" title="%2$s" aria-label="%2$s" target="_revision_diff">%3$s</a>',
-				rvy_compare_url($post->ID),
+				esc_url(rvy_compare_url($post->ID)),
 				esc_attr__('Compare Changes', 'revisionary'),
 				_x('Compare', 'revisions', 'revisionary')
 			);

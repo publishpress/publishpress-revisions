@@ -301,6 +301,12 @@ class RevisionCreation {
 		$main_post_id = $is_revision ? rvy_post_id($post_id) : $post_id;
 
         $published_post = get_post($main_post_id);
+        if ($published_post && 'wp_block' === $published_post->post_type
+            && (!rvy_is_supported_post_type('wp_block') || 'publish' !== $published_post->post_status
+                || 'unsynced' === get_post_meta($main_post_id, 'wp_pattern_sync_status', true))) {
+            return 0;
+        }
+
         if (rvy_builder_schema_blocked($published_post)) {
             return new \WP_Error('builder_storage_schema', __('Page Builder integration requires Revisions Pro to be set to standard storage schema.', 'revisionary'));
         }

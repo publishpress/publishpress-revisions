@@ -846,6 +846,8 @@ $show_notifications_promo = !empty($this->section_captions['features']['notifica
 			$revisionary->getAvailablePrivatePostTypes()
 		);
 
+		unset($types['wp_block']);
+
 		$type_names = [];
 
 		foreach ($types as $key => $obj) {
