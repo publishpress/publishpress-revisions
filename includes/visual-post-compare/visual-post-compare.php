@@ -531,7 +531,7 @@ final class Visual_Post_Compare {
 		wp_enqueue_style(
 			'visual-post-compare-editor',
 			plugins_url( 'visual-post-compare-editor.css', __FILE__ ),
-			array( 'wp-components' ),
+			array( 'wp-components', 'dashicons' ),
 			file_exists( $style_path ) ? filemtime( $style_path ) : '0.11.0'
 		);
 
