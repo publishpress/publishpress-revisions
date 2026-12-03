@@ -307,6 +307,18 @@ final class Visual_Post_Compare_Dedicated_Payload_Builder {
 		$status_obj = get_post_status_object($post->post_status);
 		$mime_type_status_obj = get_post_status_object($post->post_mime_type);
 
+		$submit_url = '';
+		if ($can_edit && 'draft-revision' === rvy_in_revision_workflow($post)
+			&& !rvy_hide_submit_button($post->ID)
+			&& (is_content_administrator_rvy() || current_user_can('set_revision_pending-revision', $post->ID))
+			&& ($parent_id = rvy_post_id($post->ID))) {
+			$submit_url = add_query_arg(
+				'_wpnonce',
+				wp_create_nonce("submit-post_{$parent_id}|{$post->ID}"),
+				rvy_admin_url("admin.php?page=rvy-revisions&revision={$post->ID}&action=submit")
+			);
+		}
+
 		$_post = array(
 			'id'                  => (int) $post->ID,
 			'type'                => $post->post_type,
@@ -327,6 +339,7 @@ final class Visual_Post_Compare_Dedicated_Payload_Builder {
 			'sliderPostDateTitle' => mysql2date( get_option('date_format') . ' ' . get_option('time_format'), $post->post_date, true ),
 			'canEdit'             => (bool) $can_edit,
 			'isPastRevision'      => (bool) $revision_parent_id,
+			'submitURL'           => esc_url_raw($submit_url),
 			'canApprove'		  => Visual_Post_Compare::can_apply_revision( $post ),
 			'url'                 => $url ? esc_url_raw( $url ) : '',
 			'viewURL'			  => rvy_in_revision_workflow($post->ID) ? rvy_preview_url($post->ID) : get_permalink($post),
