@@ -277,6 +277,7 @@ $this->option_captions = apply_filters('revisionary_option_captions',
 	'revision_restore_require_cap' =>			esc_html__('Restoring a Revision requires role capability', 'revisionary'),
 	'permissions_compat_mode' => 				esc_html__('Compatibility Mode', 'revisionary'),
 	'planner_notifications_access_limited' =>	esc_html__('Planner Notifications Access-Limited', 'revisionary'),
+	'max_revision_days' =>                     esc_html__('Maximum days to keep a revision', 'revisionary'),
 	'num_revisions' =>							esc_html__('Maximum Revisions per post', 'revisionary'),
 	'apply_post_exceptions' =>					esc_html__('Apply Post Permissions to Revisions', 'revisionary'),
 	'legacy_notifications' =>					esc_html__('Enable legacy email notifications', 'revisionary'),
@@ -307,7 +308,7 @@ $this->form_options = apply_filters('revisionary_option_sections', [
 'features' => [
 	'post_types' =>			 ['enabled_post_types', 'enabled_fields', 'enabled_post_types_archive', 'enabled_post_types_copy', 'enabled_fields_copy'],
 	'statuses' => 			 [true],
-	'archive' =>			 ['num_revisions', 'archive_postmeta', 'archive_postmeta_on_edit', 'extended_archive', 'revision_archive_deletion', 'revision_restore_require_cap', 'past_revisions_order_by'],
+	'archive' =>			 ['num_revisions', 'max_revision_days', 'archive_postmeta', 'archive_postmeta_on_edit', 'extended_archive', 'revision_archive_deletion', 'revision_restore_require_cap', 'past_revisions_order_by'],
 	'working_copy' =>		 ['duplicate_posts_capability', 'copy_posts_capability', 'revisor_role_add_custom_rolecaps', 'revision_limit_per_post', 'create_revision_reuse_unsubmitted', 'revision_limit_compat_mode', 'submit_permission_enables_creation', 'allow_post_author_revision', 'create_revision_direct_link', 'query_loop_revision_editor_allowance', 'revision_unfiltered_html_check', 'auto_submit_revisions', 'auto_submit_revisions_any_user', 'revision_editor_bg_color', 'caption_copy_as_edit', 'permissions_compat_mode', 'pending_revisions', 'revise_posts_capability', 'pending_revision_update_post_date', 'pending_revision_update_modified_date', 'scheduled_revisions', 'scheduled_publish_cron', 'async_scheduled_publish', 'wp_cron_usage_detected', 'scheduled_revision_update_post_date', 'scheduled_revision_update_modified_date', 'approve_capability', 'approve_button_verbose', 'trigger_post_update_actions', 'copy_revision_comments_to_post', 'rev_publication_delete_ed_comments', 'revision_statuses_noun_labels', 'revision_queue_capability', 'manage_unsubmitted_capability', 'revisor_lock_others_revisions', 'revisor_hide_others_revisions', 'admin_menu_pending_count_icon', 'front_end_indicator', 'admin_revisions_to_own_posts', 'view_filters_include_unsubmitted_revisions', 'deletion_queue', 'compare_revisions_direct_approval', 'use_publishpress_notifications', 'planner_notifications_access_limited', 'legacy_notifications', 'pending_rev_notify_admin', 'pending_rev_notify_author', 'revision_update_notifications', 'rev_approval_notify_admin', 'rev_approval_notify_author', 'rev_approval_notify_revisor', 'publish_scheduled_notify_admin', 'publish_scheduled_notify_author', 'publish_scheduled_notify_revisor', 'use_notification_buffer'],
 	'notifications' =>		 [true],
 	'integrations' =>		 [true],
@@ -1279,6 +1280,36 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 	?>
 	</div>
 	<?php
+
+	if (!$sitewide && !$customize_defaults) :
+		$show_retention_form = true;
+		$option_name = 'max_revision_days';
+		$days = \PublishPress\Revisions\PastRevisionRetention::days();
+		$this->register_option($option_name);
+		?>
+		<div class="agp-vspaced_input" style="vertical-align: middle;">
+			<label for="<?php echo esc_attr($option_name); ?>"><?php esc_html_e('Maximum days to keep a revision', 'revisionary'); ?></label>
+			<input name="<?php echo esc_attr($option_name); ?>" type="text" id="<?php echo esc_attr($option_name); ?>" size="10"
+				value="<?php echo esc_attr($days ?: ''); ?>" placeholder="<?php esc_attr_e('(unlimited)', 'revisionary'); ?>"
+				inputmode="numeric" style="vertical-align:middle" autocomplete="off" />
+			<button type="submit" class="button" form="rvy-retention-form" <?php disabled(!$days); ?>>
+				<?php esc_html_e('Process Now', 'revisionary'); ?>
+			</button>
+			<div class="rvy-subtext"><?php esc_html_e('Leave blank or enter 0 to keep revisions indefinitely. Process Now uses the saved setting.', 'revisionary'); ?></div>
+			<?php if (isset($_GET['rvy_retention_queued'])) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only. ?>
+				<?php if ('1' === $_GET['rvy_retention_queued']) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+					<div class="notice notice-success" role="status">
+						<p><?php esc_html_e('Past revision cleanup has been queued.', 'revisionary'); ?></p>
+					</div>
+				<?php else : ?>
+					<div class="notice notice-error" role="status">
+						<p><?php esc_html_e('Past revision cleanup could not be queued.', 'revisionary'); ?></p>
+					</div>
+				<?php endif; ?>
+			<?php endif; ?>
+		</div>
+		<?php
+	endif;
 
 	do_action('revisionary_option_ui_archive', $this, $sitewide, $customize_defaults);
 
@@ -2761,6 +2792,12 @@ echo "javascript:if (confirm('"
 </div>
 
 </form>
+<?php if (!empty($show_retention_form)) : ?>
+	<form id="rvy-retention-form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+		<input type="hidden" name="action" value="rvy_process_past_revision_retention" />
+		<?php wp_nonce_field('rvy-process-past-revision-retention'); ?>
+	</form>
+<?php endif; ?>
 
 <p style='clear:both'></p>
 
