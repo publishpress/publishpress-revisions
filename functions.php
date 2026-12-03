@@ -16,11 +16,197 @@ function revisionary_unrevisioned_postmeta() {
 
 	$exclude = array_merge(
 		$exclude, 
-        array_fill_keys(['_rvy_publication_error', '_rvy_approval_digest', '_rvy_author_selection', '_rvy_author_selector', '_rvy_base_post_id', '_rvy_has_revisions', '_rvy_published_gmt', '_rvy_approved_by', '_rvy_updated_by', '_pp_is_autodraft', '_pp_last_parent', '_edit_lock', '_edit_last', '_wp_old_slug', '_wp_attached_file', '_menu_item_classes', '_menu_item_menu_item_parent', '_menu_item_object', '_menu_item_object_id', '_menu_item_target', '_menu_item_type', '_menu_item_url', '_menu_item_xfn', '_rs_file_key', '_scoper_custom', '_scoper_last_parent', '_wp_attachment_backup_sizes', '_wp_attachment_metadata', '_wp_trash_meta_status', '_wp_trash_meta_time', '_last_attachment_ids', '_last_category_ids', '_encloseme', '_pingme', '_pp_statuses_last_main_status', 'peepso_postnotify', '_peepso_postnotify', '_rvy_subpost_original_source_id', 'jr_listing_views', '_jr_listing_views', '_wpas_*'], true)
+        array_fill_keys(['_rvy_attachment_revision_directory', '_rvy_publication_error', '_rvy_approval_digest', '_rvy_author_selection', '_rvy_author_selector', '_rvy_base_post_id', '_rvy_has_revisions', '_rvy_published_gmt', '_rvy_approved_by', '_rvy_updated_by', '_pp_is_autodraft', '_pp_last_parent', '_edit_lock', '_edit_last', '_wp_old_slug', '_wp_attached_file', '_menu_item_classes', '_menu_item_menu_item_parent', '_menu_item_object', '_menu_item_object_id', '_menu_item_target', '_menu_item_type', '_menu_item_url', '_menu_item_xfn', '_rs_file_key', '_scoper_custom', '_scoper_last_parent', '_wp_attachment_backup_sizes', '_wp_attachment_metadata', '_wp_trash_meta_status', '_wp_trash_meta_time', '_last_attachment_ids', '_last_category_ids', '_encloseme', '_pingme', '_pp_statuses_last_main_status', 'peepso_postnotify', '_peepso_postnotify', '_rvy_subpost_original_source_id', 'jr_listing_views', '_jr_listing_views', '_wpas_*'], true)
 	);
 	
 	return array_keys(array_filter($exclude));
 }
+
+/**
+ * Resolve local attachment files strictly within this site's upload directory.
+ */
+function revisionary_local_attachment_file($attachment_id) {
+	$uploads = wp_get_upload_dir();
+	$root = empty($uploads['error']) ? realpath($uploads['basedir']) : false;
+	$attached = get_attached_file($attachment_id, true);
+	$file = $attached ? realpath($attached) : false;
+
+	if (!$root || !$file || !is_file($file) || !is_readable($file)) {
+		return false;
+	}
+
+	return 0 === strpos(wp_normalize_path($file), trailingslashit(wp_normalize_path($root))) ? $file : false;
+}
+
+/**
+ * Give the revision its own file and derivative images for native media editing.
+ */
+function revisionary_prepare_attachment_revision_files($published_id, $revision_id) {
+	$file = revisionary_local_attachment_file($published_id);
+	$error = new WP_Error('revisionary_media_stage_failed', __('The media file could not be staged for revision.', 'revisionary'));
+	if (!$file || 'attachment' !== get_post_type($revision_id)) {
+		return $error;
+	}
+
+	$directory = dirname($file) . '/rvy-revision-' . (int) $revision_id . '-' . wp_generate_uuid4();
+	if (!wp_mkdir_p($directory)) {
+		return $error;
+	}
+
+	update_post_meta($revision_id, '_rvy_attachment_revision_directory', basename($directory));
+	$destination = $directory . '/' . wp_basename($file);
+	if (!copy($file, $destination)) {
+		if (is_file($destination)) {
+			wp_delete_file($destination);
+		}
+		rmdir($directory);
+		return $error;
+	}
+
+	update_attached_file($revision_id, $destination);
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	wp_update_attachment_metadata($revision_id, wp_generate_attachment_metadata($revision_id, $destination));
+
+	return true;
+}
+
+function revisionary_attachment_revision_paths($revision_id, $published_id) {
+	$source = revisionary_local_attachment_file($revision_id);
+	$destination = revisionary_local_attachment_file($published_id);
+	$directory = get_post_meta($revision_id, '_rvy_attachment_revision_directory', true);
+	if (!$source || !$destination || !$directory
+		|| !rvy_in_revision_workflow($revision_id)
+		|| (int) rvy_post_id($revision_id) !== (int) $published_id
+		|| !preg_match('/^rvy-revision-' . (int) $revision_id . '-[a-f0-9-]{36}$/D', $directory)
+		|| wp_basename(dirname($source)) !== $directory
+		|| dirname(dirname($source)) !== dirname($destination)) {
+		return false;
+	}
+
+	$mime_type = get_post_mime_type($published_id);
+	$filetype = wp_check_filetype_and_ext($source, wp_basename($destination));
+	if (!$mime_type || $mime_type !== $filetype['type']) {
+		return false;
+	}
+
+	return [$source, $destination];
+}
+
+/**
+ * Keep the public file path and replace the bytes only after a complete copy.
+ */
+function revisionary_apply_attachment_revision_files($revision_id, $published_id) {
+	$paths = revisionary_attachment_revision_paths($revision_id, $published_id);
+	$error = new WP_Error('revisionary_media_apply_failed', __('The revised media file could not be published.', 'revisionary'));
+	if (!$paths) {
+		return $error;
+	}
+
+	[$source, $destination] = $paths;
+	$source_hash = hash_file('sha256', $source);
+	if ($source_hash && $source_hash === hash_file('sha256', $destination)) {
+		return true;
+	}
+
+	$tmp = tempnam(dirname($destination), '.rvy-');
+	if (!$tmp || dirname($tmp) !== dirname($destination)) {
+		if ($tmp) {
+			wp_delete_file($tmp);
+		}
+		return $error;
+	}
+
+	try {
+		if (!copy($source, $tmp) || !chmod($tmp, fileperms($destination) & 0777) || !rename($tmp, $destination)) {
+			return $error;
+		}
+	} finally {
+		if (is_file($tmp)) {
+			wp_delete_file($tmp);
+		}
+	}
+
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$disable_scaling = '__return_false';
+	add_filter('big_image_size_threshold', $disable_scaling, PHP_INT_MAX);
+	try {
+		$metadata = wp_generate_attachment_metadata($published_id, $destination);
+		update_attached_file($published_id, $destination);
+		if (is_array($metadata) && $metadata) {
+			wp_update_attachment_metadata($published_id, $metadata);
+		}
+		delete_post_meta($published_id, '_wp_attachment_backup_sizes');
+	} finally {
+		remove_filter('big_image_size_threshold', $disable_scaling, PHP_INT_MAX);
+	}
+
+	return true;
+}
+
+/**
+ * Delete only files inside the unique directory created for this revision.
+ */
+function revisionary_delete_attachment_revision_files($revision_id) {
+	$directory = get_post_meta($revision_id, '_rvy_attachment_revision_directory', true);
+	if (!$directory || !preg_match('/^rvy-revision-' . (int) $revision_id . '-[a-f0-9-]{36}$/D', $directory)) {
+		return;
+	}
+
+	$file = revisionary_local_attachment_file($revision_id);
+	if (!$file || wp_basename(dirname($file)) !== $directory) {
+		return;
+	}
+
+	$path = dirname($file);
+	foreach (glob($path . '/*') ?: [] as $entry) {
+		if (!is_link($entry) && is_file($entry)) {
+			wp_delete_file($entry);
+		}
+	}
+	if (is_dir($path)) {
+		rmdir($path);
+	}
+}
+
+add_action('delete_attachment', 'revisionary_delete_attachment_revision_files');
+add_action('before_delete_post', 'revisionary_delete_attachment_revision_files');
+
+// Collection requests power the media picker. Direct edits by ID use the
+// existing attachment permission checks and do not go through these filters.
+function revisionary_exclude_staged_media($query_args) {
+	$query_args['rvy_exclude_staged_media'] = true;
+	return $query_args;
+}
+add_filter('rest_attachment_query', 'revisionary_exclude_staged_media');
+add_filter('ajax_query_attachments_args', 'revisionary_exclude_staged_media');
+add_filter('posts_where', static function ($where, $query) {
+	if (!$query->get('rvy_exclude_staged_media')) {
+		return $where;
+	}
+
+	global $wpdb;
+	$statuses = array_values(rvy_revision_statuses());
+	if ($statuses) {
+		$placeholders = implode(', ', array_fill(0, count($statuses), '%s'));
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The placeholders are generated from the status count.
+		$where .= $wpdb->prepare(" AND $wpdb->posts.post_mime_type NOT IN ($placeholders)", $statuses);
+	}
+	return $where;
+}, 10, 2);
+
+add_filter('media_row_actions', static function ($actions, $post) {
+	if ('inherit' === $post->post_status && rvy_is_supported_post_type('attachment')
+		&& !rvy_in_revision_workflow($post) && current_user_can('copy_post', $post->ID)
+		&& rvy_post_revision_supported($post)) {
+		$actions['rvy-revise'] = sprintf('<a href="%s">%s</a>',
+			esc_url(rvy_creation_action_url($post->ID, 'revise')),
+			esc_html__('Create Revision', 'revisionary')
+		);
+	}
+
+	return $actions;
+}, 10, 2);
+
 
 /**
  * Sanitizes a string entry

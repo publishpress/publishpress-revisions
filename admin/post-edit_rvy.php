@@ -152,7 +152,7 @@ class RvyPostEdit {
             if (rvy_post_revision_supported($post)) {
 	            $status_obj = get_post_status_object($post->post_status);
 
-                if (('future' != $post->post_status) && (!empty($status_obj->public) || !empty($status_obj->private) || rvy_get_option('pending_revision_unpublished'))) {
+                if (('future' != $post->post_status) && (!empty($status_obj->public) || !empty($status_obj->private) || ('attachment' === $post->post_type && 'inherit' === $post->post_status) || rvy_get_option('pending_revision_unpublished'))) {
                     wp_enqueue_script('rvy_object_edit', RVY_URLPATH . "/admin/rvy_post-classic-edit{$suffix}.js", ['jquery', 'jquery-form'], PUBLISHPRESS_REVISIONS_VERSION, true);
 
                     $args = array_merge($args, \PublishPress\Revisions\PostEditorWorkflowUI::postLinkParams(compact('post', 'do_pending_revisions', 'do_scheduled_revisions')));

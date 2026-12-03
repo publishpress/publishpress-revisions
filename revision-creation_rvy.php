@@ -290,6 +290,10 @@ class RevisionCreation {
 		$main_post_id = $is_revision ? rvy_post_id($post_id) : $post_id;
 
         $published_post = get_post($main_post_id);
+        if ($published_post && 'attachment' === $published_post->post_type
+            && (!rvy_is_supported_post_type('attachment') || 'inherit' !== $published_post->post_status)) {
+            return 0;
+        }
         if (rvy_builder_schema_blocked($published_post)) {
             return new \WP_Error('builder_storage_schema', __('Page Builder integration requires Revisions Pro to be set to standard storage schema.', 'revisionary'));
         }
@@ -565,6 +569,15 @@ class RevisionCreation {
             wp_delete_post($revision_id, true);
             return $meta_result;
         }
+
+		if ('attachment' === get_post_type($main_post_id)) {
+			$staged = revisionary_prepare_attachment_revision_files($main_post_id, $revision_id);
+			if (is_wp_error($staged)) {
+				revisionary_delete_attachment_revision_files($revision_id);
+				wp_delete_post($revision_id, true);
+				return $staged;
+			}
+		}
 
 		if ($main_post_id != $revision_id) {
 			rvy_update_post_meta($revision_id, '_rvy_base_post_id', $main_post_id);
