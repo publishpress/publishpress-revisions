@@ -1297,13 +1297,15 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 			</button>
 			<div class="rvy-subtext"><?php esc_html_e('Leave blank or enter 0 to keep revisions indefinitely. Process Now uses the saved setting.', 'revisionary'); ?></div>
 			<?php if (isset($_GET['rvy_retention_queued'])) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only. ?>
-				<p role="status">
 				<?php if ('1' === $_GET['rvy_retention_queued']) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
-					<?php esc_html_e('Past revision cleanup has been queued.', 'revisionary'); ?>
+					<div class="notice notice-success" role="status">
+						<p><?php esc_html_e('Past revision cleanup has been queued.', 'revisionary'); ?></p>
+					</div>
 				<?php else : ?>
-					<?php esc_html_e('Past revision cleanup could not be queued.', 'revisionary'); ?>
+					<div class="notice notice-error" role="status">
+						<p><?php esc_html_e('Past revision cleanup could not be queued.', 'revisionary'); ?></p>
+					</div>
 				<?php endif; ?>
-				</p>
 			<?php endif; ?>
 		</div>
 		<?php
