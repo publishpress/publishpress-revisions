@@ -57,7 +57,7 @@ jQuery(document).ready( function($) {
 				var url = 'javascript:void(0)';
             }
 
-			if (rvyObjEdit[rvyObjEdit.currentStatus + 'ActionCaption']) {
+			if (rvyObjEdit[rvyObjEdit.currentStatus + 'ActionCaption'] || ('draft' === rvyObjEdit.currentStatus && rvyObjEdit.canPublish)) {
                 var approveButtonHTML = '';
 
                 var selectedDateHTML = $('#timestamp').html();
@@ -105,8 +105,8 @@ jQuery(document).ready( function($) {
                 $(refSelector).after(
                     '<div class="rvy-creation-ui" style="float:left; padding-left:10px; margin-bottom: 10px">'
 
-                    + '<a href="' + url + '" class="button revision-approve" role="button">'
-                    + actionCaption + '</a>'
+                    + (actionCaption ? '<a href="' + url + '" class="button revision-approve" role="button">'
+                    + actionCaption + '</a>' : '')
                 
                     + approveButtonHTML
 
