@@ -564,6 +564,7 @@ class RevisionCreation {
 		}
 
 		if ($meta_source !== $main_post_id) {
+			wp_set_object_terms($revision_id, null, 'category');
 			revisionary_copy_terms($meta_source, $revision_id);
 			$meta_result = revisionary_copy_postmeta($meta_source, $revision_id, ['skip_unsafe_meta' => true]);
 
