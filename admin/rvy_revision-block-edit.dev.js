@@ -460,7 +460,15 @@ jQuery(document).ready(function ($) {
 
 			// @todo: abstract this for other workflows
             rvyObjEdit.currentStatus = 'pending';
-            $('.rvy-current-status').html(rvyObjEdit[rvyObjEdit.currentStatus + 'StatusCaption']);
+            if (rvyObjEdit.revisionStatusRestRoute && wp.apiFetch) {
+                var separator = rvyObjEdit.revisionStatusRestRoute.includes('?') ? '&' : '?';
+                wp.apiFetch({path: rvyObjEdit.revisionStatusRestRoute + separator + 'context=edit&_fields=rvy_revision_status_label'}).then(function (saved) {
+                    if (saved.rvy_revision_status_label) {
+                        revisionStatusLabel = saved.rvy_revision_status_label;
+                        $('.rvy-current-status').text(revisionStatusLabel);
+                    }
+                }).catch(function () {});
+            }
             $('.revision-preview').attr('href', rvyObjEdit[rvyObjEdit.currentStatus + 'CompletedURL']).show();
             $('.revision-edit').attr('href', rvyObjEdit[rvyObjEdit.currentStatus + 'CompletedEditURL']).show();
 
