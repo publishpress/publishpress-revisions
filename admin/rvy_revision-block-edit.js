@@ -41,6 +41,23 @@ jQuery(document).ready(function ($) {
 	}
 
 	// Initialization operations to perform once React loads the relevant elements
+    var revisionStatusLabel = rvyObjEdit.currentRevisionStatusLabel || '';
+    var previousSavedStatusLabel;
+    if (window.wp && wp.data) {
+        wp.data.subscribe(function () {
+            var editor = wp.data.select('core/editor');
+            if (!editor || !editor.getCurrentPost || RvyIsNativeRevisionComparison()) return;
+
+            var saved = editor.getCurrentPost();
+            if (!saved || Number(saved.id) !== Number(rvyObjEdit.postID)
+                || !saved.rvy_revision_status_label || saved.rvy_revision_status_label === previousSavedStatusLabel) return;
+
+            previousSavedStatusLabel = saved.rvy_revision_status_label;
+            revisionStatusLabel = previousSavedStatusLabel;
+            $('.rvy-current-status').text(revisionStatusLabel);
+        });
+    }
+
     var RvyInitializeBlockEditorModifications = function () {
         if (($('button.editor-post-publish-button').length || $('button.editor-post-publish-panel__toggle').length) && ($('button.editor-post-switch-to-draft').length || $('button.editor-post-save-draft').length)) {
 			clearInterval(RvyInitInterval);
@@ -223,7 +240,9 @@ jQuery(document).ready(function ($) {
 
             var currentStatusCaption;
 
-            if (typeof rvyObjEdit[rvyObjEdit.currentStatus + 'StatusCaption'] !== 'undefined') {
+            if (revisionStatusLabel) {
+                currentStatusCaption = $('<span>').text(revisionStatusLabel).html();
+            } else if (typeof rvyObjEdit[rvyObjEdit.currentStatus + 'StatusCaption'] !== 'undefined') {
                 currentStatusCaption = rvyObjEdit[rvyObjEdit.currentStatus + 'StatusCaption'];
             } else {
                 currentStatusCaption = '';
