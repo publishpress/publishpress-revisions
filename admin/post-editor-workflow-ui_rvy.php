@@ -56,8 +56,8 @@ class PostEditorWorkflowUI {
                 $vars['currentStatus'] = 'pending';
         }
 
-        $revision_status = get_post_status_object($post->post_mime_type);
-        $vars['currentRevisionStatusLabel'] = $revision_status ? $revision_status->label : '';
+        $vars['currentRevisionStatusLabel'] = rvy_editor_revision_status_label($post->ID);
+        $vars['revisionStatusRestRoute'] = $block_editor ? rest_get_route_for_post($post) : '';
 
         $vars['pendingStatus'] = 'pending';
 
