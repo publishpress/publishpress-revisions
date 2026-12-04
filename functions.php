@@ -1150,6 +1150,18 @@ function rvy_has_revisor_capabilities($caps) {
 
 add_action('rest_api_init', function () {
     foreach (get_post_types(['show_in_rest' => true], 'objects') as $type) {
+        register_rest_field($type->name, 'rvy_revision_status_label', [
+            'get_callback' => static function ($record) {
+                $revision = get_post((int) ($record['id'] ?? 0));
+                if ($revision && current_user_can('edit_post', $revision->ID) && ($status = rvy_in_revision_workflow($revision))) {
+                    $status_object = get_post_status_object($status);
+                    return $status_object ? $status_object->label : '';
+                }
+                return '';
+            },
+            'schema' => ['type' => 'string', 'context' => ['edit']],
+        ]);
+
         add_filter('rest_pre_insert_' . $type->name, function ($prepared, $request) use ($type) {
             if (is_wp_error($prepared)) { return $prepared; }
             $id = absint($request->get_param('id'));

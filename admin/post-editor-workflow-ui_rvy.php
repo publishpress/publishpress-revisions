@@ -56,6 +56,9 @@ class PostEditorWorkflowUI {
                 $vars['currentStatus'] = 'pending';
         }
 
+        $revision_status = get_post_status_object($post->post_mime_type);
+        $vars['currentRevisionStatusLabel'] = $revision_status ? $revision_status->label : '';
+
         $vars['pendingStatus'] = 'pending';
 
         $vars['disableRecaption'] = version_compare($wp_version, '5.9-beta', '>=') || is_plugin_active('gutenberg/gutenberg.php');
