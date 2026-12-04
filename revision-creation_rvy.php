@@ -567,6 +567,16 @@ class RevisionCreation {
 			revisionary_copy_terms($meta_source, $revision_id);
 			$meta_result = revisionary_copy_postmeta($meta_source, $revision_id, ['skip_unsafe_meta' => true]);
 
+			// Core autosaves have no term snapshot. Clear only the default category
+			// inserted by WordPress, preserving other assignments on the new revision.
+			if (wp_is_post_autosave($meta_source) && !get_post_meta($meta_source, '_rvy_base_post_id', true)) {
+				$default_category = (int) get_option('default_category');
+				$categories = wp_get_object_terms($revision_id, 'category', ['fields' => 'ids']);
+				if ($default_category && !is_wp_error($categories) && array_map('intval', $categories) === [$default_category]) {
+					wp_set_object_terms($revision_id, [], 'category');
+				}
+			}
+
 			// For taxonomies and meta keys not stored for the autosave, use published copies
 			revisionary_copy_terms($main_post_id, $revision_id, ['empty_target_only' => true]);
 			if (!is_wp_error($meta_result)) {
