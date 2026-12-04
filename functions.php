@@ -443,6 +443,24 @@ function rvy_hide_submit_button($revision_id) {
         && current_user_can('approve_revision', $revision_id);
 }
 
+/** Resolve the editor caption from the persisted workflow status. */
+function rvy_editor_revision_status_label($post_id) {
+    $status = get_post_field('post_mime_type', $post_id, 'raw');
+    if (!$status || !rvy_is_revision_status($status)) {
+        return '';
+    }
+
+    if (class_exists('PublishPress_Statuses\\Revisions') && class_exists('PublishPress_Statuses')) {
+        $status_object = \PublishPress_Statuses::instance()->get_post_status_object($status);
+        if (!empty($status_object->label)) {
+            return $status_object->label;
+        }
+    }
+
+    $status_object = get_post_status_object($status);
+    return $status_object->label ?? $status;
+}
+
 function rvy_from_revision_workflow($post, $args=[]) {
     if (!empty($post) && is_numeric($post)) {
 		$post = get_post($post);
@@ -1153,9 +1171,8 @@ add_action('rest_api_init', function () {
         register_rest_field($type->name, 'rvy_revision_status_label', [
             'get_callback' => static function ($record) {
                 $revision = get_post((int) ($record['id'] ?? 0));
-                if ($revision && current_user_can('edit_post', $revision->ID) && ($status = rvy_in_revision_workflow($revision))) {
-                    $status_object = get_post_status_object($status);
-                    return $status_object ? $status_object->label : '';
+                if ($revision && rvy_in_revision_workflow($revision) && current_user_can('edit_post', $revision->ID)) {
+                    return rvy_editor_revision_status_label($revision->ID);
                 }
                 return '';
             },
