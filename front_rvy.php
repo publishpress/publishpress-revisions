@@ -680,6 +680,8 @@ class RevisionaryFront {
 			}
 
 			$is_past_revision = ('revision' === $post->post_type);
+			$can_approve = !$is_past_revision && current_user_can('approve_revision', $revision_id);
+			$publish_url = '';
 			if ($is_past_revision) {
 				$publish_url = $can_publish
 					? wp_nonce_url(rvy_admin_url("admin.php?page=rvy-revisions&revision=$revision_id&action=restore$redirect_arg"), "restore-post_$published_post_id|$revision_id")
@@ -689,9 +691,11 @@ class RevisionaryFront {
 				$submit_url = rvy_admin_url("admin.php?page=rvy-revisions&revision=$revision_id&action=submit$redirect_arg");
 				$submit_url = apply_filters('revisionary_preview_submit_url', $submit_url, $revision_id);
 				$submit_url = wp_nonce_url($submit_url, "submit-post_$published_post_id|$revision_id");
-					$publish_url =  wp_nonce_url( rvy_admin_url("admin.php?page=rvy-revisions&revision=$revision_id&action=approve$redirect_arg"), "approve-post_$published_post_id|$revision_id" );
 				}
-			} elseif ($can_approve = current_user_can('approve_revision', $revision_id)) {
+				if ($can_approve) {
+					$publish_url = wp_nonce_url( rvy_admin_url("admin.php?page=rvy-revisions&revision=$revision_id&action=approve$redirect_arg"), "approve-post_$published_post_id|$revision_id" );
+				}
+			} elseif ($can_approve) {
 				if ( !in_array( $post->post_mime_type, array( 'future-revision', 'inherit' ), true ) ) {
 					$publish_url = wp_nonce_url( rvy_admin_url("admin.php?page=rvy-revisions&revision=$revision_id&action=approve$redirect_arg"), "approve-post_$published_post_id|$revision_id" );
 
@@ -748,9 +752,9 @@ class RevisionaryFront {
 						$publish_button = '';
 					}
 
-					if ($can_publish || !empty($can_approve)) {
+					if ($can_approve && $publish_url) {
 						$publish_caption = $approve_caption;
-						$publish_button .= ($can_publish) ? '<a href="' . $publish_url . '" class="button button-primary rvy-approve-revision">' . $publish_caption . '</a>' : '';
+						$publish_button .= '<a href="' . $publish_url . '" class="button button-primary rvy-approve-revision">' . $publish_caption . '</a>';
 					}
 					
 					if (!empty($_REQUEST['elementor-preview'])) {													//phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -779,9 +783,9 @@ class RevisionaryFront {
 					if ('future-revision' != $post->post_mime_type) {
 						$approve_caption = esc_html__( 'Approve', 'revisionary' );
 
-						if ($can_publish && !defined('REVISIONARY_PREVIEW_NO_DECLINE_BUTTON')) {
+						if ($can_approve && current_user_can('set_revision_pending-revision', $revision_id) && !defined('REVISIONARY_PREVIEW_NO_DECLINE_BUTTON')) {
 							$decline_url = wp_nonce_url(admin_url("post.php?post=$revision_id&action=decline_revision"), "decline-revision_{$post->ID}");
-							$decline_button = ($can_publish) ? '<a href="' . $decline_url . '" class="button button-secondary">' . esc_html__('Decline', 'revisionary') . '</a>' : '';
+							$decline_button = '<a href="' . $decline_url . '" class="button button-secondary">' . esc_html__('Decline', 'revisionary') . '</a>';
 						} else {
 							$decline_button = '';
 						}
@@ -791,7 +795,7 @@ class RevisionaryFront {
 						if ( strtotime( $post->post_date_gmt ) > agp_time_gmt() ) {
 							$class = 'pending_future';
 							$approve_caption = esc_html__('Schedule', 'revisionary');
-							$publish_button = ($can_publish || !empty($can_approve)) ? '<a href="' . $publish_url . '" class="button button-primary rvy-approve-revision">' . $approve_caption . '</a>' : '';
+							$publish_button = ($can_approve && $publish_url) ? '<a href="' . $publish_url . '" class="button button-primary rvy-approve-revision">' . $approve_caption . '</a>' : '';
 							
 							if ('pending-revision' == $post->post_mime_type) {
 								if (!empty($_REQUEST['elementor-preview'])) {												//phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -812,7 +816,7 @@ class RevisionaryFront {
 							$class = 'pending';
 							$status_obj = get_post_status_object(get_post_field('post_status', rvy_post_id($revision_id)));
 							$publish_caption = (!empty($status_obj->public) || !empty($status_obj->private)) ? esc_html__('Approve', 'revisionary') : $approve_caption;
-							$publish_button = ($can_publish || !empty($can_approve)) ? '<a href="' . $publish_url . '" class="button button-primary rvy-approve-revision">' . $publish_caption . '</a>' : '';
+							$publish_button = ($can_approve && $publish_url) ? '<a href="' . $publish_url . '" class="button button-primary rvy-approve-revision">' . $publish_caption . '</a>' : '';
 							
 							if ('pending-revision' == $post->post_mime_type) {
 								if (!empty($_REQUEST['elementor-preview'])) {				// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -847,7 +851,7 @@ class RevisionaryFront {
 						$class = 'future';
 						
 						$edit_url = rvy_admin_url("post.php?action=edit&amp;post=$revision_id");
-						$publish_button = ($can_publish) ? '<a href="' . $publish_url . '" class="button button-primary">' . esc_html__( 'Publish Now', 'revisionary' ) . '</a>' : '';
+						$publish_button = ($can_publish && $publish_url) ? '<a href="' . $publish_url . '" class="button button-primary">' . esc_html__( 'Publish Now', 'revisionary' ) . '</a>' : '';
 						
 						if (!empty($_REQUEST['elementor-preview'])) {													//phpcs:ignore WordPress.Security.NonceVerification.Recommended
 								$message = sprintf( esc_html__('This is a %s (for %s). %s %s %s', 'revisionary'), pp_revisions_status_label('future-revision', 'name'), $date, '', '', '' );
