@@ -61,6 +61,24 @@ class Revisionary_Submittee {
 		if (!empty($_REQUEST['add_revisions_index'])) {													// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$wpdb->query("CREATE INDEX pp_revisions ON $wpdb->posts (comment_count, post_mime_type)");  // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
 		}
+        // The options form has already passed its nonce and capability checks above.
+        if ('update' === $action && 'options' === $_POST['rvy_submission_topic']) {
+            $page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+            $tab = isset($_POST['ppr_tab']) ? sanitize_key(wp_unslash($_POST['ppr_tab'])) : '';
+            if (in_array($page, ['revisionary-settings', 'rvy-net_options', 'rvy-default_options'], true)
+                && in_array($tab, ['revisions', 'ppr-tab-revisions'], true)) {
+                $subtab = isset($_POST['ppr_subtab']) ? sanitize_key(wp_unslash($_POST['ppr_subtab'])) : '';
+                $url = add_query_arg([
+                    'page' => $page,
+                    'ppr_tab' => 'revisions',
+                    'ppr_subtab' => in_array($subtab, ['preview', 'comparison', 'other'], true) ? $subtab : 'preview',
+                ], is_network_admin() ? network_admin_url('admin.php') : admin_url('admin.php'));
+
+                if (wp_safe_redirect($url, 303)) {
+                    exit;
+                }
+            }
+        }
 	}
 	
     /** Sanitize one unslashed native setting independently of form transport. */
