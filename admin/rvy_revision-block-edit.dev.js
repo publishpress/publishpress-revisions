@@ -403,7 +403,10 @@ jQuery(document).ready(function ($) {
 
         $('button.post-schedule-footnote').toggle(!/\d/.test($('button.edit-post-post-schedule__toggle').html()));
 
-        $('button.editor-post-trash').parent().css('text-align', 'right');
+        // The newer post summary shares this container with other sidebar controls.
+        $('button.editor-post-trash').filter(function () {
+            return !$(this).closest('.editor-post-summary').length;
+        }).parent().css('text-align', 'right');
 	}
 
     var RvyUIInterval = setInterval(RvySubmissionUI, 100);
