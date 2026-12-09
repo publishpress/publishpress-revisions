@@ -197,6 +197,21 @@ jQuery(document).ready(function ($) {
 
         $('button.edit-post-post-visibility__toggle, div.editor-post-url__panel-dropdown, div.components-checkbox-control').closest("div.editor-post-panel__row").hide();
 
+        var postSummary = $('.editor-post-summary').first();
+        var deleteButton = postSummary.find('button.editor-post-trash').first();
+        if (postSummary.length) {
+            var statusLabel = wp.i18n.__('Status');
+            postSummary.find('.dataforms-layouts-panel__field-trigger').filter(function () {
+                return $(this).children('.dataforms-layouts-panel__field-label').text().trim() === statusLabel;
+            }).hide();
+
+            // If the summary rendered before its trash button, move only our controls.
+            var submission = postSummary.find('.rvy-submission-div').first();
+            if (deleteButton.length && submission.length && !submission.next().is(deleteButton)) {
+                submission.insertBefore(deleteButton);
+            }
+        }
+
         refSelector = 'button.editor-post-trash';
         refSelectorUseParent = false;
         refSelectorBefore = true;
@@ -388,7 +403,9 @@ jQuery(document).ready(function ($) {
                         + rvyPreviewLink
                         + '</div>';
 
-                    if (refSelector === '.editor-post-summary') {
+                    if (deleteButton.length) {
+                        deleteButton.before(buttonUI);
+                    } else if (refSelector === '.editor-post-summary') {
                         uiLoc.first().append(buttonUI);
                     } else if (refSelectorBefore) {
                         $(uiLoc).before(buttonUI);
@@ -402,7 +419,10 @@ jQuery(document).ready(function ($) {
 
 			$('.edit-post-post-schedule__toggle').after('<button class="components-button is-tertiary post-schedule-footnote" disabled>' + rvyObjEdit.onApprovalCaption + '</button>');
 
-            $('button.editor-post-trash').insertBefore('div.rvy-author-selection:first');
+            // Leave the React-managed trash button in its original post summary container.
+            $('button.editor-post-trash').filter(function () {
+                return !$(this).closest('.editor-post-summary').length;
+            }).insertBefore('div.rvy-author-selection:first');
         }
 
         refSelector = null;
