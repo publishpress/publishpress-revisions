@@ -700,6 +700,27 @@ margin-bottom: 8px;
 border-left: 1px solid #cc1818;
 }
 
+/* Match the post summary's inline padding when revision controls follow it. */
+.editor-sidebar__panel .editor-post-summary + .rvy-creation-ui {
+    margin-inline: 16px;
+}
+
+.editor-sidebar__panel .rvy-creation-ui a.revision-approve,
+.editor-sidebar__panel .rvy-creation-ui a.revision-decline,
+.editor-sidebar__panel .rvy-creation-ui a.revision-preview,
+.editor-sidebar__panel .rvy-creation-ui a.revision-edit {
+    display: block;
+    width: 100%;
+    margin-inline: 0 !important;
+    box-sizing: border-box;
+}
+
+.editor-sidebar__panel .rvy-creation-ui button.revision-approve,
+.editor-sidebar__panel .rvy-creation-ui button.revision-preview {
+    width: 100%;
+    box-sizing: border-box;
+}
+
 .rvy-metabox-links li span {
 white-space: nowrap;
 }
