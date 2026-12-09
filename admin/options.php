@@ -290,7 +290,7 @@ $this->option_captions = apply_filters('revisionary_option_captions',
 	'revision_edit_disable_rank_math' => 		esc_html__('Disable Rank Math SEO panel for Revision edit', 'revisionary'),
 	'enable_postmeta_revision' =>				esc_html__('Allow custom fields (post meta) to be revisioned', 'revisionary'),
 	'submit_permission_enables_creation' =>		esc_html__('Permission for Submit Revision also enables Revision creation', 'revisionary'),
-	'enable_classic_metaboxes' =>				esc_html__('Enable classic metaboxes in editor', 'revisionary'),
+	'enable_classic_metaboxes' =>				esc_html__('Enable Revisions metaboxes in Classic Editor', 'revisionary'),
 	]
 );
 
@@ -360,7 +360,7 @@ $this->form_options = apply_filters('revisionary_option_sections', [
 			}
 
 			if ( $hint_text && $this->display_hints ) {
-				echo "<div class='rvy-subtext'>";
+				echo '<div class="' . esc_attr($args['hint_class'] ?? 'rvy-subtext') . '">';
 				
 				if (!empty($args['no_escape'])) {
 					echo $hint_text;			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -1712,22 +1712,19 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 		echo '<br><br>';
 	}
 
-    $this->option_checkbox( 'create_revision_reuse_unsubmitted', $tab, $section, '', '' );
+	$this->option_checkbox( 'create_revision_direct_link', $tab, $section, __('The editor button creates a revision externally. Enable this setting to open it in a separate editor at creation.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
+	$this->option_checkbox( 'create_revision_reuse_unsubmitted', $tab, $section, __('If a user asks to create a revision but already has an unsubmitted revision for the same page, open the existing revision for editing.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 
 	$hide = empty(rvy_get_option('revision_limit_per_post'));
 	$hint = esc_html__('Work around cache plugin conflicts by requerying for revisions before suppressing the New Revision link.', 'revisionary');
 	$this->option_checkbox( 'revision_limit_compat_mode', $tab, $section, $hint, '', compact('hide') );
 
 	if (defined('PRESSPERMIT_VERSION')) {
-		$hint = '';
-		$this->option_checkbox( 'submit_permission_enables_creation', $tab, $section, $hint, '');
+		$this->option_checkbox( 'submit_permission_enables_creation', $tab, $section, __('If the Permissions plugin enables the user to Submit Revisions, also allow revision creation.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 	}
 
-	$hint = '';
-	$this->option_checkbox( 'allow_post_author_revision', $tab, $section, $hint, '');
+	$this->option_checkbox( 'allow_post_author_revision', $tab, $section, __('Normally, the revision author is tracked without modifying the original post author. Enable this setting to also allow the post author to be revised.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 
-	$hint = '';
-	$this->option_checkbox( 'create_revision_direct_link', $tab, $section, $hint, '');
 
 	$hint = '';
 	?>
@@ -1920,7 +1917,7 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 			$this->option_checkbox( 'rev_publication_delete_ed_comments', $tab, $section, '', '' );
 		}
 
-		$this->option_checkbox( 'copy_revision_comments_to_post', $tab, $section, '', '' );
+		$this->option_checkbox( 'copy_revision_comments_to_post', $tab, $section, __('When Editorial Comments are applied during the revision process, carry those over to the main post when the revision is published.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 
 		$hint = esc_html__('This may improve compatibility with some plugins.', 'revisionary');
 		$this->option_checkbox( 'trigger_post_update_actions', $tab, $section, $hint, '' );
@@ -1973,13 +1970,11 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 			$hint = esc_html__('Bypass the above restrictions for others\' revisions to logged in user\'s own posts.', 'revisionary');
 			$this->option_checkbox( 'admin_revisions_to_own_posts', $tab, $section, $hint, '' );
 
-			$hint = '';
-			$this->option_checkbox( 'view_filters_include_unsubmitted_revisions', $tab, $section, $hint, '' );
+			$this->option_checkbox( 'view_filters_include_unsubmitted_revisions', $tab, $section, __('If this setting is disabled, Unsubmitted Revisions can be listed by selecting the "Unsubmitted Revisions" view filter.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 
 			echo '<br>';
 
-			$hint = '';
-			$this->option_checkbox('admin_menu_pending_count_icon', $tab, $section, $hint, '');
+			$this->option_checkbox('admin_menu_pending_count_icon', $tab, $section, __('Display a revision count icon next to the "Revisions" admin menu caption.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 
 			$hint = esc_html__('If revisions were created for an editable page, include a floating Revisions button in front end views.', 'revisionary');
 			$this->option_checkbox('front_end_indicator', $tab, $section, $hint, '');
@@ -2429,52 +2424,25 @@ if (!empty($this->form_options[$tab][$section])) :?>
 		<table class="form-table rs-form-table" role="presentation" id="<?php echo esc_attr("ppr-tab-$section");?>"<?php echo ($setActiveTab != $section) ? ' style="display:none;"' : '' ?>><tr><td><div class="rvy-opt-wrap">
 
 		<?php
-		if (version_compare($wp_version, '7.0', '>=')) {
-			$hint = esc_html__("Disable this setting if visual comparison shows your changes incorrectly. Some page-builders and themes don't support the new style of WordPress revisions.", 'revisionary');
-			$check_args = [];
-			$setting = rvy_use_visual_compare();
-			if (!$setting && rvy_visual_compare_disabled()) {
-				$check_args['disabled'] = true;
-				$hint = esc_html__('This feature is incompatible with page builder plugins.', 'revisionary');
-			}
-			if ( ! defined( 'PUBLISHPRESS_REVISIONS_PRO_VERSION' ) ) {
-				$builder_promos = [];
-				foreach ( rvy_visual_compare_pro_builders() as $builder_name ) {
-					$builder_promos[] = '<a class="rvy-visual-compare-upgrade" href="' . esc_url( self::UPGRADE_PRO_URL ) . '" target="_blank" rel="noopener noreferrer">'
-						. sprintf(
-							/* translators: %s: page builder plugin name. */
-							esc_html__( 'Upgrade to Pro for visual comparison with %s.', 'revisionary' ),
-							esc_html( $builder_name )
-						) . '</a>';
-				}
-				$check_args['after_label'] = implode( ' ', $builder_promos );
-				if ( $builder_promos ) {
-					$hint = '';
-				}
-			}
-			$check_args['val'] = (int) $setting;
-			$this->option_checkbox('visual_compare', $tab, $section, $hint, '', $check_args);
-            $this->option_checkbox('visual_compare_javascript', $tab, $section, esc_html__("This supports the page's normal javascript behavior inside the compare window.", 'revisionary'));
-            do_action('revisionary_option_ui_builder_compare', $this, $tab, $section);
-
-			$hint = esc_html__('If enabled, Editors and Administrators can see unidentified internal fields keys in comparisons. An attempt is still made to suppress sensitive and transient fields.', 'revisionary');
-			echo '<div id="rvy-compare-other-internal-fields"' . (!$setting ? ' style="display:none"' : '') . '>';
-			$this->option_checkbox('rvy_compare_other_internal_fields', $tab, $section, $hint, '');
-			echo '</div>';
-			do_action('revisionary_option_ui_visual_compare_options', $this, $sitewide, $customize_defaults);
-			?>
-			<script type="text/javascript">
-			jQuery(function($) {
-				$('#visual_compare').on('change', function() {
-					$('#rvy-compare-other-internal-fields').toggle(this.checked);
-				});
-			});
-			</script>
-			<?php
-		}
-
+		$options_subtabs = [
+			'preview' => esc_html__('Preview', 'revisionary'),
+			'comparison' => esc_html__('Comparison', 'revisionary'),
+			'other' => esc_html__('Other', 'revisionary'),
+		];
+		$options_subtab = ('revisions' === $setActiveTab && isset($options_subtabs[$requested_subtab])) ? $requested_subtab : 'preview';
 		?>
-		<br />
+		<ul class="rvy-option-section-tabs">
+			<?php foreach ($options_subtabs as $slug => $caption) : ?>
+				<?php if ('preview' !== $slug) : ?>
+					<li aria-hidden="true">&nbsp;|&nbsp;</li>
+				<?php endif; ?>
+				<li class="<?php echo ($slug === $options_subtab) ? 'active' : ''; ?>">
+					<a href="#rvy-options-<?php echo esc_attr($slug); ?>" role="button" data-rvy-option-subtab="<?php echo esc_attr($slug); ?>"<?php if ($slug === $options_subtab) echo ' aria-current="true"'; ?>><?php echo esc_html($caption); ?></a>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+
+		<div id="rvy-options-preview" class="rvy-options-subpanel"<?php if ('preview' !== $options_subtab) echo ' style="display:none;"'; ?>>
 		<?php
 		$hint = esc_html__('Some themes may block revision preview.', 'revisionary');
 		$this->option_checkbox( 'revision_preview_links', $tab, $section, $hint, '' );
@@ -2543,13 +2511,67 @@ if (!empty($this->form_options[$tab][$section])) :?>
 			<?php
 		}
 		?>
+		</div>
 
+		<div id="rvy-options-comparison" class="rvy-options-subpanel"<?php if ('comparison' !== $options_subtab) echo ' style="display:none;"'; ?>>
+		<?php
+		if (version_compare($wp_version, '7.0', '>=')) {
+			$hint = esc_html__("Disable this setting if visual comparison shows your changes incorrectly. Some page-builders and themes don't support the new style of WordPress revisions.", 'revisionary');
+			$check_args = [];
+			$setting = rvy_use_visual_compare();
+			if (!$setting && rvy_visual_compare_disabled()) {
+				$check_args['disabled'] = true;
+				$hint = esc_html__('This feature is incompatible with page builder plugins.', 'revisionary');
+			}
+			if ( ! defined( 'PUBLISHPRESS_REVISIONS_PRO_VERSION' ) ) {
+				$builder_promos = [];
+				foreach ( rvy_visual_compare_pro_builders() as $builder_name ) {
+					$builder_promos[] = '<a class="rvy-visual-compare-upgrade" href="' . esc_url( self::UPGRADE_PRO_URL ) . '" target="_blank" rel="noopener noreferrer">'
+						. sprintf(
+							/* translators: %s: page builder plugin name. */
+							esc_html__( 'Upgrade to Pro for visual comparison with %s.', 'revisionary' ),
+							esc_html( $builder_name )
+						) . '</a>';
+				}
+				$check_args['after_label'] = implode( ' ', $builder_promos );
+				if ( $builder_promos ) {
+					$hint = '';
+				}
+			}
+			$check_args['val'] = (int) $setting;
+			$this->option_checkbox('visual_compare', $tab, $section, $hint, '', $check_args);
+            $this->option_checkbox('visual_compare_javascript', $tab, $section, esc_html__("This supports the page's normal javascript behavior inside the compare window.", 'revisionary'));
+            do_action('revisionary_option_ui_builder_compare', $this, $tab, $section);
+
+			$hint = esc_html__('If enabled, Editors and Administrators can see unidentified internal fields keys in comparisons. An attempt is still made to suppress sensitive and transient fields.', 'revisionary');
+			echo '<div id="rvy-compare-other-internal-fields"' . (!$setting ? ' style="display:none"' : '') . '>';
+			$this->option_checkbox('rvy_compare_other_internal_fields', $tab, $section, $hint, '');
+			echo '</div>';
+			do_action('revisionary_option_ui_visual_compare_options', $this, $sitewide, $customize_defaults);
+			?>
+			<script type="text/javascript">
+			jQuery(function($) {
+				$('#visual_compare').on('change', function() {
+					$('#rvy-compare-other-internal-fields').toggle(this.checked);
+				});
+			});
+			</script>
+			<?php
+		}
+
+		$this->option_checkbox( 'diff_display_strip_tags', $tab, $section, __('On the legacy Compare Revisions screen, strip HTML tags out of the displayed post content.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
+
+		$this->option_checkbox( 'compare_revisions_hide_copy_buttons', $tab, $section, __('On the legacy Compare Revisions screen, hide the copy buttons.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
+
+		?>
+		</div>
+
+		<div id="rvy-options-other" class="rvy-options-subpanel"<?php if ('other' !== $options_subtab) echo ' style="display:none;"'; ?>>
 		<?php
 		$hint = esc_html__('This should usually be enabled, except to work around conflicts with other another plugin\'s postmeta data.', 'revisionary');
 		$this->option_checkbox('enable_postmeta_revision', $tab, $section, $hint, '');
 		?>
 
-		<br>
 		<?php
 
 		$checkbox_args = [];
@@ -2585,14 +2607,7 @@ if (!empty($this->form_options[$tab][$section])) :?>
 			$this->option_checkbox('apply_post_exceptions', $tab, $section, $hint, '');
 		}
 
-		$hint = '';
-		$this->option_checkbox( 'diff_display_strip_tags', $tab, $section, $hint, '' );
-
-		$hint = '';
-		$this->option_checkbox( 'compare_revisions_hide_copy_buttons', $tab, $section, $hint, '' );
-
 		if (class_exists('RankMath')) {
-			echo '<br>';
 			$hint = esc_html__('Rank Math SEO may prevent Revision update on some sites.', 'revisionary');
 			$this->option_checkbox( 'revision_edit_disable_rank_math', $tab, $section, $hint, '' );
 		}
@@ -2622,9 +2637,7 @@ if (!empty($this->form_options[$tab][$section])) :?>
 
 		if (version_compare($wp_version, '7.0', '>=')) {
 			echo '<br>';
-			$hint = '';
-			$this->option_checkbox( 'enable_classic_metaboxes', $tab, $section, $hint, '' );
-		    echo '<br>';
+			$this->option_checkbox( 'enable_classic_metaboxes', $tab, $section, __('Display Submitted Revisions and Scheduled Revisions metaboxes in Classic Editor.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 		}
 
 		$hint = esc_html__( 'Show descriptive captions for PublishPress Revisions settings.', 'revisionary' );
@@ -2642,12 +2655,14 @@ if (!empty($this->form_options[$tab][$section])) :?>
 		}
 
 		if (empty($have_pp_revisions_index)) {
-			$this->option_checkbox('add_revisions_index', $tab, $section, '', '');
+			$this->option_checkbox('add_revisions_index', $tab, $section, __('This plugin repurposes the post_mime_type and comment_count columns of the posts table. Enable this setting to apply an index to improve query performance.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 		}
 
 		$hint = esc_html__('Plugin settings, New Revisions contents and related data will be deleted, but only after the last copy of Revisions / Revisions Pro is deleted.', 'revisionary');
 		$this->option_checkbox('delete_settings_on_uninstall', $tab, $section, $hint);
 		?>
+		</div>
+
 
 	</div></td></tr></table>
 	<?php endif; // any options accessable in this section

@@ -1,5 +1,23 @@
 jQuery(document).ready(function ($) {
 
+    var $optionsPanel = $('#ppr-tab-revisions');
+    var $optionsLinks = $optionsPanel.find('[data-rvy-option-subtab]');
+    var $subtabInput = $('input[name="ppr_subtab"]');
+
+    $optionsLinks.on('click keydown', function (e) {
+        if (e.type === 'keydown' && e.key !== ' ') {
+            return;
+        }
+
+        e.preventDefault();
+        var $link = $(this);
+        $optionsLinks.removeAttr('aria-current').parent().removeClass('active');
+        $link.attr('aria-current', 'true').parent().addClass('active');
+        $optionsPanel.find('.rvy-options-subpanel').hide();
+        $optionsPanel.find($link.attr('href')).show();
+        $subtabInput.val($link.data('rvy-option-subtab'));
+    });
+
     // Tabs
     var $tabsWrapper = $('#publishpress-revisions-settings-tabs');
     $tabsWrapper.find('li').click(function (e) {
@@ -16,10 +34,21 @@ jQuery(document).ready(function ($) {
         $('table[id^="ppr-"]').hide();
         $(panel).show();
         $('input[name="ppr_tab"]').val(panel);
+        if (panel === '#ppr-tab-revisions') {
+            $subtabInput.val($optionsLinks.filter('[aria-current="true"]').data('rvy-option-subtab'));
+        } else if (panel === '#ppr-tab-working_copy') {
+            $subtabInput.val($(panel).find('.rvy-option-section-tabs a[aria-current="true"]').attr('class'));
+        } else {
+            $subtabInput.val('');
+        }
         if (subtab) {
             $(panel).find('.rvy-option-section-tabs a.' + subtab).trigger('click');
         }
     });
+
+    if ($optionsPanel.is(':visible')) {
+        $subtabInput.val($optionsLinks.filter('[aria-current="true"]').data('rvy-option-subtab'));
+    }
 
     // Measure the actual row so the shortcut adapts to translated labels and sidebar widths.
     var $promo = $tabsWrapper.children('.rvy-notifications-promo-tab');
