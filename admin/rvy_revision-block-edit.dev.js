@@ -203,7 +203,10 @@ jQuery(document).ready(function ($) {
             var statusLabel = wp.i18n.__('Status');
             postSummary.find('.dataforms-layouts-panel__field-trigger').filter(function () {
                 return $(this).children('.dataforms-layouts-panel__field-label').text().trim() === statusLabel;
-            }).hide();
+            }).each(function () {
+                var row = $(this).closest('.dataforms-layouts-panel__field-dropdown-anchor');
+                (row.length ? row : $(this)).hide();
+            });
 
             var dateLabel = wp.i18n.__('Date');
             var dateField = postSummary.find('.dataforms-layouts-panel__field-trigger').filter(function () {
