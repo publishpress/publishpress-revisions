@@ -141,6 +141,11 @@ jQuery(document).ready( function($) {
 				elem = $('div.edit-post-post-schedule');
 			}
 
+			// WordPress 7.2 renders Date in the post summary instead of a scheduling panel.
+			if (!elem.length) {
+				elem = $('.editor-post-summary');
+			}
+
 			$(elem).first().after(html);
 
 			if (rvyCreationDisabled) {
