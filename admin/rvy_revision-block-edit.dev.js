@@ -205,6 +205,23 @@ jQuery(document).ready(function ($) {
                 return $(this).children('.dataforms-layouts-panel__field-label').text().trim() === statusLabel;
             }).hide();
 
+            var dateLabel = wp.i18n.__('Date');
+            var dateField = postSummary.find('.dataforms-layouts-panel__field-trigger').filter(function () {
+                return $(this).children('.dataforms-layouts-panel__field-label').text().trim() === dateLabel;
+            }).first();
+
+            if (dateField.length) {
+                var dateRow = dateField.closest('.dataforms-layouts-panel__field-dropdown-anchor');
+                if (!dateRow.length) {
+                    dateRow = dateField;
+                }
+
+                var statusRow = $('.edit-post-revision-status').first();
+                if (statusRow.length && !statusRow.next().is(dateRow)) {
+                    statusRow.insertBefore(dateRow);
+                }
+            }
+
             // If the summary rendered before its trash button, move only our controls.
             var submission = postSummary.find('.rvy-submission-div').first();
             if (deleteButton.length && submission.length && !submission.next().is(deleteButton)) {
