@@ -18,12 +18,12 @@ jQuery(document).ready( function($) {
 			var ediv = 'div.edit-post-sidebar ';
 
 			if (rvyObjEdit.scheduledRevisionsURL && !$(ediv + 'div.edit-post-last-revision__panel a.rvy-scheduled-revisions').length ) {
-				var sclone = $('div.edit-post-last-revision__panel a:first').clone().addClass('rvy-scheduled-revisions').attr('href', rvyObjEdit.scheduledRevisionsURL).html(rvyObjEdit.scheduledRevisionsCaption);
+				var sclone = $('div.edit-post-last-revision__panel a:first').clone().addClass('rvy-scheduled-revisions').attr('href', rvyObjEdit.scheduledRevisionsURL).html(rvyObjEdit.scheduledRevisionsCaption).show();
 				$(ediv + 'div.edit-post-last-revision__panel a:last').after(sclone);
 			}
 
 			if (rvyObjEdit.pendingRevisionsURL && !$(ediv + 'div.edit-post-last-revision__panel a.rvy-pending-revisions').length ) {
-				var pclone = $('div.edit-post-last-revision__panel a:first').clone().addClass('rvy-pending-revisions').attr('href', rvyObjEdit.pendingRevisionsURL).html(rvyObjEdit.pendingRevisionsCaption);
+				var pclone = $('div.edit-post-last-revision__panel a:first').clone().addClass('rvy-pending-revisions').attr('href', rvyObjEdit.pendingRevisionsURL).html(rvyObjEdit.pendingRevisionsCaption).show();
 				$(ediv + 'div.edit-post-last-revision__panel a:last').after(pclone);
 			}
 
@@ -66,6 +66,30 @@ jQuery(document).ready( function($) {
 	}
 
 	var RvySubmissionUI = function() {
+		if (RvyIsNativeRevisionComparison()) {
+			$('div.rvy-creation-ui').remove();
+			return;
+		}
+
+		var sidebar = $('.editor-sidebar__panel, .edit-post-sidebar');
+		sidebar.find('.editor-post-revisions, .editor-post-summary .dataforms-layouts-panel__field-trigger:has(a[href*="revision.php?revision="])').each(function() {
+			var indicator = $(this);
+			var row = indicator.closest('.dataforms-layouts-panel__field-dropdown-anchor, .editor-post-panel__row, .components-panel__row');
+			(row.length ? row : indicator).hide();
+		});
+
+		// Keep the plugin's scheduled and pending links in older versions of the sidebar.
+		sidebar.find('.editor-post-last-revision__title:not(.rvy-scheduled-revisions, .rvy-pending-revisions)').each(function() {
+			var link = $(this);
+			var panel = link.closest('.edit-post-last-revision__panel');
+			if (panel.length && !rvyObjEdit.scheduledRevisionsURL && !rvyObjEdit.pendingRevisionsURL) {
+				var row = panel.closest('.editor-post-panel__row, .components-panel__row');
+				(row.length ? row : panel).hide();
+			} else {
+				link.hide();
+			}
+		});
+
 		if (!initialSaveCompleted) {
 			return;
 		}
@@ -75,12 +99,14 @@ jQuery(document).ready( function($) {
 			return;
 		}
 
-		if (RvyIsNativeRevisionComparison()) {
-			$('div.rvy-creation-ui').remove();
-			return;
+		var trashButton = $('.editor-sidebar__panel button.editor-post-trash, .edit-post-sidebar button.editor-post-trash').first();
+		var creationUI = $('#rvy-creation-ui');
+
+		if (creationUI.length && trashButton.length && creationUI.next()[0] !== trashButton[0]) {
+			creationUI.insertBefore(trashButton);
 		}
 
-		if (rvyObjEdit.ajaxurl && !$('button.revision-approve').length) {
+		if (rvyObjEdit.ajaxurl && !creationUI.length && !$('button.revision-approve').length) {
 			var style = (rvyObjEdit.actionCaption == '') ? ' style="display:none"' : '';
 
 			if (rvyObjEdit.newRevisionDirectLink) {
@@ -88,16 +114,12 @@ jQuery(document).ready( function($) {
 				+ rvyObjEdit.actionTitle + '"' + style + '><button type="button" class="components-button revision-approve revision-create is-primary ppr-purple-button"' + style + '>'
 				+ rvyObjEdit.actionCaption + '</button></a>';
 			} else {
-				var html = '<div class="rvy-creation-ui"><a tabindex="-1" href="javascript:void(0)" class="revision-approve revision-create" title="'
+				var html = '<div id="rvy-creation-ui" class="rvy-creation-ui"><a tabindex="-1" href="javascript:void(0)" class="revision-approve revision-create" title="'
 				+ rvyObjEdit.actionTitle + '"' + style + '><button type="button" class="components-button revision-approve revision-create is-primary ppr-purple-button"' + style + '>'
 				+ rvyObjEdit.actionCaption + '</button></a>';
 			}
 
-			html = html + '<div class="revision-creating" style="display: none;">'
-			+ '<span class="revision-approve">' + rvyObjEdit.creatingCaption + '</span><span class="spinner ppr-submission-spinner" style=""></span>'
-			+ '</div>'
-
-			+ '<div class="revision-approve revision-created revision-created-buttons">';
+			html += '<div class="revision-approve revision-created revision-created-buttons">';
 			
 			html = html + '<a tabindex="-1" href="javascript:void(0)" class="revision-approve revision-edit components-button is-secondary ppr-purple-button" target="pp_revisions_copy">'
 			+ '<button type="button" class="revision-approve revision-created revision-edit ppr-clear-button" style="display: none">'
@@ -135,18 +157,22 @@ jQuery(document).ready( function($) {
 
 			html += '</div>';
 
-			var elem = $('div.editor-post-schedule__panel-dropdown').closest('div.editor-post-panel__row');
+			if (trashButton.length) {
+				trashButton.before(html);
+			} else {
+				var elem = $('div.editor-post-schedule__panel-dropdown').closest('div.editor-post-panel__row');
 
-			if (!$(elem).length) {
-				elem = $('div.edit-post-post-schedule');
+				if (!elem.length) {
+					elem = $('div.edit-post-post-schedule');
+				}
+
+				// WordPress 7.2 renders Date in the post summary instead of a scheduling panel.
+				if (!elem.length) {
+					elem = $('.editor-post-summary');
+				}
+
+				elem.first().after(html);
 			}
-
-			// WordPress 7.2 renders Date in the post summary instead of a scheduling panel.
-			if (!elem.length) {
-				elem = $('.editor-post-summary');
-			}
-
-			$(elem).first().after(html);
 
 			if (rvyCreationDisabled) {
 				$('button.revision-approve').prop('disabled', 'disabled');
@@ -154,8 +180,8 @@ jQuery(document).ready( function($) {
 				$('a.revision-approve').attr('title', rvyObjEdit.actionDisabledTitle);
 				$('a.revision-schedule').attr('title', rvyObjEdit.scheduleDisabledTitle);
 			} else {
-				$('button.revision-approve').prop('disabled', false);
-				$('button.revision-schedule').prop('disabled', false);
+				$('button.revision-approve:not([aria-busy="true"])').prop('disabled', false);
+				$('button.revision-schedule:not([aria-busy="true"])').prop('disabled', false);
 				$('a.revision-approve').attr('title', rvyObjEdit.actionTitle);
 				$('a.revision-schedule').attr('title', rvyObjEdit.scheduleTitle);
 			}
@@ -182,8 +208,8 @@ jQuery(document).ready( function($) {
 	var intSaveWatch = setInterval(() => {
 		if (wp.data.select('core/editor').isSavingPost()) {
 			rvyCreationDisabled = false;
-			$('button.revision-approve').prop('disabled', false);
-			$('button.revision-schedule').prop('disabled', false);
+			$('button.revision-approve:not([aria-busy="true"])').prop('disabled', false);
+			$('button.revision-schedule:not([aria-busy="true"])').prop('disabled', false);
 			$('a.revision-approve').attr('title', rvyObjEdit.actionTitle);
 			$('a.revision-schedule').attr('title', rvyObjEdit.scheduleTitle);
 		}
@@ -192,32 +218,43 @@ jQuery(document).ready( function($) {
 	$(document).on('click', 'button.editor-post-publish-button,button.editor-post-save-draft', function() {
 		setInterval(() => {
 			rvyCreationDisabled = false;
-			$('button.revision-approve').prop('disabled', false);
-			$('button.revision-schedule').prop('disabled', false);
+			$('button.revision-approve:not([aria-busy="true"])').prop('disabled', false);
+			$('button.revision-schedule:not([aria-busy="true"])').prop('disabled', false);
 			$('a.revision-approve').attr('title', rvyObjEdit.actionTitle);
 			$('a.revision-schedule').attr('title', rvyObjEdit.scheduleTitle);
 		}, 2000);
 	});
 
-	$(document).on('click', 'button.revision-create', function() {
-		if ($('a.revision-create').attr('disabled') || ($('button.revision-create').closest('a').attr('href') != 'javascript:void(0)')) {
+	var rvyCreationInProgress = false;
+
+	$(document).on('click', 'button.revision-create, button.revision-schedule', function() {
+		var button = $(this);
+		var doSchedule = button.hasClass('revision-schedule');
+		if (rvyCreationInProgress || button.prop('disabled')
+			|| (!doSchedule && button.closest('a').attr('href') !== 'javascript:void(0)')) {
 			return;
 		}
 
-		rvyCreateOrScheduleRevision(false)
-	});
+		rvyCreationInProgress = true;
+		var originalCaption = button.html();
+		button.prop('disabled', true).attr('aria-busy', 'true').html(rvyObjEdit.creatingCaption);
+		var container = button.closest('.rvy-creation-ui');
+		container.find('.rvy-creation-error').remove();
+		rvySpeak(rvyObjEdit.creatingCaption);
 
-	$(document).on('click', 'button.revision-schedule', function() {
-		if ($('a.revision-schedule').attr('disabled')) {
-			return;
-		}
-		
-		rvyCreateOrScheduleRevision(true)
-	});
+		var finish = function() {
+			button.html(originalCaption).removeAttr('aria-busy').prop('disabled', rvyCreationDisabled);
+			rvyCreationInProgress = false;
+		};
 
-	function rvyCreateOrScheduleRevision(doSchedule) {
+		var showError = function() {
+			finish();
+			$('<div class="rvy-creation-error" role="alert"></div>').html(rvyObjEdit.errorCaption).appendTo(container);
+			rvySpeak(rvyObjEdit.errorCaption);
+		};
+
 		var continueAfterSave = function() {
-			doSchedule ? rvyScheduleRevision() : rvyCreateCopy();
+			doSchedule ? rvyScheduleRevision(finish, showError) : rvyCreateCopy(finish, showError);
 		};
 
 		if (!wp.data.select('core/editor').isEditedPostDirty()) {
@@ -227,10 +264,7 @@ jQuery(document).ready( function($) {
 
 		var autosaveRequest = wp.data.dispatch('core/editor').autosave();
 		if (autosaveRequest && typeof autosaveRequest.then === 'function') {
-			autosaveRequest.then(continueAfterSave).catch(function() {
-				$('div.rvy-creation-ui').html(rvyObjEdit.errorCaption);
-			rvySpeak(rvyObjEdit.errorCaption);
-			});
+			autosaveRequest.then(continueAfterSave).catch(showError);
 			return;
 		}
 
@@ -244,22 +278,12 @@ jQuery(document).ready( function($) {
 				continueAfterSave();
 			}
 		});
-	}
+	});
 
-	function rvyCreateCopy() {
-		$('button.revision-create').hide().parent().hide();
-		$('div.revision-creating').show();
-		rvySpeak(rvyObjEdit.creatingCaption);
-		$('div.revision-creating span.ppr-submission-spinner').css('visibility', 'visible');
-
+	function rvyCreateCopy(finish, showError) {
 		var revisionaryCreateDone = function () {
-			window.dispatchEvent(new CustomEvent('revisionary:revision-created'));
 			$('.revision-create').hide();
-			$('.revision-creating').hide();
-			$('.revision-created').show();
-			rvySpeak(rvyObjEdit.completedCaption || rvyObjEdit.completedEditLinkCaption);
-
-			$('a.revision-approve span.spinner').css('visibility', 'hidden');
+			finish();
 
 			if (rvyObjEdit.completedURL) {
 				$('button.revision-created a.revision-preview').attr('href', rvyObjEdit.completedURL);
@@ -268,11 +292,9 @@ jQuery(document).ready( function($) {
 			}
 
 			$('div.revision-created-buttons a.revision-edit').attr('href', rvyObjEdit.completedEditURL);
-		}
-
-		var revisionaryCreateError = function (data, txtStatus) {
-			$('div.rvy-creation-ui').html(rvyObjEdit.errorCaption);
-			rvySpeak(rvyObjEdit.errorCaption);
+			$('.revision-created').show();
+			window.dispatchEvent(new CustomEvent('revisionary:revision-created'));
+			rvySpeak(rvyObjEdit.completedCaption || rvyObjEdit.completedEditLinkCaption);
 		}
 
 		var data = {'rvy_ajax_field': 'create_revision', 'rvy_ajax_value': wp.data.select('core/editor').getCurrentPostId(), 'rvy_date_selection': RvyTimeSelection, '_rvynonce': rvyObjEdit.createRevisionNonce};
@@ -282,19 +304,14 @@ jQuery(document).ready( function($) {
 			data: data,
 			dataType: "html",
 			success: revisionaryCreateDone,
-			error: revisionaryCreateError
+			error: showError
 		});
 	}
 
-	function rvyScheduleRevision() {
-		$('button.revision-schedule').hide();
-
-		$('div.revision-creating').show();
-		rvySpeak(rvyObjEdit.creatingCaption);
-		$('div.revision-creating span.ppr-submission-spinner').css('visibility', 'visible');
-
+	function rvyScheduleRevision(finish, showError) {
 		var revisionaryScheduleDone = function () {
-			$('div.revision-creating').hide();
+			$('button.revision-schedule').hide();
+			finish();
 			$('div.revision-scheduled').show();
 			rvySpeak(rvyObjEdit.scheduledCaption);
 
@@ -304,11 +321,6 @@ jQuery(document).ready( function($) {
 			wp.data.dispatch('core/editor').editPost({date: wp.data.select('core/editor').getCurrentPostAttribute('date')});
 		}
 
-		var revisionaryScheduleError = function (data, txtStatus) {
-			$('div.rvy-creation-ui').html(rvyObjEdit.errorCaption);
-			rvySpeak(rvyObjEdit.errorCaption);
-		}
-
 		var data = {'rvy_ajax_field': 'create_scheduled_revision', 'rvy_ajax_value': wp.data.select('core/editor').getCurrentPostId(), 'rvy_date_selection': RvyTimeSelection, '_rvynonce': rvyObjEdit.createScheduledRevisionNonce};
 
 		$.ajax({
@@ -316,7 +328,7 @@ jQuery(document).ready( function($) {
 			data: data,
 			dataType: "html",
 			success: revisionaryScheduleDone,
-			error: revisionaryScheduleError
+			error: showError
 		});
 	}
 
@@ -330,6 +342,10 @@ jQuery(document).ready( function($) {
 	var RvyTimeSelection = '';
 
 	var RvyRefreshScheduleButton = function() {
+		if (rvyCreationInProgress) {
+			return;
+		}
+
 		var selectedDateHTML = $('button.edit-post-post-schedule__toggle').html();
 
 		if (! /\d/.test(selectedDateHTML) || !rvyIsPublished) {
@@ -340,7 +356,6 @@ jQuery(document).ready( function($) {
 				RvyTimeSelection = '';
 				$('.rvy-creation-ui .revision-schedule').hide();
 				$('.rvy-creation-ui .revision-scheduled').hide();
-				$('.rvy-creation-ui .revision-creating').hide();
 				$('.rvy-creation-ui .revision-created').hide();
 				$('.rvy-creation-ui .revision-create').show();
 				return;
@@ -362,7 +377,6 @@ jQuery(document).ready( function($) {
 			RvySelectedFutureDate = true;
 
 			$('.rvy-creation-ui .revision-create').hide();
-			$('.rvy-creation-ui .revision-creating').hide();
 			$('.rvy-creation-ui .revision-created').hide();
 			$('.rvy-creation-ui .revision-scheduled').hide();
 			$('.rvy-creation-ui .revision-schedule').show();
@@ -371,7 +385,6 @@ jQuery(document).ready( function($) {
 			$('.rvy-creation-ui .revision-schedule').hide();
 			$('.rvy-creation-ui .revision-scheduled').hide();
 			$('.rvy-creation-ui .revision-created').hide();
-			$('.rvy-creation-ui .revision-creating').hide();
 			$('.rvy-creation-ui .revision-create').show();
 
 			if ( tdiff <= 0 ) {

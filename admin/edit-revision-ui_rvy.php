@@ -21,7 +21,7 @@ class RevisionaryEditRevisionUI {
 	}
 
 	function add_js() {
-		wp_enqueue_style('rvy-revision-edit', RVY_URLPATH . '/admin/rvy-revision-edit.css', [], PUBLISHPRESS_REVISIONS_VERSION);
+		wp_enqueue_style('rvy-revision-edit', RVY_URLPATH . '/admin/rvy-revision-edit.css', [], (defined('PUBLISHPRESS_REVISIONS_PRO_VERSION') ? PUBLISHPRESS_REVISIONS_PRO_VERSION : PUBLISHPRESS_REVISIONS_VERSION));
 
 		if (!rvy_get_option('scheduled_revisions')) {
 			?>
@@ -66,7 +66,7 @@ class RevisionaryEditRevisionUI {
 
 		?>
 		<style>
-			div.edit-post-revision-status span {
+			div.edit-post-revision-status:not(.dataforms-layouts-panel__field-trigger) span {
 				width: 45%;
 				display: inline-block;
 				text-align: left;
