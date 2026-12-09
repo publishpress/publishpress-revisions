@@ -205,7 +205,9 @@ jQuery(document).ready(function ($) {
             var refSelectorUseParent = false;
             refSelectorBefore = false;
 
-            if ($('div.edit-post-post-schedule').length) {
+            if ($('.editor-post-summary').length) {
+                refSelector = '.editor-post-summary';
+            } else if ($('div.edit-post-post-schedule').length) {
                 var refSelector = 'div.edit-post-post-schedule';
             } else {
                 var refSelector = 'div.edit-post-post-visibility';
@@ -227,7 +229,9 @@ jQuery(document).ready(function ($) {
             var foundUIloc = $(refSelector).length;
         }
 
-        if (rvyObjEdit.ajaxurl && !$('div.edit-post-revision-status').length && foundUIloc) {
+        var actionCaption = rvyObjEdit[rvyObjEdit.currentStatus + 'ActionCaption'];
+        if (rvyObjEdit.ajaxurl && foundUIloc && !$('div.rvy-submission-div').length
+            && (actionCaption || !$('.rvy-current-status').length)) {
             if ($('div.editor-post-panel__row-label').length) {
                 var labelOpen = '<div class="editor-post-panel__row-label">';
                 var labelClose = '</div>';
@@ -296,7 +300,11 @@ jQuery(document).ready(function ($) {
 
                         rvyUI += '</div>';
 
-                        $(refSelector).before(rvyUI);
+                        if (refSelector === '.editor-post-summary') {
+                            $(refSelector).first().prepend(rvyUI);
+                        } else {
+                            $(refSelector).first().before(rvyUI);
+                        }
                     }
                 }
             }
@@ -352,7 +360,7 @@ jQuery(document).ready(function ($) {
                     var uiLoc = $(refSelector);
                 }
 
-                if (!$('div.rvy-creation-ui').length) {
+                if (!$('div.rvy-submission-div').length) {
                     var buttonUI = '<div class="rvy-creation-ui rvy-submission-div' + divClass + '">';
                     
                     if (rvyObjEdit[rvyObjEdit.currentStatus + 'ActionCaption'] && ('pending' != rvyObjEdit.currentStatus) && ((!approveButtonHTML && rvyObjEdit.canPublish) || !rvyObjEdit.approveButtonReplacesSubmit)) {
@@ -380,7 +388,9 @@ jQuery(document).ready(function ($) {
                         + rvyPreviewLink
                         + '</div>';
 
-                    if (refSelectorBefore) {
+                    if (refSelector === '.editor-post-summary') {
+                        uiLoc.first().append(buttonUI);
+                    } else if (refSelectorBefore) {
                         $(uiLoc).before(buttonUI);
                     } else {
                         $(uiLoc).after(buttonUI);
