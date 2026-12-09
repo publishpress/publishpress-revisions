@@ -201,7 +201,7 @@ jQuery(document).ready(function ($) {
         var deleteButton = postSummary.find('button.editor-post-trash').first();
         if (postSummary.length) {
             var statusLabel = wp.i18n.__('Status');
-            postSummary.find('.dataforms-layouts-panel__field-trigger').filter(function () {
+            postSummary.find('.dataforms-layouts-panel__field-trigger').not('.edit-post-revision-status').filter(function () {
                 return $(this).children('.dataforms-layouts-panel__field-label').text().trim() === statusLabel;
             }).each(function () {
                 var row = $(this).closest('.dataforms-layouts-panel__field-dropdown-anchor');
@@ -220,8 +220,19 @@ jQuery(document).ready(function ($) {
                 }
 
                 var statusRow = $('.edit-post-revision-status').first();
-                if (statusRow.length && !statusRow.next().is(dateRow)) {
-                    statusRow.insertBefore(dateRow);
+                if (statusRow.length) {
+                    // Use the native summary columns for the label and read-only value.
+                    statusRow.removeClass('components-panel__row').addClass(
+                        'dataforms-layouts-panel__field-trigger dataforms-layouts-panel__field-trigger--label-side'
+                    );
+                    statusRow.children().first().addClass(
+                        'dataforms-layouts-panel__field-label dataforms-layouts-panel__field-label--label-position-side'
+                    );
+                    statusRow.children().last().addClass('dataforms-layouts-panel__field-control');
+
+                    if (!statusRow.next().is(dateRow)) {
+                        statusRow.insertBefore(dateRow);
+                    }
                 }
             }
 
@@ -318,7 +329,8 @@ jQuery(document).ready(function ($) {
                     );
                 } else {
                     if (!$('.rvy-current-status').length) {
-                        var rvyUI = '<div class="components-panel__row rvy-creation-ui edit-post-revision-status">'
+                        var statusRowClass = statusWrapperClass && !postSummary.length ? ' editor-post-panel__row' : '';
+                        var rvyUI = '<div class="components-panel__row rvy-creation-ui edit-post-revision-status' + statusRowClass + '">'
                         + labelOpen + rvyObjEdit.statusLabel + labelClose;
 
                         if (statusWrapperClass) {

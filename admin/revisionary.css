@@ -819,12 +819,25 @@ div.rvy-creation-ui a.revision-preview, div.rvy-creation-ui a.revision-edit
 margin-right: 5px !important;
 }
 
-div.edit-post-revision-status {
+div.edit-post-revision-status:not(.dataforms-layouts-panel__field-trigger) {
 justify-content: left;
 }
 
-div.edit-post-revision-status span {
+div.edit-post-revision-status:not(.dataforms-layouts-panel__field-trigger) > span {
 width: 35%;
+}
+
+.editor-sidebar__panel .rvy-current-status {
+text-align: left;
+}
+
+/* Match the native PostPanelRow typography in the pre-DataForm sidebar. */
+.editor-sidebar__panel .edit-post-revision-status:not(.dataforms-layouts-panel__field-trigger) > span,
+.editor-sidebar__panel .rvy-current-status:not(.dataforms-layouts-panel__field-trigger .rvy-current-status) {
+font-family: inherit;
+font-size: 13px;
+font-weight: 400;
+line-height: 20px;
 }
 
 .rvy-author-selection #rvy_post_author {
