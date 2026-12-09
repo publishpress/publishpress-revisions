@@ -66,7 +66,7 @@ class RevisionaryEditRevisionUI {
 
 		?>
 		<style>
-			div.edit-post-revision-status span {
+			div.edit-post-revision-status:not(.dataforms-layouts-panel__field-trigger) span {
 				width: 45%;
 				display: inline-block;
 				text-align: left;
