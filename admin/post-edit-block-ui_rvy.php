@@ -219,8 +219,8 @@ class RVY_PostBlockEditUI {
 		jQuery(document).ready( function($) {
             $(document).on('loaded-ui', 'div.rvy-submission-div', function() {
                 if (!$('div.rvy-author-selection').length) {
-                    $('div.rvy-submission-div').append(
-                        "<br /><div class='rvy-author-selection'>"
+                    $(this).prepend(
+                        "<div class='rvy-author-selection'>"
                         + '<label for="rvy_post_author">' + '<?php esc_html_e("Author", 'revisionary');?>&nbsp;</label>'
                         + '</div>'
                         + "<div class='rvy-author-selection'>"
