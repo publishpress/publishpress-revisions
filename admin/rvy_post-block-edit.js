@@ -72,14 +72,19 @@ jQuery(document).ready( function($) {
 		}
 
 		var sidebar = $('.editor-sidebar__panel, .edit-post-sidebar');
-		sidebar.find('.editor-post-revisions, .editor-post-summary .dataforms-layouts-panel__field-trigger:has(a[href*="revision.php?revision="])').hide();
+		sidebar.find('.editor-post-revisions, .editor-post-summary .dataforms-layouts-panel__field-trigger:has(a[href*="revision.php?revision="])').each(function() {
+			var indicator = $(this);
+			var row = indicator.closest('.dataforms-layouts-panel__field-dropdown-anchor, .editor-post-panel__row, .components-panel__row');
+			(row.length ? row : indicator).hide();
+		});
 
 		// Keep the plugin's scheduled and pending links in older versions of the sidebar.
 		sidebar.find('.editor-post-last-revision__title:not(.rvy-scheduled-revisions, .rvy-pending-revisions)').each(function() {
 			var link = $(this);
 			var panel = link.closest('.edit-post-last-revision__panel');
 			if (panel.length && !rvyObjEdit.scheduledRevisionsURL && !rvyObjEdit.pendingRevisionsURL) {
-				panel.hide();
+				var row = panel.closest('.editor-post-panel__row, .components-panel__row');
+				(row.length ? row : panel).hide();
 			} else {
 				link.hide();
 			}
