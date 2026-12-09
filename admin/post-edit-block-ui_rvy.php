@@ -95,6 +95,7 @@ class RVY_PostBlockEditUI {
 	public static function act_object_guten_scripts() {
         global $current_user, $revisionary, $pagenow, $post, $wp_version;
 
+        // This hook runs on existing post editor screens, not post-new.php.
         $is_new_post = false;
 
         if ('post-new.php' == $pagenow) {

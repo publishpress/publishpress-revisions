@@ -41,23 +41,6 @@ jQuery(document).ready(function ($) {
 	}
 
 	// Initialization operations to perform once React loads the relevant elements
-    var revisionStatusLabel = rvyObjEdit.currentRevisionStatusLabel || '';
-    var previousSavedStatusLabel;
-    if (window.wp && wp.data) {
-        wp.data.subscribe(function () {
-            var editor = wp.data.select('core/editor');
-            if (!editor || !editor.getCurrentPost || RvyIsNativeRevisionComparison()) return;
-
-            var saved = editor.getCurrentPost();
-            if (!saved || Number(saved.id) !== Number(rvyObjEdit.postID)
-                || !saved.rvy_revision_status_label || saved.rvy_revision_status_label === previousSavedStatusLabel) return;
-
-            previousSavedStatusLabel = saved.rvy_revision_status_label;
-            revisionStatusLabel = previousSavedStatusLabel;
-            $('.rvy-current-status').text(revisionStatusLabel);
-        });
-    }
-
     var RvyInitializeBlockEditorModifications = function () {
         if (($('button.editor-post-publish-button').length || $('button.editor-post-publish-panel__toggle').length) && ($('button.editor-post-switch-to-draft').length || $('button.editor-post-save-draft').length)) {
 			clearInterval(RvyInitInterval);
@@ -192,7 +175,7 @@ jQuery(document).ready(function ($) {
         }
 
         if (approveCaption) {
-            $('button.rvy-direct-approve:visible span.rvy-caption').html(approveCaption);
+            $('button.rvy-direct-approve:visible:not([aria-busy="true"]) span.rvy-caption').html(approveCaption);
         }
 
         $('button.edit-post-post-visibility__toggle, div.editor-post-url__panel-dropdown, div.components-checkbox-control').closest("div.editor-post-panel__row").hide();
@@ -290,9 +273,7 @@ jQuery(document).ready(function ($) {
 
             var currentStatusCaption;
 
-            if (revisionStatusLabel) {
-                currentStatusCaption = $('<span>').text(revisionStatusLabel).html();
-            } else if (typeof rvyObjEdit[rvyObjEdit.currentStatus + 'StatusCaption'] !== 'undefined') {
+            if (typeof rvyObjEdit[rvyObjEdit.currentStatus + 'StatusCaption'] !== 'undefined') {
                 currentStatusCaption = rvyObjEdit[rvyObjEdit.currentStatus + 'StatusCaption'];
             } else {
                 currentStatusCaption = '';
@@ -362,7 +343,7 @@ jQuery(document).ready(function ($) {
                 var url = 'javascript:void(0)';
 			}
 			
-            if (rvyObjEdit[rvyObjEdit.currentStatus + 'ActionCaption'] || ('draft' === rvyObjEdit.currentStatus && rvyObjEdit.canPublish)) {
+            if (rvyObjEdit[rvyObjEdit.currentStatus + 'ActionCaption']) {
                 var approveButtonHTML = '';
 				var mainDashicon = '';
 				
@@ -408,9 +389,9 @@ jQuery(document).ready(function ($) {
                 }
 
                 if (!$('div.rvy-submission-div').length) {
-                    var buttonUI = '<div class="rvy-creation-ui rvy-submission-div' + divClass + '">';
+                    var buttonUI = '<div class="rvy-creation-ui rvy-submission-div' + divClass + '"><div class="rvy-revision-actions">';
                     
-                    if (rvyObjEdit[rvyObjEdit.currentStatus + 'ActionCaption'] && ('pending' != rvyObjEdit.currentStatus) && ((!approveButtonHTML && rvyObjEdit.canPublish) || !rvyObjEdit.approveButtonReplacesSubmit)) {
+                    if (('pending' != rvyObjEdit.currentStatus) && ((!approveButtonHTML && rvyObjEdit.canPublish) || !rvyObjEdit.approveButtonReplacesSubmit)) {
                         buttonUI += '<a tabindex="-1" href="' + url + '" class="revision-approve">'
                         + '<button type="button" class="components-button revision-approve is-button is-primary ppr-purple-button">'
                         + '<span class="dashicons ' + mainDashicon + '" aria-hidden="true"></span>'
@@ -424,16 +405,7 @@ jQuery(document).ready(function ($) {
                         + '<span class="rvy-caption">' + rvyObjEdit['declineCaption'] + '</span></button></a>';
                     }
 
-                    buttonUI += approveButtonHTML
-    
-                        + '<div class="revision-submitting" style="display: none;">'
-                        + '<span class="rvy-transition-progress"><span class="revision-submitting">'
-                        + rvyObjEdit[rvyObjEdit.currentStatus + 'InProcessCaption'] + '</span><span class="spinner is-active" aria-hidden="true"></span></span></div>'
-                        + '<div class="revision-approving" style="display: none;">'
-                        + '<span class="rvy-transition-progress"><span class="revision-submitting">'
-                        + rvyObjEdit.approvingCaption + '</span><span class="spinner is-active" aria-hidden="true"></span></span></div>'
-                        + rvyPreviewLink
-                        + '</div>';
+                    buttonUI += approveButtonHTML + rvyPreviewLink + '</div></div>';
 
                     if (deleteButton.length) {
                         deleteButton.before(buttonUI);
@@ -465,7 +437,10 @@ jQuery(document).ready(function ($) {
 
         $('button.post-schedule-footnote').toggle(!/\d/.test($('button.edit-post-post-schedule__toggle').html()));
 
-        $('button.editor-post-trash').parent().css('text-align', 'right');
+        // The newer post summary shares this container with other sidebar controls.
+        $('button.editor-post-trash').filter(function () {
+            return !$(this).closest('.editor-post-summary').length;
+        }).parent().css('text-align', 'right');
 	}
 
     var RvyUIInterval = setInterval(RvySubmissionUI, 100);
@@ -488,12 +463,16 @@ jQuery(document).ready(function ($) {
         if (isDecline) { if (url) window.location.href = url; return false; }
         rvyTransitionBusy = true;
         $('button.revision-approve, button.revision-schedule').prop('disabled', true);
-        if (isSubmission) {
-            $('div.revision-submitting').show();
-            rvySpeak(rvyObjEdit[rvyObjEdit.currentStatus + 'InProcessCaption']);
-        } else {
-            $('div.revision-approving').show();
-            rvySpeak(rvyObjEdit.approvingCaption);
+        var caption = control.find('.rvy-caption');
+        var originalCaption = caption.html();
+        var progressCaption = isSubmission
+            ? rvyObjEdit[rvyObjEdit.currentStatus + 'InProcessCaption']
+            : rvyObjEdit.approvingCaption;
+        var redirecting = false;
+        control.attr('aria-busy', 'true');
+        if (progressCaption) {
+            caption.html(progressCaption);
+            rvySpeak(progressCaption);
         }
         window.RevisionaryEditorSave.block().then(function () {
             if (isSubmission) return rvySubmitCopy();
@@ -501,15 +480,18 @@ jQuery(document).ready(function ($) {
             var destination = new URL(url, window.location.href);
             destination.searchParams.delete('editor'); // Full save completed; do not reapply an autosave.
             window.location.href = destination.href;
+            redirecting = true;
         }).catch(function (error) {
             var notice = $('div.rvy-editor-save-error');
             if (!notice.length) notice = $('<div class="notice notice-error rvy-editor-save-error" role="alert"><p></p></div>').insertBefore('div.rvy-creation-ui');
             notice.find('p').text(error.message || rvyObjEdit.saveError);
             rvySpeak(error.message || rvyObjEdit.saveError);
         }).finally(function () {
+            if (redirecting) return;
             rvyTransitionBusy = false;
+            caption.html(originalCaption);
+            control.removeAttr('aria-busy');
             $('button.revision-approve, button.revision-schedule').prop('disabled', false);
-            $('div.revision-approving, div.revision-submitting').hide();
         });
         return false;
     });
@@ -517,20 +499,11 @@ jQuery(document).ready(function ($) {
     function rvySubmitCopy() {
         var revisionaryCreateDone = function () {
             $('.revision-approve').hide();
-            $('div.revision-submitting').hide();
             $('.revision-created').show();
 
 			// @todo: abstract this for other workflows
             rvyObjEdit.currentStatus = 'pending';
-            if (rvyObjEdit.revisionStatusRestRoute && wp.apiFetch) {
-                var separator = rvyObjEdit.revisionStatusRestRoute.includes('?') ? '&' : '?';
-                wp.apiFetch({path: rvyObjEdit.revisionStatusRestRoute + separator + 'context=edit&_fields=rvy_revision_status_label'}).then(function (saved) {
-                    if (saved.rvy_revision_status_label) {
-                        revisionStatusLabel = saved.rvy_revision_status_label;
-                        $('.rvy-current-status').text(revisionStatusLabel);
-                    }
-                }).catch(function () {});
-            }
+            $('.rvy-current-status').html(rvyObjEdit[rvyObjEdit.currentStatus + 'StatusCaption']);
             $('.revision-preview').attr('href', rvyObjEdit[rvyObjEdit.currentStatus + 'CompletedURL']).show();
             $('.revision-edit').attr('href', rvyObjEdit[rvyObjEdit.currentStatus + 'CompletedEditURL']).show();
 
@@ -545,11 +518,10 @@ jQuery(document).ready(function ($) {
             url: rvyObjEdit.ajaxurl,
             data: {'rvy_ajax_field': rvyObjEdit[rvyObjEdit.currentStatus + 'AjaxField'], 'rvy_ajax_value': wp.data.select('core/editor').getCurrentPostId(), '_rvynonce': rvyObjEdit.revisionActionNonce},
             dataType: "html",
-            success: revisionaryCreateDone,
-            error: function (data, txtStatus) {
-                $('div.rvy-creation-ui').html(rvyObjEdit[rvyObjEdit.currentStatus + 'ErrorCaption']);
-                rvySpeak(rvyObjEdit[rvyObjEdit.currentStatus + 'ErrorCaption']);
-            }
+            success: revisionaryCreateDone
+        }).then(null, function () {
+            var caption = rvyObjEdit[rvyObjEdit.currentStatus + 'ErrorCaption'];
+            throw new Error(caption ? $('<div>').html(caption).text() : rvyObjEdit.saveError);
         });
     }
 
