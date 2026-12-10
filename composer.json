@@ -35,11 +35,12 @@
     "php": ">=8.2"
   },
   "require-dev": {
-    "publishpress/dev-workspace": "^2.1.0"
+    "publishpress/dev-workspace": "^2.1.10"
   },
   "scripts": {
       "check:lint": "phplint",
       "check:phpcs": "phpcs",
+      "i18n:js": "wp i18n make-json languages languages && wp i18n make-json languages languages --use-map=i18n-js-map.json",
       "-pre-autoload-dump": "composer dumpautoload --working-dir=./lib",
       "-pre-update-cmd": "composer update --working-dir=./lib",
       "-pre-install-cmd": "composer install --working-dir=./lib",
