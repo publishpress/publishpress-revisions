@@ -31,7 +31,7 @@ jQuery(function ($) {
     }
 
     if (hasSelect2) {
-        $taxonomy.select2({ width: '100%' });
+        $taxonomy.select2({ width: 'style' });
     }
 
     function refreshTerms() {

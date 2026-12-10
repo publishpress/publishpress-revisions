@@ -2277,7 +2277,7 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 		wp_enqueue_style('rvy-select2', RVY_URLPATH . '/common/libs/select2/css/select2.min.css', [], '4.1.0-rc.0');
 		wp_add_inline_style('rvy-select2', '#rvy-add-disabled-terms[hidden], #rvy-disabled-terms-save[hidden] { display: none; } #rvy-disabled-terms .select2-container { margin-bottom: 5px; } #rvy-disabled-terms .select2-selection--single { display: flex; align-items: center; height: 30px; } #rvy-disabled-terms .select2-selection--single .select2-selection__rendered { line-height: normal; } #rvy-disabled-terms .select2-selection--single .select2-selection__arrow { top: 1px; } #rvy-disabled-terms .select2-selection--multiple { display: flex; align-items: center; min-height: 30px; } #rvy-disabled-terms span.select2-selection--multiple { padding-top: 5px; } #rvy-disabled-terms button.select2-selection__choice__remove { padding-bottom: 8px; } #rvy-disabled-terms .select2-selection--multiple .select2-selection__rendered { display: flex; flex-wrap: wrap; align-items: center; min-height: 28px; margin: 0; padding: 0 6px; } #rvy-disabled-terms .select2-selection__choice { margin-top: 4px; margin-bottom: 4px; } #rvy-disabled-terms .select2-search--inline, #rvy-disabled-terms .select2-search__field { height: 26px; margin-top: 0; line-height: 26px; } #rvy-add-disabled-terms { float: right; margin-top: 4px; margin-bottom: 5px; } #rvy-disabled-terms .rvy-disabled-term-caption { clear: both; margin: 1em 0 0; padding-top: 5px; } #rvy-disabled-terms ul { padding-top: 4px; margin-top: 0; } #rvy-disabled-terms-save { clear: both; padding-top: 15px; margin-bottom: 5px; } #rvy-disabled-terms .rvy-disabled-term-group li { display: flex; align-items: center; gap: 6px; margin: 0; padding: 4px 0; } #rvy-disabled-terms .rvy-disabled-term-reset-row { padding-top: 8px !important; padding-left: 9px !important; } #rvy-disabled-terms button.rvy-remove-disabled-term, #rvy-disabled-terms button.rvy-reset-disabled-terms { display: inline-flex; flex: 0 0 18px; align-items: center; justify-content: center; box-sizing: border-box; width: 18px; height: 18px; min-width: 0; min-height: 0; padding: 0; font-size: 14px; line-height: 1; text-align: center; vertical-align: middle; }');
 		wp_enqueue_script('rvy-select2', RVY_URLPATH . '/common/libs/select2/js/select2.full.min.js', ['jquery'], '4.1.0-rc.0', true);
-		wp_enqueue_script('rvy-disabled-terms', RVY_URLPATH . '/common/libs/select2/disabled-terms.js', ['jquery', 'rvy-select2'], '1.9', true);
+		wp_enqueue_script('rvy-disabled-terms', RVY_URLPATH . '/common/libs/select2/disabled-terms.js', ['jquery', 'rvy-select2'], '1.10', true);
 		?>
 		<?php
 		$option_name = 'revision_excluded_terms';
@@ -2306,10 +2306,10 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 			<input type="hidden" form="rvy-settings-form" name="revision_excluded_terms[_rvy_clear][]" value="" />
 			<h2><?php esc_html_e('Disable Revisions by Term', 'revisionary'); ?></h2>
 			<p>
-				<select id="rvy-term-taxonomy" aria-label="<?php esc_attr_e('Taxonomy', 'revisionary'); ?>" style="width: 100%">
+				<select id="rvy-term-taxonomy" aria-label="<?php esc_attr_e('Taxonomy', 'revisionary'); ?>" style="width: 250px">
 					<option value=""><?php esc_html_e('Select a taxonomy', 'revisionary'); ?></option>
 					<?php foreach ($term_taxonomy_names as $taxonomy_key => $taxonomy_label) : ?>
-						<option value="<?php echo esc_attr($taxonomy_key); ?>"><?php echo esc_html($taxonomy_label); ?></option>
+						<option value="<?php echo esc_attr($taxonomy_key); ?>"><?php echo esc_html($taxonomy_label . ' (' . $taxonomy_key . ')'); ?></option>
 					<?php endforeach; ?>
 				</select>
 			</p>
