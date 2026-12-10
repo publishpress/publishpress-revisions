@@ -467,10 +467,10 @@ final class Visual_Post_Compare {
 		);
 
 		wp_set_script_translations(
-            'visual-post-compare-standalone',
-            'revisionary',
-            plugin_basename(REVISIONARY_FILE) . '/languages'
-        );
+			'visual-post-compare-standalone',
+			'revisionary',
+			plugin_dir_path(REVISIONARY_FILE) . 'languages'
+		);
 
 		wp_add_inline_script(
 			'visual-post-compare-standalone',
