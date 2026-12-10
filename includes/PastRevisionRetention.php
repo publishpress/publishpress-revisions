@@ -60,7 +60,7 @@ final class PastRevisionRetention {
     }
 
     public static function processNow() {
-        if ('POST' !== ($_SERVER['REQUEST_METHOD'] ?? '') || !current_user_can('manage_options')) {
+        if ('POST' !== sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'] ?? '')) || !current_user_can('manage_options')) {
             wp_die(esc_html__('You are not allowed to process past revisions.', 'revisionary'), '', ['response' => 403]);
         }
 
