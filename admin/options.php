@@ -2269,6 +2269,8 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 
 		$this->closeSubsection();
 		?>
+		</div>
+
 		<?php if (isset($_sections['revision-disable'])) : ?>
 		<div class="revision-disable"<?php if ('revision-disable' !== $subtab) echo ' style="display:none"'; ?>>
 		<?php
