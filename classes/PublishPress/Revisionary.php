@@ -247,7 +247,6 @@ class Revisions {
                 'features' => [
                     esc_html__('Product revisions', 'revisionary'),
                     esc_html__('Compatible with Product Variations', 'revisionary'),
-                    esc_html__('Priority on ongoing compatibility', 'revisionary'),
                     esc_html__('Revise custom fields and display changes', 'revisionary'),
                 ],
                 'enabled' => false,

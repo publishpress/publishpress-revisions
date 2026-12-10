@@ -468,7 +468,6 @@ class IntegrationCards
                 'description' => esc_html__('Revision submission and approval for products.', 'revisionary'),
                 'features' => [
                     esc_html__('Product revisions', 'revisionary'),
-                    esc_html__('Priority on ongoing compatibility', 'revisionary'),
                     esc_html__('Revise custom fields and display changes', 'revisionary'),
                 ],
             ],
