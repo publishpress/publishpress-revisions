@@ -2,7 +2,7 @@
 
 namespace PublishPress\Revisions;
 
-defined('ABSPATH') || exit;
+\defined('ABSPATH') || exit;
 
 final class PastRevisionRetention {
     const OPTION = 'rvy_max_revision_days';
