@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-10-29T04:26:37+00:00\n"
-"PO-Revision-Date: 2026-12-10 06:09+0000\n"
+"PO-Revision-Date: 2026-12-10 22:40+0000\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: revisionary\n"
 "Language: ko_KR\n"
@@ -108,7 +108,7 @@ msgstr "수정"
 #: admin/action-scheduler_rvy.php:213
 #: admin/class-list-table_rvy.php:2226
 #: admin/history_rvy.php:1445
-#: admin/options.php:2428
+#: admin/options.php:2443
 #: admin/post-editor-workflow-ui_rvy.php:76
 #: admin/post-editor-workflow-ui_rvy.php:118
 #: admin/post-editor-workflow-ui_rvy.php:239
@@ -124,7 +124,7 @@ msgstr "후크"
 
 #: admin/action-scheduler_rvy.php:215
 #: admin/class-list-table_rvy.php:825
-#: admin/options.php:1507
+#: admin/options.php:1398
 msgid "Publication"
 msgstr "게시"
 
@@ -383,10 +383,10 @@ msgstr "설정"
 #: admin/admin_rvy.php:506
 #: admin/admin_rvy.php:507
 #: admin/admin_rvy.php:547
-#: admin/options.php:2089
-#: admin/options.php:2116
-#: admin/options.php:2690
-#: admin/options.php:3093
+#: admin/options.php:1984
+#: admin/options.php:2011
+#: admin/options.php:2705
+#: admin/options.php:3108
 #: includes/CoreAdmin.php:214
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2680
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2701
@@ -727,7 +727,7 @@ msgid "Reset Filters"
 msgstr "필터 재설정"
 
 #: admin/class-list-table-archive.php:1032
-#: admin/options.php:2701
+#: admin/options.php:2716
 msgid "All"
 msgstr "모두"
 
@@ -1053,7 +1053,7 @@ msgid "Compare Changes"
 msgstr "변경 사항 비교"
 
 #: admin/duplicate-capabilities_rvy.php:20
-#: admin/options.php:1100
+#: admin/options.php:991
 msgid "Duplicate Posts"
 msgstr "중복 게시물"
 
@@ -1647,7 +1647,7 @@ msgid "Planner Notifications Access-Limited"
 msgstr "플래너 알림 접근 제한"
 
 #: admin/options.php:281
-#: admin/options.php:1403
+#: admin/options.php:1294
 msgid "Maximum days to keep a revision"
 msgstr "수정을 유지할 최대 일수"
 
@@ -1760,7 +1760,7 @@ msgid "Statuses"
 msgstr "상태"
 
 #: admin/options.php:431
-#: admin/options.php:1509
+#: admin/options.php:1400
 msgid "Notifications"
 msgstr "알림"
 
@@ -1845,20 +1845,644 @@ msgstr "새 수정 사항 게시물 유형 폴백"
 msgid "%s capabilities"
 msgstr "%s 기능"
 
-#: admin/options.php:953
+#: admin/options.php:937
+msgid "Revision Fields"
+msgstr "수정 필드"
+
+#: admin/options.php:941
+msgid "Specify fields which can be modified by New Revisions."
+msgstr "새 수정 사항에 의해 수정할 수 있는 필드를 지정하십시오."
+
+#: admin/options.php:959
+msgid "Hidden revision field setting"
+msgstr "숨겨진 수정 필드 설정"
+
+#: admin/options.php:965
+msgid "Revision field fallback"
+msgstr "수정 필드 폴백"
+
+#: admin/options.php:995
+msgid "Copy post directly without using the revision process."
+msgstr "수정 프로세스를 사용하지 않고 게시물을 직접 복사합니다."
+
+#: admin/options.php:1044
+msgid "Navigation menu copy setting"
+msgstr "내비게이션 메뉴 복사 설정"
+
+#: admin/options.php:1047
+msgid "Hidden copied post type setting"
+msgstr "숨겨진 복사된 게시물 유형 설정"
+
+#: admin/options.php:1053
+msgid "Copied post type fallback"
+msgstr "복사된 게시물 유형 폴백"
+
+#: admin/options.php:1086
+msgid "Duplicate Fields"
+msgstr "중복 필드"
+
+#: admin/options.php:1090
+msgid "Specify fields to include when Posts are duplicated."
+msgstr "게시물이 복제될 때 포함할 필드를 지정하십시오."
+
+#: admin/options.php:1108
+msgid "Hidden copied field setting"
+msgstr "숨겨진 복사된 필드 설정"
+
+#: admin/options.php:1114
+msgid "Copied field fallback"
+msgstr "복사된 필드 폴백"
+
+#: admin/options.php:1138
+msgid ""
+"Note: Third party code may cause some post types to be incompatible with "
+"PublishPress Revisions."
+msgstr "참고: 서드파티 코드로 인해 일부 게시물 유형이 PublishPress Revisions와 호환되지 않을 수 있습니다."
+
+#: admin/options.php:1148
+#, php-format
+msgid ""
+"For Revisions integration on the Content Calendar, Overview and Content "
+"Board, please update %sPublishPress Planner Pro%s."
+msgstr "콘텐츠 캘린더, 개요 및 콘텐츠 보드에서 수정 사항 통합을 위해 %sPublishPress Planner Pro%s를 업데이트하십시오."
+
+#: admin/options.php:1169
+msgid "Ready to enhance your revision workflow?"
+msgstr "수정 작업 흐름을 향상시킬 준비가 되셨습니까?"
+
+#: admin/options.php:1172
+msgid ""
+"Get PublishPress Statuses Pro and optimize your revision process with "
+"custom revision statuses."
+msgstr "PublishPress Statuses Pro를 얻고 사용자 지정 수정 상태로 수정 프로세스를 최적화하십시오."
+
+#: admin/options.php:1178
+msgid "Define your own statuses before or after Revision Submitted"
+msgstr "수정 제출 전에 또는 후에 자신의 상태를 정의하십시오."
+
+#: admin/options.php:1181
+msgid "New predefined statuses: Deferred, Needs Work, Rejected"
+msgstr "새로 정의된 상태: 연기됨, 작업 필요, 거부됨"
+
+#: admin/options.php:1184
+msgid "Statuses can be specific to a post type"
+msgstr "상태는 특정 게시물 유형에 적용될 수 있습니다"
+
+#: admin/options.php:1187
+msgid "Control access to statuses per-role"
+msgstr "역할별 상태 접근 제어"
+
+#: admin/options.php:1190
+msgid "Status workflow can be nested with sub-statuses"
+msgstr "상태 워크플로우는 하위 상태로 중첩될 수 있습니다"
+
+#: admin/options.php:1197
+#: admin/options.php:1200
+msgid "Get PublishPress Statuses Pro"
+msgstr "PublishPress 상태 프로 얻기"
+
+#: admin/options.php:1203
+#: admin/options.php:1223
+msgid "Learn more about revision statuses"
+msgstr "개정 상태에 대해 자세히 알아보기"
+
+#: admin/options.php:1206
+#: admin/options.php:1224
+#: admin/options.php:1990
+#: admin/options.php:2007
+#: admin/options.php:3074
+#: admin/options.php:3087
+#: admin/options.php:3104
+#: admin/options.php:3118
+#: admin/options.php:3128
+#: admin/options.php:3138
+msgid "Learn More"
+msgstr "자세히 알아보기"
+
+#: admin/options.php:1215
+msgid "Revision statuses settings preview"
+msgstr "개정 상태 설정 미리보기"
+
+#: admin/options.php:1219
+msgid "Pro Plugin"
+msgstr "프로 플러그인"
+
+#: admin/options.php:1220
+msgid "Install Statuses Pro to unlock custom revision statuses."
+msgstr "사용자 지정 개정 상태를 잠금 해제하려면 Statuses Pro를 설치하세요."
+
+#: admin/options.php:1221
+msgid "Configure for any post type and role to match your editing workflow."
+msgstr "편집 워크플로우에 맞게 모든 게시물 유형 및 역할에 대해 구성하세요."
+
+#: admin/options.php:1227
+#: admin/options.php:1228
+msgid "Get Statuses Pro"
+msgstr "Statuses Pro 얻기"
+
+#: admin/options.php:1255
+msgid "Maximum revisions per post:"
+msgstr "게시물당 최대 개정 수:"
+
+#: admin/options.php:1257
+#: admin/options.php:1296
+msgid "(unlimited)"
+msgstr "(무제한)"
+
+#: admin/options.php:1265
+#, php-format
+msgid "Note that archiving can also be disabled by %1$sPost Type%2$s."
+msgstr "%1$s 게시물 유형 %2$s에 의해 아카이빙이 비활성화될 수 있습니다."
+
+#: admin/options.php:1299
+msgid "Process Now"
+msgstr "지금 처리"
+
+#: admin/options.php:1301
+msgid ""
+"Leave blank or enter 0 to keep revisions indefinitely. Process Now uses the "
+"saved setting."
+msgstr "비워 두거나 0을 입력하여 수정을 무기한 유지합니다. 지금 처리는 저장된 설정을 사용합니다."
+
+#: admin/options.php:1305
+msgid "Past revision cleanup has been queued."
+msgstr "이전 수정 정리가 대기열에 추가되었습니다."
+
+#: admin/options.php:1309
+msgid "Past revision cleanup could not be queued."
+msgstr "이전 수정 정리를 대기열에 추가할 수 없습니다."
+
+#: admin/options.php:1336
+#: admin/options.php:1531
+#: admin/options.php:2597
+#, php-format
+msgid "%s capability"
+msgstr "%s 권한"
+
+#: admin/options.php:1341
+#: admin/options.php:1536
+#: admin/options.php:2602
+msgid "Assign capability to roles"
+msgstr "역할에 권한 할당"
+
+#: admin/options.php:1348
+#, php-format
+msgid "Prevent non-Administrators from restoring a revision without the %s."
+msgstr "비관리자가 %s 없이 개정본을 복원하지 못하도록 방지합니다."
+
+#: admin/options.php:1354
+msgid ""
+"Prevent non-Administrators from restoring a revision without the "
+"restore_revisions capability"
+msgstr "비관리자가 restore_revisions 권한 없이 개정본을 복원하지 못하도록 방지합니다."
+
+#: admin/options.php:1396
+msgid "Revision Creation"
+msgstr "개정 생성"
+
+#: admin/options.php:1397
+msgid "Submission"
+msgstr "제출"
+
+#: admin/options.php:1399
+msgid "Management"
+msgstr "관리"
+
+#: admin/options.php:1404
+msgid "Disable"
+msgstr "사용 안 함"
+
+#: admin/options.php:1462
+msgid "Duplicate Post capabilities"
+msgstr "중복 게시물 기능"
+
+#: admin/options.php:1466
+#, php-format
+msgid "If the user can't edit the published post, require %s"
+msgstr "사용자가 게시된 게시물을 편집할 수 없는 경우, %s를 요구합니다"
+
+#: admin/options.php:1469
+#, php-format
+msgid "If enabled, Post Duplication access can be controlled per-role using %s"
+msgstr "활성화되면, 게시물 중복 접근 권한은 %s를 사용하여 역할별로 제어할 수 있습니다"
+
+#: admin/options.php:1479
+msgid "Create Revision capabilities"
+msgstr "개정 권한 만들기"
+
+#: admin/options.php:1484
+#: admin/options.php:1510
+#: admin/options.php:1668
+#: admin/options.php:1790
+msgid "Assign capabilities to roles"
+msgstr "역할에 권한 할당"
+
+#: admin/options.php:1491
+#: admin/options.php:1675
+#, php-format
+msgid "If the user can't edit the published post, require %s."
+msgstr "사용자가 게시된 게시물을 편집할 수 없는 경우 %s를 요구합니다."
+
+#: admin/options.php:1497
+#, php-format
+msgid "If enabled, Revision Creation access can be controlled per-role using %s"
+msgstr "활성화되면, 수정 생성 접근 권한은 %s를 사용하여 역할별로 제어할 수 있습니다"
+
+#: admin/options.php:1506
+#, php-format
+msgid "To expand the Pages list, assign %s."
+msgstr "페이지 목록을 확장하려면 %s를 할당하세요."
+
+#: admin/options.php:1509
+msgid "Listing capabilities"
+msgstr "목록 권한"
+
+#: admin/options.php:1516
+msgid ""
+"To expand the Pages list, assign Listing capabilities (list_others_pages, "
+"list_published_posts, etc.)"
+msgstr "페이지 목록을 확장하려면 목록 권한(타인_페이지_목록, 게시된_게시물_목록 등)을 할당하세요."
+
+#: admin/options.php:1523
+msgid "This plugin introduces a new user role, \"Revisor.\""
+msgstr "이 플러그인은 새로운 사용자 역할인 \"Revisor\"를 도입합니다."
+
+#: admin/options.php:1543
+#, php-format
+msgid ""
+"Revision by a user who does not have the %s will cause all custom html tags "
+"to be stripped out."
+msgstr "권한 %s가 없는 사용자가 개정할 경우 모든 사용자 정의 HTML 태그가 제거됩니다."
+
+#: admin/options.php:1549
+msgid ""
+"Revision by a user who does not have the unfiltered_html capability will "
+"cause all custom html tags to be stripped out."
+msgstr "unfiltered_html 권한이 없는 사용자가 개정할 경우 모든 사용자 정의 HTML 태그가 제거됩니다."
+
+#: admin/options.php:1565
+msgid "Standard storage schema for broadest 3rd party compat"
+msgstr "가장 넓은 3자 호환성을 위한 표준 저장 스키마"
+
+#: admin/options.php:1566
+msgid "Enhanced Revision access control with PublishPress plugins"
+msgstr "PublishPress 플러그인을 통한 향상된 개정 접근 제어"
+
+#: admin/options.php:1582
+msgid ""
+"In enhanced mode, a Revision's status is stored by standard WordPress "
+"schema. Some plugins are incompatible."
+msgstr "향상된 모드에서는 개정의 상태가 표준 WordPress 스키마에 저장됩니다. 일부 플러그인은 호환되지 않습니다."
+
+#: admin/options.php:1610
+msgid ""
+"The editor button creates a revision externally. Enable this setting to "
+"open it in a separate editor at creation."
+msgstr "편집기 버튼은 외부에서 수정을 생성합니다. 생성 시 별도의 편집기에서 열도록 이 설정을 활성화하십시오."
+
+#: admin/options.php:1611
+msgid ""
+"If a user asks to create a revision but already has an unsubmitted revision "
+"for the same page, open the existing revision for editing."
+msgstr "사용자가 수정을 생성하라고 요청하지만 동일한 페이지에 대해 제출되지 않은 수정이 이미 있는 경우 기존 수정을 편집하기 위해 엽니다."
+
+#: admin/options.php:1614
+msgid ""
+"Work around cache plugin conflicts by requerying for revisions before "
+"suppressing the New Revision link."
+msgstr "새 개정 링크를 숨기기 전에 개정을 다시 쿼리하여 캐시 플러그인 충돌을 피하세요."
+
+#: admin/options.php:1618
+msgid ""
+"If the Permissions plugin enables the user to Submit Revisions, also allow "
+"revision creation."
+msgstr "Permissions 플러그인이 사용자가 수정을 제출할 수 있도록 허용하는 경우, 수정 생성도 허용합니다."
+
+#: admin/options.php:1621
+msgid ""
+"Normally, the revision author is tracked without modifying the original "
+"post author. Enable this setting to also allow the post author to be "
+"revised."
+msgstr "일반적으로 수정 작성자는 원본 게시물 작성자를 수정하지 않고 추적됩니다. 이 설정을 활성화하면 게시물 작성자도 수정될 수 있습니다."
+
+#: admin/options.php:1628
+#, php-format
+msgid ""
+"If the user does not have a regular Edit link, recaption the %s link as "
+"\"Edit.\""
+msgstr "사용자가 일반 편집 링크가 없으면 %s 링크의 제목을 \"편집\"으로 변경하세요."
+
+#: admin/options.php:1631
+msgid ""
+"Default labels are \"Not Submitted for Approval\", \"Submitted for "
+"Approval\", \"Scheduled Revision\""
+msgstr "기본 레이블은 \"승인 제출되지 않음\", \"승인 제출됨\", \"예정된 수정\"입니다."
+
+#: admin/options.php:1649
+#, php-format
+msgid ""
+"Enable published content to be copied, edited, submitted for approval and "
+"managed on the %sNew Revisions%s screen."
+msgstr "발행된 콘텐츠가 복사, 편집, 승인 제출 및 %s새 수정%s 화면에서 관리될 수 있도록 하세요."
+
+#: admin/options.php:1663
+msgid "Submit Revision capabilities"
+msgstr "수정 제출 기능"
+
+#: admin/options.php:1681
+#, php-format
+msgid "If enabled, Revision Submission access can be controlled per-role using %s"
+msgstr "활성화되면, 수정 제출 접근 권한은 %s를 사용하여 역할별로 제어할 수 있습니다"
+
+#: admin/options.php:1693
+msgid "Revision editor background color"
+msgstr "수정 편집기 배경색"
+
+#: admin/options.php:1704
+msgid "Select a custom background color to show that a Revision is being edited."
+msgstr "수정이 편집되고 있음을 보여주기 위해 사용자 정의 배경색을 선택하세요."
+
+#: admin/options.php:1744
+#: admin/options.php:2409
+#, php-format
+msgid "When a %s is published, update post publish date to current time."
+msgstr "%s가 발행되면 게시물 발행 날짜를 현재 시간으로 업데이트하세요."
+
+#: admin/options.php:1747
+#: admin/options.php:2412
+#, php-format
+msgid "When a %s is published, update post modified date to current time."
+msgstr "%s가 발행되면 게시물 수정 날짜를 현재 시간으로 업데이트하세요."
+
+#: admin/options.php:1750
+msgid ""
+"When a new revision is created by any user who is allowed to submit "
+"revisions, automatically submit it."
+msgstr "수정 제출이 허용된 사용자가 새 수정을 생성하면 자동으로 제출하세요."
+
+#: admin/options.php:1753
+msgid "Auto-submit revisions if the user can directly edit the main post."
+msgstr "사용자가 주요 게시물을 직접 편집할 수 있는 경우 수정을 자동 제출하세요."
+
+#: admin/options.php:1758
+msgid ""
+"This allows immediate approval within the Compare screen. If disabled, a "
+"Preview link is provided instead."
+msgstr "이 기능을 사용하면 비교 화면에서 즉시 승인이 가능합니다. 비활성화하면 대신 미리보기 링크가 제공됩니다."
+
+#: admin/options.php:1779
+msgid ""
+"Currently, users who can edit the published post can also approve Revisions "
+"to it."
+msgstr "현재 발행된 게시물을 편집할 수 있는 사용자는 그에 대한 수정을 승인할 수도 있습니다."
+
+#: admin/options.php:1785
+msgid "Approve Revision capabilities"
+msgstr "수정 승인 기능"
+
+#: admin/options.php:1794
+#, php-format
+msgid "Control access with %s."
+msgstr "접근을 %s로 제어하세요."
+
+#: admin/options.php:1802
+#, php-format
+msgid "If enabled, Revision Approval access can be controlled per-role using %s"
+msgstr "활성화되면, 수정 승인 접근 권한은 %s를 사용하여 역할별로 제어할 수 있습니다"
+
+#: admin/options.php:1808
+msgid ""
+"Caption the button as either \"Approve and Publish\" or \"Approve and "
+"Schedule.\""
+msgstr "버튼의 제목을 \"승인 및 발행\" 또는 \"승인 및 예정\"으로 설정하세요."
+
+#: admin/options.php:1815
+msgid ""
+"When Editorial Comments are applied during the revision process, carry "
+"those over to the main post when the revision is published."
+msgstr "수정 과정에서 편집 댓글이 적용되면, 수정이 게시될 때 이를 주요 게시물로 전달합니다."
+
+#: admin/options.php:1817
+msgid "This may improve compatibility with some plugins."
+msgstr "이것은 일부 플러그인과의 호환성을 개선할 수 있습니다."
+
+#: admin/options.php:1839
+#. translators: %s: PublishPress Capabilities plugin name or link.
+#, php-format
+msgid "If enabled, New Revisions screen access can be configured per-role using %s."
+msgstr "활성화되면, 역할별로 New Revisions 화면 접근을 %s를 사용하여 구성할 수 있습니다."
+
+#: admin/options.php:1846
+#. translators: %s: PublishPress Capabilities plugin name or link.
+#, php-format
+msgid ""
+"If enabled, access to Unsubmitted Revisions can be configured per-role "
+"using %s."
+msgstr "활성화되면, 역할별로 제출되지 않은 수명에 대한 접근을 %s를 사용하여 구성할 수 있습니다."
+
+#: admin/options.php:1853
+#. translators: %s: PublishPress Capabilities plugin name or link.
+#, php-format
+msgid ""
+"If a user cannot edit the published post, control their access to others’ "
+"Revisions using %s."
+msgstr "사용자가 발행된 게시물을 편집할 수 없는 경우, %s를 사용하여 타인의 수정에 대한 접근을 제어하세요."
+
+#: admin/options.php:1860
+#. translators: %s: PublishPress Capabilities plugin name or link.
+#, php-format
+msgid ""
+"If a user cannot edit the published post, control their ability to list "
+"others’ Revisions using %s."
+msgstr "사용자가 발행된 게시물을 편집할 수 없는 경우, %s를 사용하여 타인의 수명을 나열할 수 있는 능력을 제어하세요."
+
+#: admin/options.php:1865
+msgid ""
+"Bypass the above restrictions for others' revisions to logged in user's own "
+"posts."
+msgstr "로그인된 사용자의 게시물에 대한 타인의 수명에 대한 위의 제한을 우회하세요."
+
+#: admin/options.php:1868
+msgid ""
+"If this setting is disabled, Unsubmitted Revisions can be listed by "
+"selecting the \"Unsubmitted Revisions\" view filter."
+msgstr "이 설정이 비활성화된 경우, \"제출되지 않은 수정\" 보기 필터를 선택하여 제출되지 않은 수정을 나열할 수 있습니다."
+
+#: admin/options.php:1872
+msgid "Display a revision count icon next to the \"Revisions\" admin menu caption."
+msgstr "\"수정\" 관리자 메뉴 캡션 옆에 수정 수 아이콘 표시."
+
+#: admin/options.php:1874
+msgid ""
+"If revisions were created for an editable page, include a floating "
+"Revisions button in front end views."
+msgstr "편집 가능한 페이지에 대한 수정이 생성된 경우, 프런트 엔드 보기에서 플로팅 수정 버튼을 포함하세요."
+
+#: admin/options.php:1882
+msgid "Regenerate \"post has revision\" flags"
+msgstr "\"게시물에 수정이 있습니다\" 플래그 재생성"
+
+#: admin/options.php:1885
+msgid ""
+"Apply this maintenance operation if Has Revision labels on Posts / Pages "
+"screens mismatch the New Revisions listing."
+msgstr "게시물/페이지 화면의 수정이 있는 레이블이 새 수정 목록과 일치하지 않는 경우 이 유지 관리 작업을 적용하세요."
+
+#: admin/options.php:1909
+#, php-format
+msgid "For enhanced notifications, install %sPublishPress Planner%s."
+msgstr "강화된 알림을 위해 %sPublishPress Planner%s를 설치하세요."
+
+#: admin/options.php:1921
+#, php-format
+msgid "For enhanced notifications, update %sPublishPress Planner%s."
+msgstr "강화된 알림을 위해 %sPublishPress Planner%s를 업데이트하세요."
+
+#: admin/options.php:1942
+#, php-format
+msgid ""
+"Send revision action notifications using the customizable %1$sPublishPress "
+"Planner Notifications system%2$s."
+msgstr ""
+"사용자 정의 가능한 %1$sPublishPress Planner Notifications system%2$s을 사용하여 수정 작업 "
+"알림을 보내세요."
+
+#: admin/options.php:1943
+#, php-format
+msgid ""
+"Upgrade to Revisions Pro to send revision action notifications using the "
+"customizable %1$sPublishPress Planner Notifications system%2$s."
+msgstr ""
+"수정 작업 알림을 보내기 위해 사용자 정의 가능한 %1$sPublishPress Planner Notifications "
+"system%2$s으로 Revisions Pro로 업그레이드하세요."
+
+#: admin/options.php:1959
+msgid ""
+"Upgrade to Revisions Pro for integration with our PublishPress Planner "
+"Notifications framework."
+msgstr "PublishPress Planner Notifications 프레임워크와 통합하기 위해 Revisions Pro로 업그레이드하세요."
+
+#: admin/options.php:1965
+msgid "Customize notification message and subject"
+msgstr "알림 메시지 및 제목 사용자 지정"
+
+#: admin/options.php:1968
+msgid "Notify for a specific post type, category or term"
+msgstr "특정 게시물 유형, 카테고리 또는 용어에 대한 알림"
+
+#: admin/options.php:1971
+msgid "Target specific roles, users, or user groups"
+msgstr "특정 역할, 사용자 또는 사용자 그룹 대상으로 설정"
+
+#: admin/options.php:1974
+msgid "With PublishPress Planner Pro, send notifications to a Slack channel"
+msgstr "PublishPress Planner Pro로 Slack 채널에 알림 전송"
+
+#: admin/options.php:1981
+#: admin/options.php:2010
+#: includes/CoreAdmin.php:192
+msgid "Upgrade to Revisions Pro"
+msgstr "Revisions Pro로 업그레이드"
+
+#: admin/options.php:1987
+msgid "Learn more about advanced revision notifications"
+msgstr "고급 수정 알림에 대해 자세히 알아보기"
+
+#: admin/options.php:1999
+msgid "Revision notifications settings preview"
+msgstr "수정 알림 설정 미리보기"
+
+#: admin/options.php:2003
+msgid "Upgrade to Revisions Pro to unlock Planner Notifications integration."
+msgstr "Planner Notifications 통합을 잠금 해제하려면 Revisions Pro로 업그레이드하세요."
+
+#: admin/options.php:2004
+msgid "Customize notification content and recipients for each notification type."
+msgstr "각 알림 유형에 대해 알림 내용 및 수신자를 사용자 지정하세요."
+
+#: admin/options.php:2006
+msgid "Learn more about custom email notifications"
+msgstr "사용자 정의 이메일 알림에 대해 자세히 알아보기"
+
+#: admin/options.php:2022
+msgid ""
+"Users matching Planner > Notifications configuration get revision "
+"notifications only if they can edit the published post."
+msgstr "Planner > Notifications 구성에 맞는 사용자는 발행된 게시물을 편집할 수 있는 경우에만 수정 알림을 받습니다."
+
+#: admin/options.php:2032
+msgid "Legacy Email Notifications:"
+msgstr "구식 이메일 알림:"
+
+#: admin/options.php:2076
+#: admin/options.php:2124
+msgid "select recipients"
+msgstr "수신자 선택"
+
+#: admin/options.php:2138
+msgid ""
+"To avoid notification failures, buffer emails for delayed sending once "
+"minute, hour or day limits are exceeded"
+msgstr "알림 실패를 피하기 위해, 1분, 1시간 또는 1일 제한을 초과한 경우 이메일을 지연 전송을 위해 버퍼합니다."
+
+#: admin/options.php:2161
+msgid "Notification Buffer"
+msgstr "알림 버퍼"
+
+#: admin/options.php:2189
+msgid "Notification Log"
+msgstr "알림 로그"
+
+#: admin/options.php:2223
+msgid "Purge Notification Buffer"
+msgstr "알림 버퍼 정리"
+
+#: admin/options.php:2234
+msgid "Truncate Notification Log"
+msgstr "알림 로그 잘라내기"
+
+#: admin/options.php:2240
+#, php-format
+msgid "Sent in last minute: %d / %d"
+msgstr "지난 1분 동안 전송됨: %d / %d"
+
+#: admin/options.php:2241
+#, php-format
+msgid "Sent in last hour: %d / %d"
+msgstr "지난 1시간 동안 전송됨: %d / %d"
+
+#: admin/options.php:2242
+#, php-format
+msgid "Sent in last day: %d / %d"
+msgstr "지난 1일 동안 전송됨: %d / %d"
+
+#: admin/options.php:2249
+#, php-format
+msgid "Seconds until next buffer processing time: %d"
+msgstr "다음 버퍼 처리 시간까지 남은 초: %d"
+
+#: admin/options.php:2260
+msgid "Show Notification Log / Buffer"
+msgstr "알림 로그 / 버퍼 보기"
+
+#: admin/options.php:2262
+msgid "Show with message content"
+msgstr "메시지 내용과 함께 보기"
+
+#: admin/options.php:2303
 msgid "Loading terms…"
 msgstr "용어 로딩 중…"
 
-#: admin/options.php:954
+#: admin/options.php:2304
 msgid "No available terms."
 msgstr "사용 가능한 용어가 없습니다."
 
-#: admin/options.php:955
+#: admin/options.php:2305
 msgid "Could not load terms."
 msgstr "용어를 로드할 수 없습니다."
 
-#: admin/options.php:955
-#: admin/options.php:1023
+#: admin/options.php:2305
+#: admin/options.php:2373
 #: includes/visual-post-compare/visual-post-compare-classic.dev.js:478
 #: includes/visual-post-compare/visual-post-compare-classic.dev.js:604
 #: includes/visual-post-compare/visual-post-compare-classic.dev.js:718
@@ -1870,679 +2494,59 @@ msgstr "용어를 로드할 수 없습니다."
 msgid "Remove"
 msgstr "제거"
 
-#: admin/options.php:955
-#: admin/options.php:1030
-#: admin/options.php:1031
+#: admin/options.php:2305
+#: admin/options.php:2380
+#: admin/options.php:2381
 msgid "Reset"
 msgstr "재설정"
 
-#: admin/options.php:957
+#: admin/options.php:2307
 msgid "Disable Revisions by Term"
 msgstr "용어별 수정 비활성화"
 
-#: admin/options.php:959
+#: admin/options.php:2309
 msgid "Taxonomy"
 msgstr "taxonomy"
 
-#: admin/options.php:960
+#: admin/options.php:2310
 msgid "Select a taxonomy"
 msgstr "용어 선택"
 
-#: admin/options.php:967
+#: admin/options.php:2317
 msgid "Select terms..."
 msgstr "용어 선택..."
 
-#: admin/options.php:967
+#: admin/options.php:2317
 msgid "Terms"
 msgstr "용어"
 
-#: admin/options.php:970
+#: admin/options.php:2320
 msgid "Retry"
 msgstr "다시 시도"
 
-#: admin/options.php:971
+#: admin/options.php:2321
 msgid "Add selected terms"
 msgstr "선택한 용어 추가"
 
-#: admin/options.php:972
+#: admin/options.php:2322
 msgid "Save Changes to apply the disabled terms."
 msgstr "비활성 용어에 적용할 변경 사항 저장."
 
-#: admin/options.php:973
+#: admin/options.php:2323
 msgid "No terms selected"
 msgstr "선택된 용어가 없습니다."
 
-#: admin/options.php:1046
-msgid "Revision Fields"
-msgstr "수정 필드"
-
-#: admin/options.php:1050
-msgid "Specify fields which can be modified by New Revisions."
-msgstr "새 수정 사항에 의해 수정할 수 있는 필드를 지정하십시오."
-
-#: admin/options.php:1068
-msgid "Hidden revision field setting"
-msgstr "숨겨진 수정 필드 설정"
-
-#: admin/options.php:1074
-msgid "Revision field fallback"
-msgstr "수정 필드 폴백"
-
-#: admin/options.php:1104
-msgid "Copy post directly without using the revision process."
-msgstr "수정 프로세스를 사용하지 않고 게시물을 직접 복사합니다."
-
-#: admin/options.php:1153
-msgid "Navigation menu copy setting"
-msgstr "내비게이션 메뉴 복사 설정"
-
-#: admin/options.php:1156
-msgid "Hidden copied post type setting"
-msgstr "숨겨진 복사된 게시물 유형 설정"
-
-#: admin/options.php:1162
-msgid "Copied post type fallback"
-msgstr "복사된 게시물 유형 폴백"
-
-#: admin/options.php:1195
-msgid "Duplicate Fields"
-msgstr "중복 필드"
-
-#: admin/options.php:1199
-msgid "Specify fields to include when Posts are duplicated."
-msgstr "게시물이 복제될 때 포함할 필드를 지정하십시오."
-
-#: admin/options.php:1217
-msgid "Hidden copied field setting"
-msgstr "숨겨진 복사된 필드 설정"
-
-#: admin/options.php:1223
-msgid "Copied field fallback"
-msgstr "복사된 필드 폴백"
-
-#: admin/options.php:1247
-msgid ""
-"Note: Third party code may cause some post types to be incompatible with "
-"PublishPress Revisions."
-msgstr "참고: 서드파티 코드로 인해 일부 게시물 유형이 PublishPress Revisions와 호환되지 않을 수 있습니다."
-
-#: admin/options.php:1257
-#, php-format
-msgid ""
-"For Revisions integration on the Content Calendar, Overview and Content "
-"Board, please update %sPublishPress Planner Pro%s."
-msgstr "콘텐츠 캘린더, 개요 및 콘텐츠 보드에서 수정 사항 통합을 위해 %sPublishPress Planner Pro%s를 업데이트하십시오."
-
-#: admin/options.php:1278
-msgid "Ready to enhance your revision workflow?"
-msgstr "수정 작업 흐름을 향상시킬 준비가 되셨습니까?"
-
-#: admin/options.php:1281
-msgid ""
-"Get PublishPress Statuses Pro and optimize your revision process with "
-"custom revision statuses."
-msgstr "PublishPress Statuses Pro를 얻고 사용자 지정 수정 상태로 수정 프로세스를 최적화하십시오."
-
-#: admin/options.php:1287
-msgid "Define your own statuses before or after Revision Submitted"
-msgstr "수정 제출 전에 또는 후에 자신의 상태를 정의하십시오."
-
-#: admin/options.php:1290
-msgid "New predefined statuses: Deferred, Needs Work, Rejected"
-msgstr "새로 정의된 상태: 연기됨, 작업 필요, 거부됨"
-
-#: admin/options.php:1293
-msgid "Statuses can be specific to a post type"
-msgstr "상태는 특정 게시물 유형에 적용될 수 있습니다"
-
-#: admin/options.php:1296
-msgid "Control access to statuses per-role"
-msgstr "역할별 상태 접근 제어"
-
-#: admin/options.php:1299
-msgid "Status workflow can be nested with sub-statuses"
-msgstr "상태 워크플로우는 하위 상태로 중첩될 수 있습니다"
-
-#: admin/options.php:1306
-#: admin/options.php:1309
-msgid "Get PublishPress Statuses Pro"
-msgstr "PublishPress 상태 프로 얻기"
-
-#: admin/options.php:1312
-#: admin/options.php:1332
-msgid "Learn more about revision statuses"
-msgstr "개정 상태에 대해 자세히 알아보기"
-
-#: admin/options.php:1315
-#: admin/options.php:1333
-#: admin/options.php:2095
-#: admin/options.php:2112
-#: admin/options.php:3059
-#: admin/options.php:3072
-#: admin/options.php:3089
-#: admin/options.php:3103
-#: admin/options.php:3113
-#: admin/options.php:3123
-msgid "Learn More"
-msgstr "자세히 알아보기"
-
-#: admin/options.php:1324
-msgid "Revision statuses settings preview"
-msgstr "개정 상태 설정 미리보기"
-
-#: admin/options.php:1328
-msgid "Pro Plugin"
-msgstr "프로 플러그인"
-
-#: admin/options.php:1329
-msgid "Install Statuses Pro to unlock custom revision statuses."
-msgstr "사용자 지정 개정 상태를 잠금 해제하려면 Statuses Pro를 설치하세요."
-
-#: admin/options.php:1330
-msgid "Configure for any post type and role to match your editing workflow."
-msgstr "편집 워크플로우에 맞게 모든 게시물 유형 및 역할에 대해 구성하세요."
-
-#: admin/options.php:1336
-#: admin/options.php:1337
-msgid "Get Statuses Pro"
-msgstr "Statuses Pro 얻기"
-
-#: admin/options.php:1364
-msgid "Maximum revisions per post:"
-msgstr "게시물당 최대 개정 수:"
-
-#: admin/options.php:1366
-#: admin/options.php:1405
-msgid "(unlimited)"
-msgstr "(무제한)"
-
-#: admin/options.php:1374
-#, php-format
-msgid "Note that archiving can also be disabled by %1$sPost Type%2$s."
-msgstr "%1$s 게시물 유형 %2$s에 의해 아카이빙이 비활성화될 수 있습니다."
-
-#: admin/options.php:1408
-msgid "Process Now"
-msgstr "지금 처리"
-
-#: admin/options.php:1410
-msgid ""
-"Leave blank or enter 0 to keep revisions indefinitely. Process Now uses the "
-"saved setting."
-msgstr "비워 두거나 0을 입력하여 수정을 무기한 유지합니다. 지금 처리는 저장된 설정을 사용합니다."
-
-#: admin/options.php:1414
-msgid "Past revision cleanup has been queued."
-msgstr "이전 수정 정리가 대기열에 추가되었습니다."
-
-#: admin/options.php:1418
-msgid "Past revision cleanup could not be queued."
-msgstr "이전 수정 정리를 대기열에 추가할 수 없습니다."
-
-#: admin/options.php:1445
-#: admin/options.php:1636
-#: admin/options.php:2582
-#, php-format
-msgid "%s capability"
-msgstr "%s 권한"
-
-#: admin/options.php:1450
-#: admin/options.php:1641
-#: admin/options.php:2587
-msgid "Assign capability to roles"
-msgstr "역할에 권한 할당"
-
-#: admin/options.php:1457
-#, php-format
-msgid "Prevent non-Administrators from restoring a revision without the %s."
-msgstr "비관리자가 %s 없이 개정본을 복원하지 못하도록 방지합니다."
-
-#: admin/options.php:1463
-msgid ""
-"Prevent non-Administrators from restoring a revision without the "
-"restore_revisions capability"
-msgstr "비관리자가 restore_revisions 권한 없이 개정본을 복원하지 못하도록 방지합니다."
-
-#: admin/options.php:1505
-msgid "Revision Creation"
-msgstr "개정 생성"
-
-#: admin/options.php:1506
-msgid "Submission"
-msgstr "제출"
-
-#: admin/options.php:1508
-msgid "Management"
-msgstr "관리"
-
-#: admin/options.php:1567
-msgid "Duplicate Post capabilities"
-msgstr "중복 게시물 기능"
-
-#: admin/options.php:1571
-#, php-format
-msgid "If the user can't edit the published post, require %s"
-msgstr "사용자가 게시된 게시물을 편집할 수 없는 경우, %s를 요구합니다"
-
-#: admin/options.php:1574
-#, php-format
-msgid "If enabled, Post Duplication access can be controlled per-role using %s"
-msgstr "활성화되면, 게시물 중복 접근 권한은 %s를 사용하여 역할별로 제어할 수 있습니다"
-
-#: admin/options.php:1584
-msgid "Create Revision capabilities"
-msgstr "개정 권한 만들기"
-
-#: admin/options.php:1589
-#: admin/options.php:1615
-#: admin/options.php:1773
-#: admin/options.php:1895
-msgid "Assign capabilities to roles"
-msgstr "역할에 권한 할당"
-
-#: admin/options.php:1596
-#: admin/options.php:1780
-#, php-format
-msgid "If the user can't edit the published post, require %s."
-msgstr "사용자가 게시된 게시물을 편집할 수 없는 경우 %s를 요구합니다."
-
-#: admin/options.php:1602
-#, php-format
-msgid "If enabled, Revision Creation access can be controlled per-role using %s"
-msgstr "활성화되면, 수정 생성 접근 권한은 %s를 사용하여 역할별로 제어할 수 있습니다"
-
-#: admin/options.php:1611
-#, php-format
-msgid "To expand the Pages list, assign %s."
-msgstr "페이지 목록을 확장하려면 %s를 할당하세요."
-
-#: admin/options.php:1614
-msgid "Listing capabilities"
-msgstr "목록 권한"
-
-#: admin/options.php:1621
-msgid ""
-"To expand the Pages list, assign Listing capabilities (list_others_pages, "
-"list_published_posts, etc.)"
-msgstr "페이지 목록을 확장하려면 목록 권한(타인_페이지_목록, 게시된_게시물_목록 등)을 할당하세요."
-
-#: admin/options.php:1628
-msgid "This plugin introduces a new user role, \"Revisor.\""
-msgstr "이 플러그인은 새로운 사용자 역할인 \"Revisor\"를 도입합니다."
-
-#: admin/options.php:1648
-#, php-format
-msgid ""
-"Revision by a user who does not have the %s will cause all custom html tags "
-"to be stripped out."
-msgstr "권한 %s가 없는 사용자가 개정할 경우 모든 사용자 정의 HTML 태그가 제거됩니다."
-
-#: admin/options.php:1654
-msgid ""
-"Revision by a user who does not have the unfiltered_html capability will "
-"cause all custom html tags to be stripped out."
-msgstr "unfiltered_html 권한이 없는 사용자가 개정할 경우 모든 사용자 정의 HTML 태그가 제거됩니다."
-
-#: admin/options.php:1670
-msgid "Standard storage schema for broadest 3rd party compat"
-msgstr "가장 넓은 3자 호환성을 위한 표준 저장 스키마"
-
-#: admin/options.php:1671
-msgid "Enhanced Revision access control with PublishPress plugins"
-msgstr "PublishPress 플러그인을 통한 향상된 개정 접근 제어"
-
-#: admin/options.php:1687
-msgid ""
-"In enhanced mode, a Revision's status is stored by standard WordPress "
-"schema. Some plugins are incompatible."
-msgstr "향상된 모드에서는 개정의 상태가 표준 WordPress 스키마에 저장됩니다. 일부 플러그인은 호환되지 않습니다."
-
-#: admin/options.php:1715
-msgid ""
-"The editor button creates a revision externally. Enable this setting to "
-"open it in a separate editor at creation."
-msgstr "편집기 버튼은 외부에서 수정을 생성합니다. 생성 시 별도의 편집기에서 열도록 이 설정을 활성화하십시오."
-
-#: admin/options.php:1716
-msgid ""
-"If a user asks to create a revision but already has an unsubmitted revision "
-"for the same page, open the existing revision for editing."
-msgstr "사용자가 수정을 생성하라고 요청하지만 동일한 페이지에 대해 제출되지 않은 수정이 이미 있는 경우 기존 수정을 편집하기 위해 엽니다."
-
-#: admin/options.php:1719
-msgid ""
-"Work around cache plugin conflicts by requerying for revisions before "
-"suppressing the New Revision link."
-msgstr "새 개정 링크를 숨기기 전에 개정을 다시 쿼리하여 캐시 플러그인 충돌을 피하세요."
-
-#: admin/options.php:1723
-msgid ""
-"If the Permissions plugin enables the user to Submit Revisions, also allow "
-"revision creation."
-msgstr "Permissions 플러그인이 사용자가 수정을 제출할 수 있도록 허용하는 경우, 수정 생성도 허용합니다."
-
-#: admin/options.php:1726
-msgid ""
-"Normally, the revision author is tracked without modifying the original "
-"post author. Enable this setting to also allow the post author to be "
-"revised."
-msgstr "일반적으로 수정 작성자는 원본 게시물 작성자를 수정하지 않고 추적됩니다. 이 설정을 활성화하면 게시물 작성자도 수정될 수 있습니다."
-
-#: admin/options.php:1733
-#, php-format
-msgid ""
-"If the user does not have a regular Edit link, recaption the %s link as "
-"\"Edit.\""
-msgstr "사용자가 일반 편집 링크가 없으면 %s 링크의 제목을 \"편집\"으로 변경하세요."
-
-#: admin/options.php:1736
-msgid ""
-"Default labels are \"Not Submitted for Approval\", \"Submitted for "
-"Approval\", \"Scheduled Revision\""
-msgstr "기본 레이블은 \"승인 제출되지 않음\", \"승인 제출됨\", \"예정된 수정\"입니다."
-
-#: admin/options.php:1754
-#, php-format
-msgid ""
-"Enable published content to be copied, edited, submitted for approval and "
-"managed on the %sNew Revisions%s screen."
-msgstr "발행된 콘텐츠가 복사, 편집, 승인 제출 및 %s새 수정%s 화면에서 관리될 수 있도록 하세요."
-
-#: admin/options.php:1768
-msgid "Submit Revision capabilities"
-msgstr "수정 제출 기능"
-
-#: admin/options.php:1786
-#, php-format
-msgid "If enabled, Revision Submission access can be controlled per-role using %s"
-msgstr "활성화되면, 수정 제출 접근 권한은 %s를 사용하여 역할별로 제어할 수 있습니다"
-
-#: admin/options.php:1798
-msgid "Revision editor background color"
-msgstr "수정 편집기 배경색"
-
-#: admin/options.php:1809
-msgid "Select a custom background color to show that a Revision is being edited."
-msgstr "수정이 편집되고 있음을 보여주기 위해 사용자 정의 배경색을 선택하세요."
-
-#: admin/options.php:1849
-#: admin/options.php:2394
-#, php-format
-msgid "When a %s is published, update post publish date to current time."
-msgstr "%s가 발행되면 게시물 발행 날짜를 현재 시간으로 업데이트하세요."
-
-#: admin/options.php:1852
-#: admin/options.php:2397
-#, php-format
-msgid "When a %s is published, update post modified date to current time."
-msgstr "%s가 발행되면 게시물 수정 날짜를 현재 시간으로 업데이트하세요."
-
-#: admin/options.php:1855
-msgid ""
-"When a new revision is created by any user who is allowed to submit "
-"revisions, automatically submit it."
-msgstr "수정 제출이 허용된 사용자가 새 수정을 생성하면 자동으로 제출하세요."
-
-#: admin/options.php:1858
-msgid "Auto-submit revisions if the user can directly edit the main post."
-msgstr "사용자가 주요 게시물을 직접 편집할 수 있는 경우 수정을 자동 제출하세요."
-
-#: admin/options.php:1863
-msgid ""
-"This allows immediate approval within the Compare screen. If disabled, a "
-"Preview link is provided instead."
-msgstr "이 기능을 사용하면 비교 화면에서 즉시 승인이 가능합니다. 비활성화하면 대신 미리보기 링크가 제공됩니다."
-
-#: admin/options.php:1884
-msgid ""
-"Currently, users who can edit the published post can also approve Revisions "
-"to it."
-msgstr "현재 발행된 게시물을 편집할 수 있는 사용자는 그에 대한 수정을 승인할 수도 있습니다."
-
-#: admin/options.php:1890
-msgid "Approve Revision capabilities"
-msgstr "수정 승인 기능"
-
-#: admin/options.php:1899
-#, php-format
-msgid "Control access with %s."
-msgstr "접근을 %s로 제어하세요."
-
-#: admin/options.php:1907
-#, php-format
-msgid "If enabled, Revision Approval access can be controlled per-role using %s"
-msgstr "활성화되면, 수정 승인 접근 권한은 %s를 사용하여 역할별로 제어할 수 있습니다"
-
-#: admin/options.php:1913
-msgid ""
-"Caption the button as either \"Approve and Publish\" or \"Approve and "
-"Schedule.\""
-msgstr "버튼의 제목을 \"승인 및 발행\" 또는 \"승인 및 예정\"으로 설정하세요."
-
-#: admin/options.php:1920
-msgid ""
-"When Editorial Comments are applied during the revision process, carry "
-"those over to the main post when the revision is published."
-msgstr "수정 과정에서 편집 댓글이 적용되면, 수정이 게시될 때 이를 주요 게시물로 전달합니다."
-
-#: admin/options.php:1922
-msgid "This may improve compatibility with some plugins."
-msgstr "이것은 일부 플러그인과의 호환성을 개선할 수 있습니다."
-
-#: admin/options.php:1944
-#. translators: %s: PublishPress Capabilities plugin name or link.
-#, php-format
-msgid "If enabled, New Revisions screen access can be configured per-role using %s."
-msgstr "활성화되면, 역할별로 New Revisions 화면 접근을 %s를 사용하여 구성할 수 있습니다."
-
-#: admin/options.php:1951
-#. translators: %s: PublishPress Capabilities plugin name or link.
-#, php-format
-msgid ""
-"If enabled, access to Unsubmitted Revisions can be configured per-role "
-"using %s."
-msgstr "활성화되면, 역할별로 제출되지 않은 수명에 대한 접근을 %s를 사용하여 구성할 수 있습니다."
-
-#: admin/options.php:1958
-#. translators: %s: PublishPress Capabilities plugin name or link.
-#, php-format
-msgid ""
-"If a user cannot edit the published post, control their access to others’ "
-"Revisions using %s."
-msgstr "사용자가 발행된 게시물을 편집할 수 없는 경우, %s를 사용하여 타인의 수정에 대한 접근을 제어하세요."
-
-#: admin/options.php:1965
-#. translators: %s: PublishPress Capabilities plugin name or link.
-#, php-format
-msgid ""
-"If a user cannot edit the published post, control their ability to list "
-"others’ Revisions using %s."
-msgstr "사용자가 발행된 게시물을 편집할 수 없는 경우, %s를 사용하여 타인의 수명을 나열할 수 있는 능력을 제어하세요."
-
-#: admin/options.php:1970
-msgid ""
-"Bypass the above restrictions for others' revisions to logged in user's own "
-"posts."
-msgstr "로그인된 사용자의 게시물에 대한 타인의 수명에 대한 위의 제한을 우회하세요."
-
-#: admin/options.php:1973
-msgid ""
-"If this setting is disabled, Unsubmitted Revisions can be listed by "
-"selecting the \"Unsubmitted Revisions\" view filter."
-msgstr "이 설정이 비활성화된 경우, \"제출되지 않은 수정\" 보기 필터를 선택하여 제출되지 않은 수정을 나열할 수 있습니다."
-
-#: admin/options.php:1977
-msgid "Display a revision count icon next to the \"Revisions\" admin menu caption."
-msgstr "\"수정\" 관리자 메뉴 캡션 옆에 수정 수 아이콘 표시."
-
-#: admin/options.php:1979
-msgid ""
-"If revisions were created for an editable page, include a floating "
-"Revisions button in front end views."
-msgstr "편집 가능한 페이지에 대한 수정이 생성된 경우, 프런트 엔드 보기에서 플로팅 수정 버튼을 포함하세요."
-
-#: admin/options.php:1987
-msgid "Regenerate \"post has revision\" flags"
-msgstr "\"게시물에 수정이 있습니다\" 플래그 재생성"
-
-#: admin/options.php:1990
-msgid ""
-"Apply this maintenance operation if Has Revision labels on Posts / Pages "
-"screens mismatch the New Revisions listing."
-msgstr "게시물/페이지 화면의 수정이 있는 레이블이 새 수정 목록과 일치하지 않는 경우 이 유지 관리 작업을 적용하세요."
-
-#: admin/options.php:2014
-#, php-format
-msgid "For enhanced notifications, install %sPublishPress Planner%s."
-msgstr "강화된 알림을 위해 %sPublishPress Planner%s를 설치하세요."
-
-#: admin/options.php:2026
-#, php-format
-msgid "For enhanced notifications, update %sPublishPress Planner%s."
-msgstr "강화된 알림을 위해 %sPublishPress Planner%s를 업데이트하세요."
-
-#: admin/options.php:2047
-#, php-format
-msgid ""
-"Send revision action notifications using the customizable %1$sPublishPress "
-"Planner Notifications system%2$s."
-msgstr ""
-"사용자 정의 가능한 %1$sPublishPress Planner Notifications system%2$s을 사용하여 수정 작업 "
-"알림을 보내세요."
-
-#: admin/options.php:2048
-#, php-format
-msgid ""
-"Upgrade to Revisions Pro to send revision action notifications using the "
-"customizable %1$sPublishPress Planner Notifications system%2$s."
-msgstr ""
-"수정 작업 알림을 보내기 위해 사용자 정의 가능한 %1$sPublishPress Planner Notifications "
-"system%2$s으로 Revisions Pro로 업그레이드하세요."
-
-#: admin/options.php:2064
-msgid ""
-"Upgrade to Revisions Pro for integration with our PublishPress Planner "
-"Notifications framework."
-msgstr "PublishPress Planner Notifications 프레임워크와 통합하기 위해 Revisions Pro로 업그레이드하세요."
-
-#: admin/options.php:2070
-msgid "Customize notification message and subject"
-msgstr "알림 메시지 및 제목 사용자 지정"
-
-#: admin/options.php:2073
-msgid "Notify for a specific post type, category or term"
-msgstr "특정 게시물 유형, 카테고리 또는 용어에 대한 알림"
-
-#: admin/options.php:2076
-msgid "Target specific roles, users, or user groups"
-msgstr "특정 역할, 사용자 또는 사용자 그룹 대상으로 설정"
-
-#: admin/options.php:2079
-msgid "With PublishPress Planner Pro, send notifications to a Slack channel"
-msgstr "PublishPress Planner Pro로 Slack 채널에 알림 전송"
-
-#: admin/options.php:2086
-#: admin/options.php:2115
-#: includes/CoreAdmin.php:192
-msgid "Upgrade to Revisions Pro"
-msgstr "Revisions Pro로 업그레이드"
-
-#: admin/options.php:2092
-msgid "Learn more about advanced revision notifications"
-msgstr "고급 수정 알림에 대해 자세히 알아보기"
-
-#: admin/options.php:2104
-msgid "Revision notifications settings preview"
-msgstr "수정 알림 설정 미리보기"
-
-#: admin/options.php:2108
-msgid "Upgrade to Revisions Pro to unlock Planner Notifications integration."
-msgstr "Planner Notifications 통합을 잠금 해제하려면 Revisions Pro로 업그레이드하세요."
-
-#: admin/options.php:2109
-msgid "Customize notification content and recipients for each notification type."
-msgstr "각 알림 유형에 대해 알림 내용 및 수신자를 사용자 지정하세요."
-
-#: admin/options.php:2111
-msgid "Learn more about custom email notifications"
-msgstr "사용자 정의 이메일 알림에 대해 자세히 알아보기"
-
-#: admin/options.php:2127
-msgid ""
-"Users matching Planner > Notifications configuration get revision "
-"notifications only if they can edit the published post."
-msgstr "Planner > Notifications 구성에 맞는 사용자는 발행된 게시물을 편집할 수 있는 경우에만 수정 알림을 받습니다."
-
-#: admin/options.php:2137
-msgid "Legacy Email Notifications:"
-msgstr "구식 이메일 알림:"
-
-#: admin/options.php:2181
-#: admin/options.php:2229
-msgid "select recipients"
-msgstr "수신자 선택"
-
-#: admin/options.php:2243
-msgid ""
-"To avoid notification failures, buffer emails for delayed sending once "
-"minute, hour or day limits are exceeded"
-msgstr "알림 실패를 피하기 위해, 1분, 1시간 또는 1일 제한을 초과한 경우 이메일을 지연 전송을 위해 버퍼합니다."
-
-#: admin/options.php:2266
-msgid "Notification Buffer"
-msgstr "알림 버퍼"
-
-#: admin/options.php:2294
-msgid "Notification Log"
-msgstr "알림 로그"
-
-#: admin/options.php:2328
-msgid "Purge Notification Buffer"
-msgstr "알림 버퍼 정리"
-
-#: admin/options.php:2339
-msgid "Truncate Notification Log"
-msgstr "알림 로그 잘라내기"
-
-#: admin/options.php:2345
-#, php-format
-msgid "Sent in last minute: %d / %d"
-msgstr "지난 1분 동안 전송됨: %d / %d"
-
-#: admin/options.php:2346
-#, php-format
-msgid "Sent in last hour: %d / %d"
-msgstr "지난 1시간 동안 전송됨: %d / %d"
-
-#: admin/options.php:2347
-#, php-format
-msgid "Sent in last day: %d / %d"
-msgstr "지난 1일 동안 전송됨: %d / %d"
-
-#: admin/options.php:2354
-#, php-format
-msgid "Seconds until next buffer processing time: %d"
-msgstr "다음 버퍼 처리 시간까지 남은 초: %d"
-
-#: admin/options.php:2365
-msgid "Show Notification Log / Buffer"
-msgstr "알림 로그 / 버퍼 보기"
-
-#: admin/options.php:2367
-msgid "Show with message content"
-msgstr "메시지 내용과 함께 보기"
-
-#: admin/options.php:2388
+#: admin/options.php:2403
 msgid ""
 "If a currently published post or page is edited and a future date set, the "
 "change will not be applied until the selected date."
 msgstr "현재 발행된 게시물이나 페이지가 편집되고 미래 날짜가 설정되면 선택한 날짜까지 변경 사항이 적용되지 않습니다."
 
-#: admin/options.php:2400
+#: admin/options.php:2415
 msgid "Leave this setting disabled to use Action Scheduler (recommended)."
 msgstr "이 설정을 비활성화하여 작업 스케줄러를 사용하세요(권장됨)."
 
-#: admin/options.php:2405
+#: admin/options.php:2420
 msgid ""
 "Support publication of existing scheduled revisions asynchronously, via a "
 "secondary http request from the server.  This is usually best since it "
@@ -2551,46 +2555,46 @@ msgstr ""
 "기존 예정된 수정을 비동기적으로 발행하는 것을 지원하며, 서버에서의 보조 http 요청을 통해 수행됩니다. 이는 지연을 없애므로 "
 "일반적으로 가장 좋지만 일부 서버는 이를 지원하지 않을 수 있습니다."
 
-#: admin/options.php:2410
+#: admin/options.php:2425
 msgid ""
 "The WP-Cron trigger is disabled, but scheduled tasks are still excecuted "
 "using a custom trigger."
 msgstr "WP-Cron 트리거가 비활성화되어 있지만, 사용자 정의 트리거를 사용하여 예정된 작업은 여전히 실행됩니다."
 
-#: admin/options.php:2429
+#: admin/options.php:2444
 msgid "Comparison"
 msgstr "비교"
 
-#: admin/options.php:2430
+#: admin/options.php:2445
 msgid "Other"
 msgstr "기타"
 
-#: admin/options.php:2447
+#: admin/options.php:2462
 msgid "Some themes may block revision preview."
 msgstr "일부 테마는 수정 미리보기를 차단할 수 있습니다."
 
-#: admin/options.php:2477
+#: admin/options.php:2492
 msgid ""
 "Some themes or plugins may require Revision Slug or Revision ID link type "
 "for proper template loading and field display."
 msgstr "일부 테마나 플러그인은 올바른 템플릿 로딩 및 필드 표시를 위해 수정 슬러그 또는 수정 ID 링크 유형이 필요할 수 있습니다."
 
-#: admin/options.php:2486
+#: admin/options.php:2501
 #, php-format
 msgid "The revision preview argument is configured by constant definition: %s"
 msgstr "수정 미리보기 인자는 상수 정의에 의해 구성됩니다: %s"
 
-#: admin/options.php:2493
+#: admin/options.php:2508
 msgid ""
 "Adjust preview links to use \"rv_preview\" argument instead of \"preview\". "
 "Experiment to see which works best with your theme."
 msgstr "미리보기 링크를 \"rv_preview\" 인자를 사용하도록 조정하세요. 귀하의 테마와 가장 잘 작동하는 것이 무엇인지 실험해 보세요."
 
-#: admin/options.php:2497
+#: admin/options.php:2512
 msgid "Some themes may require this setting for correct revision preview display."
 msgstr "일부 테마는 올바른 수정 미리보기 표시를 위해 이 설정이 필요할 수 있습니다."
 
-#: admin/options.php:2519
+#: admin/options.php:2534
 msgid ""
 "Disable this setting if visual comparison shows your changes incorrectly. "
 "Some page-builders and themes don't support the new style of WordPress "
@@ -2599,23 +2603,23 @@ msgstr ""
 "시각적 비교가 귀하의 변경 사항을 잘못 표시하는 경우 이 설정을 비활성화하세요. 일부 페이지 빌더 및 테마는 새로운 스타일의 "
 "WordPress 수정을 지원하지 않습니다."
 
-#: admin/options.php:2524
+#: admin/options.php:2539
 msgid "This feature is incompatible with page builder plugins."
 msgstr "이 기능은 페이지 빌더 플러그인과 호환되지 않습니다."
 
-#: admin/options.php:2532
+#: admin/options.php:2547
 #. translators: %s: page builder plugin name.
 #, php-format
 msgid "Upgrade to Pro for visual comparison with %s."
 msgstr "%s와의 시각적 비교를 위해 Pro로 업그레이드하세요."
 
-#: admin/options.php:2543
+#: admin/options.php:2558
 msgid ""
 "This supports the page's normal javascript behavior inside the compare "
 "window."
 msgstr "이것은 비교 창 내에서 페이지의 일반적인 자바스크립트 동작을 지원합니다."
 
-#: admin/options.php:2546
+#: admin/options.php:2561
 msgid ""
 "If enabled, Editors and Administrators can see unidentified internal fields "
 "keys in comparisons. An attempt is still made to suppress sensitive and "
@@ -2624,69 +2628,69 @@ msgstr ""
 "활성화되면, 편집자 및 관리자는 비교에서 식별되지 않은 내부 필드 키를 볼 수 있습니다. 여전히 민감하고 일시적인 필드를 숨기려는 "
 "시도가 이루어집니다."
 
-#: admin/options.php:2562
+#: admin/options.php:2577
 msgid ""
 "On the legacy Compare Revisions screen, strip HTML tags out of the "
 "displayed post content."
 msgstr "구형 비교 수정 화면에서 표시된 게시물 콘텐츠에서 HTML 태그를 제거합니다."
 
-#: admin/options.php:2564
+#: admin/options.php:2579
 msgid "On the legacy Compare Revisions screen, hide the copy buttons."
 msgstr "구형 비교 수정 화면에서 복사 버튼을 숨깁니다."
 
-#: admin/options.php:2571
+#: admin/options.php:2586
 msgid ""
 "This should usually be enabled, except to work around conflicts with other "
 "another plugin's postmeta data."
 msgstr "일반적으로 활성화되어야 하며, 다른 플러그인의 postmeta 데이터와의 충돌을 피하기 위한 경우를 제외합니다."
 
-#: admin/options.php:2594
+#: admin/options.php:2609
 #, php-format
 msgid "If the user can't publish, require the %s to edit others' unpublished Posts."
 msgstr "사용자가 게시할 수 없는 경우, 다른 사람의 게시되지 않은 게시물을 편집하기 위해 %s를 요구하세요."
 
-#: admin/options.php:2600
+#: admin/options.php:2615
 msgid ""
 "If the user can't publish, require the edit_others_drafts capability to "
 "edit others' unpublished Posts."
 msgstr "사용자가 게시할 수 없는 경우, 다른 사람의 게시되지 않은 게시물을 편집하기 위해 edit_others_drafts 권한을 요구하세요."
 
-#: admin/options.php:2606
+#: admin/options.php:2621
 msgid ""
 "If editing limitations or blockages apply to a post, apply the same "
 "Permissions to each of its revisions."
 msgstr "게시물에 편집 제한 사항이나 차단이 적용되는 경우, 각 수정본에 동일한 권한을 적용하십시오."
 
-#: admin/options.php:2611
+#: admin/options.php:2626
 msgid "Rank Math SEO may prevent Revision update on some sites."
 msgstr "Rank Math SEO는 일부 사이트에서 수정본 업데이트를 방지할 수 있습니다."
 
-#: admin/options.php:2618
+#: admin/options.php:2633
 #: includes/CoreAdmin.php:207
 msgid "WPML Translation Management"
 msgstr "WPML 번역 관리"
 
-#: admin/options.php:2623
+#: admin/options.php:2638
 msgid "Sync \"Needs Update\" flags"
 msgstr "“업데이트 필요” 플래그 동기화"
 
-#: admin/options.php:2627
+#: admin/options.php:2642
 msgid ""
 "Set \"Needs Update\" for any post with translations which was updated "
 "(possibly by revision approval) more recently than its translations."
 msgstr "번역이 업데이트된(수정본 승인에 의해 가능성 있음) 모든 포스트에 대해 “업데이트 필요”를 설정하십시오."
 
-#: admin/options.php:2640
+#: admin/options.php:2655
 msgid ""
 "Display Submitted Revisions and Scheduled Revisions metaboxes in Classic "
 "Editor."
 msgstr "클래식 편집기에서 제출된 수정 및 예약된 수정 메타박스 표시."
 
-#: admin/options.php:2643
+#: admin/options.php:2658
 msgid "Show descriptive captions for PublishPress Revisions settings."
 msgstr "PublishPress Revisions 설정에 대한 설명 캡션을 표시합니다."
 
-#: admin/options.php:2658
+#: admin/options.php:2673
 msgid ""
 "This plugin repurposes the post_mime_type and comment_count columns of the "
 "posts table. Enable this setting to apply an index to improve query "
@@ -2695,7 +2699,7 @@ msgstr ""
 "이 플러그인은 게시물 테이블의 post_mime_type 및 comment_count 열을 재사용합니다. 쿼리 성능을 개선하기 위해 "
 "인덱스를 적용하려면 이 설정을 활성화하십시오."
 
-#: admin/options.php:2661
+#: admin/options.php:2676
 msgid ""
 "Plugin settings, New Revisions contents and related data will be deleted, "
 "but only after the last copy of Revisions / Revisions Pro is deleted."
@@ -2703,64 +2707,64 @@ msgstr ""
 "플러그인 설정, 새로운 수정본 내용 및 관련 데이터는 삭제되지만, 수정본 / Revisions Pro의 마지막 복사본이 삭제된 후에만 "
 "삭제됩니다."
 
-#: admin/options.php:2685
+#: admin/options.php:2700
 msgid "Unlock Pro Integrations"
 msgstr "Pro 통합 잠금 해제"
 
-#: admin/options.php:2686
+#: admin/options.php:2701
 msgid ""
 "Upgrade to the Pro version for optimal compatibility and prompt, "
 "professional support."
 msgstr "최적의 호환성과 신속하고 전문적인 지원을 위해 Pro 버전으로 업그레이드하십시오."
 
-#: admin/options.php:2699
+#: admin/options.php:2714
 msgid "Filter integrations by category"
 msgstr "카테고리별로 통합 필터링"
 
-#: admin/options.php:2704
-#: admin/options.php:2991
+#: admin/options.php:2719
+#: admin/options.php:3006
 msgid "Builder"
 msgstr "빌더"
 
-#: admin/options.php:2707
-#: admin/options.php:2992
+#: admin/options.php:2722
+#: admin/options.php:3007
 msgid "Blocks"
 msgstr "블록"
 
-#: admin/options.php:2710
-#: admin/options.php:2993
+#: admin/options.php:2725
+#: admin/options.php:3008
 msgid "Cache"
 msgstr "캐시"
 
-#: admin/options.php:2713
+#: admin/options.php:2728
 msgid "E-Commerce"
 msgstr "전자상거래"
 
-#: admin/options.php:2716
-#: admin/options.php:2995
+#: admin/options.php:2731
+#: admin/options.php:3010
 msgid "Fields"
 msgstr "필드"
 
-#: admin/options.php:2719
-#: admin/options.php:3000
+#: admin/options.php:2734
+#: admin/options.php:3015
 msgid "Themes"
 msgstr "테마"
 
-#: admin/options.php:2723
+#: admin/options.php:2738
 msgid "Multilingual"
 msgstr "다국어"
 
-#: admin/options.php:2727
-#: admin/options.php:2998, fuzzy
+#: admin/options.php:2742
+#: admin/options.php:3013, fuzzy
 msgid "SEO"
 msgstr "SEO"
 
-#: admin/options.php:2730
-#: admin/options.php:3001
+#: admin/options.php:2745
+#: admin/options.php:3016
 msgid "Workflow"
 msgstr "워크플로우"
 
-#: admin/options.php:2832
+#: admin/options.php:2847
 msgid ""
 "Specify which PublishPress Revisions Settings to control network-wide. "
 "Unselected settings are controlled separately on each site."
@@ -2768,103 +2772,103 @@ msgstr ""
 "네트워크 전체에서 제어할 PublishPress Revisions 설정을 지정하십시오. 선택되지 않은 설정은 각 사이트에서 개별적으로 "
 "제어됩니다."
 
-#: admin/options.php:2878
+#: admin/options.php:2893
 #, php-format
 msgid "network-wide control of \"%s\""
 msgstr "“%s”의 네트워크 전체 제어"
 
-#: admin/options.php:2905
+#: admin/options.php:2920
 msgid "Save Changes"
 msgstr "변경 사항 저장"
 
-#: admin/options.php:2906
+#: admin/options.php:2921
 msgid "Revert to Defaults"
 msgstr "기본값으로 되돌리기"
 
-#: admin/options.php:2908
+#: admin/options.php:2923
 msgid ""
 "All settings in this form (including those on unselected tabs) will be "
 "reset to DEFAULTS.  Are you sure?"
 msgstr "이 양식의 모든 설정(선택되지 않은 탭의 설정 포함)은 기본값으로 재설정됩니다. 확실합니까?"
 
-#: admin/options.php:2994
+#: admin/options.php:3009
 msgid "Commerce"
 msgstr "상업"
 
-#: admin/options.php:2996
+#: admin/options.php:3011
 msgid "Form"
 msgstr "양식"
 
-#: admin/options.php:2997
+#: admin/options.php:3012
 msgid "Multilang"
 msgstr "다국어"
 
-#: admin/options.php:2999
+#: admin/options.php:3014
 msgid "Slider"
 msgstr "슬라이더"
 
-#: admin/options.php:3016, fuzzy
+#: admin/options.php:3031, fuzzy
 msgid "Pro"
 msgstr "Pro"
 
-#: admin/options.php:3020
+#: admin/options.php:3035
 msgid "Active"
 msgstr "활성"
 
-#: admin/options.php:3032
+#: admin/options.php:3047
 msgid "Supported by PublishPress Revisions"
 msgstr "PublishPress Revisions에서 지원"
 
-#: admin/options.php:3034
+#: admin/options.php:3049
 msgid "Supported by Revisions Pro"
 msgstr "Revisions Pro에서 지원"
 
-#: admin/options.php:3047
+#: admin/options.php:3062
 msgid "Integration Config Issue"
 msgstr "통합 구성 문제"
 
-#: admin/options.php:3047
+#: admin/options.php:3062
 msgid "Integration Active"
 msgstr "통합 활성화"
 
-#: admin/options.php:3055
-#: admin/options.php:3110
+#: admin/options.php:3070
+#: admin/options.php:3125
 msgid "Supported plugin integration"
 msgstr "지원되는 플러그인 통합"
 
-#: admin/options.php:3067
-#: admin/options.php:3083
+#: admin/options.php:3082
+#: admin/options.php:3098
 msgid "Pro Feature"
 msgstr "프로 기능"
 
-#: admin/options.php:3068
+#: admin/options.php:3083
 msgid ""
 "Unlock PublishPress Statuses Pro integration to enhance your revisions "
 "solution."
 msgstr "수정본 솔루션을 향상시키기 위해 PublishPress Statuses Pro 통합을 잠금 해제하십시오."
 
-#: admin/options.php:3076
+#: admin/options.php:3091
 msgid "Upgrade to Statuses Pro"
 msgstr "Statuses Pro로 업그레이드"
 
-#: admin/options.php:3084
+#: admin/options.php:3099
 #, php-format
 msgid "Unlock %s integration to enhance your revisions solution."
 msgstr "수정본 솔루션을 향상시키기 위해 %s 통합을 잠금 해제하십시오."
 
-#: admin/options.php:3100
+#: admin/options.php:3115
 msgid "Active Plugin"
 msgstr "활성 플러그인"
 
-#: admin/options.php:3100
+#: admin/options.php:3115
 msgid "Active Plugin Integration"
 msgstr "활성 플러그인 통합"
 
-#: admin/options.php:3120
+#: admin/options.php:3135
 msgid "Supported Plugin"
 msgstr "지원되는 플러그인"
 
-#: admin/options.php:3176
+#: admin/options.php:3186
 msgid "Color setting"
 msgstr "색상 설정"
 
@@ -3469,9 +3473,9 @@ msgstr "%1$s 개정 편집 및 시각적 비교를 위해 %2$s."
 #: classes/PublishPress/IntegrationCards.php:60
 #: classes/PublishPress/IntegrationCards.php:63
 #: classes/PublishPress/IntegrationCards.php:66
-#: classes/PublishPress/IntegrationCards.php:472
-#: classes/PublishPress/Revisionary.php:251
-#: classes/PublishPress/Revisionary.php:281
+#: classes/PublishPress/IntegrationCards.php:471
+#: classes/PublishPress/Revisionary.php:250
+#: classes/PublishPress/Revisionary.php:280
 msgid "Revise custom fields and display changes"
 msgstr "사용자 정의 필드를 수정하고 변경 사항을 표시합니다"
 
@@ -3691,11 +3695,6 @@ msgstr "제품에 대한 수정 제출 및 승인."
 msgid "Product revisions"
 msgstr "제품 수정"
 
-#: classes/PublishPress/IntegrationCards.php:471
-#: classes/PublishPress/Revisionary.php:250
-msgid "Priority on ongoing compatibility"
-msgstr "진행 중인 호환성 우선"
-
 #: classes/PublishPress/Revisionary.php:109
 #: includes/CoreAdmin.php:203
 msgid "Advanced Custom Fields"
@@ -3805,40 +3804,40 @@ msgstr "WooCommerce"
 msgid "Compatible with Product Variations"
 msgstr "제품 변형과 호환"
 
-#: classes/PublishPress/Revisionary.php:259
+#: classes/PublishPress/Revisionary.php:258
 #: includes/CoreAdmin.php:206, fuzzy
 msgid "WPML"
 msgstr "WPML"
 
-#: classes/PublishPress/Revisionary.php:260
+#: classes/PublishPress/Revisionary.php:259
 msgid "Multilingual revisioning with WPML."
 msgstr "WPML을 통한 다국어 개정 관리."
 
-#: classes/PublishPress/Revisionary.php:264
+#: classes/PublishPress/Revisionary.php:263
 msgid "Language-specific revisions"
 msgstr "언어별 개정"
 
-#: classes/PublishPress/Revisionary.php:265
+#: classes/PublishPress/Revisionary.php:264
 msgid "Translation Management integration"
 msgstr "번역 관리 통합"
 
-#: classes/PublishPress/Revisionary.php:273, fuzzy
+#: classes/PublishPress/Revisionary.php:272, fuzzy
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: classes/PublishPress/Revisionary.php:274, fuzzy
+#: classes/PublishPress/Revisionary.php:273, fuzzy
 msgid "."
 msgstr "."
 
-#: classes/PublishPress/Revisionary.php:278
+#: classes/PublishPress/Revisionary.php:277
 msgid "Prevent indexing of revisions"
 msgstr "개정의 색인 방지"
 
-#: classes/PublishPress/Revisionary.php:279
+#: classes/PublishPress/Revisionary.php:278
 msgid "Compatibility for Yoast SEO + Elementor"
 msgstr "Yoast SEO + 엘리멘터를 위한 호환성"
 
-#: classes/PublishPress/Revisionary.php:280
+#: classes/PublishPress/Revisionary.php:279
 msgid "Compare revisions to Yoast SEO fields"
 msgstr "Yoast SEO 필드와 개정 비교"
 
@@ -5717,13 +5716,13 @@ msgctxt "revision date short format"
 msgid "j M @ H:i"
 msgstr "j M @ H:i"
 
-#: admin/options.php:1014
+#: admin/options.php:2364
 #, fuzzy, php-format
 msgctxt "Disabled terms taxonomy caption"
 msgid "%s:"
 msgstr "%s:"
 
-#: admin/options.php:2842
+#: admin/options.php:2857
 #, fuzzy, php-format
 msgctxt "opentag option_tabname closetag (explanatory note)"
 msgid "%1$s%2$s%3$s (%4$s)"

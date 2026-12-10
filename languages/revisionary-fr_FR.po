@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-10-29T04:26:37+00:00\n"
-"PO-Revision-Date: 2026-12-10 06:09+0000\n"
+"PO-Revision-Date: 2026-12-10 22:40+0000\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: revisionary\n"
 "Language: fr_FR\n"
@@ -112,7 +112,7 @@ msgstr "Révision"
 #: admin/action-scheduler_rvy.php:213
 #: admin/class-list-table_rvy.php:2226
 #: admin/history_rvy.php:1445
-#: admin/options.php:2428
+#: admin/options.php:2443
 #: admin/post-editor-workflow-ui_rvy.php:76
 #: admin/post-editor-workflow-ui_rvy.php:118
 #: admin/post-editor-workflow-ui_rvy.php:239
@@ -128,7 +128,7 @@ msgstr "Hook"
 
 #: admin/action-scheduler_rvy.php:215
 #: admin/class-list-table_rvy.php:825
-#: admin/options.php:1507, fuzzy
+#: admin/options.php:1398, fuzzy
 msgid "Publication"
 msgstr "Publication"
 
@@ -170,11 +170,11 @@ msgstr[1] ""
 "Note: %1$d Revisions are scheduled for future publication with legacy "
 "triggering."
 msgstr[0] ""
-"Remarque : %1$d révision est programmée pour une publication ultérieure "
-"avec l’ancien mécanisme de déclenchement."
+"Remarque : %1$d révision est prévue pour une publication ultérieure avec le "
+"déclenchement hérité."
 msgstr[1] ""
-"Remarque : %1$d révisions sont programmées pour une publication ultérieure "
-"avec l’ancien mécanisme de déclenchement."
+"Remarque : %1$d révisions sont prévues pour une publication ultérieure avec "
+"le déclenchement hérité."
 
 #: admin/action-scheduler_rvy.php:322
 msgid "Migrate it to Action Scheduler for better reliability"
@@ -398,10 +398,10 @@ msgstr "Réglages"
 #: admin/admin_rvy.php:506
 #: admin/admin_rvy.php:507
 #: admin/admin_rvy.php:547
-#: admin/options.php:2089
-#: admin/options.php:2116
-#: admin/options.php:2690
-#: admin/options.php:3093
+#: admin/options.php:1984
+#: admin/options.php:2011
+#: admin/options.php:2705
+#: admin/options.php:3108
 #: includes/CoreAdmin.php:214
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2680
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2701
@@ -750,7 +750,7 @@ msgid "Reset Filters"
 msgstr "Réinitialiser les filtres"
 
 #: admin/class-list-table-archive.php:1032
-#: admin/options.php:2701
+#: admin/options.php:2716
 msgid "All"
 msgstr "Tout"
 
@@ -1078,7 +1078,7 @@ msgid "Compare Changes"
 msgstr "Comparer les modifications"
 
 #: admin/duplicate-capabilities_rvy.php:20
-#: admin/options.php:1100
+#: admin/options.php:991
 msgid "Duplicate Posts"
 msgstr "Articles dupliqués"
 
@@ -1716,7 +1716,7 @@ msgid "Planner Notifications Access-Limited"
 msgstr "Accès limité aux notifications du planificateur"
 
 #: admin/options.php:281
-#: admin/options.php:1403
+#: admin/options.php:1294
 msgid "Maximum days to keep a revision"
 msgstr "Nombre maximum de jours pour conserver une révision"
 
@@ -1842,7 +1842,7 @@ msgid "Statuses"
 msgstr "États"
 
 #: admin/options.php:431
-#: admin/options.php:1509, fuzzy
+#: admin/options.php:1400, fuzzy
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -1941,20 +1941,752 @@ msgstr "Rétrocompatibilité du type de publication des nouvelles révisions"
 msgid "%s capabilities"
 msgstr "Permissions %s"
 
-#: admin/options.php:953
+#: admin/options.php:937
+msgid "Revision Fields"
+msgstr "Champs de révision"
+
+#: admin/options.php:941
+msgid "Specify fields which can be modified by New Revisions."
+msgstr "Spécifier les champs pouvant être modifiés par les nouvelles révisions."
+
+#: admin/options.php:959
+msgid "Hidden revision field setting"
+msgstr "Paramètre de champ de révision caché"
+
+#: admin/options.php:965
+msgid "Revision field fallback"
+msgstr "Rétrocompatibilité du champ de révision"
+
+#: admin/options.php:995
+msgid "Copy post directly without using the revision process."
+msgstr "Copier directement la publication sans utiliser le processus de révision."
+
+#: admin/options.php:1044
+msgid "Navigation menu copy setting"
+msgstr "Paramètre de copie du menu de navigation"
+
+#: admin/options.php:1047
+msgid "Hidden copied post type setting"
+msgstr "Paramètre de type de publication copiée caché"
+
+#: admin/options.php:1053
+msgid "Copied post type fallback"
+msgstr "Rétrocompatibilité du type de publication copiée"
+
+#: admin/options.php:1086
+msgid "Duplicate Fields"
+msgstr "Champs dupliqués"
+
+#: admin/options.php:1090
+msgid "Specify fields to include when Posts are duplicated."
+msgstr "Spécifiez les champs à inclure lors de la duplication des articles."
+
+#: admin/options.php:1108
+msgid "Hidden copied field setting"
+msgstr "Paramètre de champ copié caché"
+
+#: admin/options.php:1114
+msgid "Copied field fallback"
+msgstr "Rétrocompatibilité du champ copié"
+
+#: admin/options.php:1138
+msgid ""
+"Note: Third party code may cause some post types to be incompatible with "
+"PublishPress Revisions."
+msgstr ""
+"Note : Le code d’un tiers peut entraîner l’incompatibilité de certains "
+"types de publication avec PublishPress Revisions."
+
+#: admin/options.php:1148
+#, php-format
+msgid ""
+"For Revisions integration on the Content Calendar, Overview and Content "
+"Board, please update %sPublishPress Planner Pro%s."
+msgstr ""
+"Pour l’intégration des révisions dans le calendrier des contenus, la vue "
+"d’ensemble et le tableau des contenus, veuillez mettre à jour "
+"%sPublishPress Planner Pro%s."
+
+#: admin/options.php:1169
+msgid "Ready to enhance your revision workflow?"
+msgstr "Prêt à améliorer votre flux de travail de révision ?"
+
+#: admin/options.php:1172
+msgid ""
+"Get PublishPress Statuses Pro and optimize your revision process with "
+"custom revision statuses."
+msgstr ""
+"Obtenir PublishPress Statuses Pro et optimiser votre processus de révision "
+"grâce à des états de révision personnalisés."
+
+#: admin/options.php:1178
+msgid "Define your own statuses before or after Revision Submitted"
+msgstr "Définissez vos propres états avant ou après avoir envoyé la révision"
+
+#: admin/options.php:1181
+msgid "New predefined statuses: Deferred, Needs Work, Rejected"
+msgstr ""
+"Nouveaux états prédéfinis : « Différée », « Besoin de modifications », « "
+"Rejetée »"
+
+#: admin/options.php:1184
+msgid "Statuses can be specific to a post type"
+msgstr "Les états peuvent être spécifiques à un type de publication"
+
+#: admin/options.php:1187
+msgid "Control access to statuses per-role"
+msgstr "Contrôler l’accès aux états par rôle"
+
+#: admin/options.php:1190
+msgid "Status workflow can be nested with sub-statuses"
+msgstr "Le flux de travail des états peut être imbriqué avec des sous-états"
+
+#: admin/options.php:1197
+#: admin/options.php:1200
+msgid "Get PublishPress Statuses Pro"
+msgstr "Obtenir PublishPress Statuses Pro"
+
+#: admin/options.php:1203
+#: admin/options.php:1223
+msgid "Learn more about revision statuses"
+msgstr "En savoir plus sur les statuts de révision"
+
+#: admin/options.php:1206
+#: admin/options.php:1224
+#: admin/options.php:1990
+#: admin/options.php:2007
+#: admin/options.php:3074
+#: admin/options.php:3087
+#: admin/options.php:3104
+#: admin/options.php:3118
+#: admin/options.php:3128
+#: admin/options.php:3138
+msgid "Learn More"
+msgstr "Lire la suite"
+
+#: admin/options.php:1215
+msgid "Revision statuses settings preview"
+msgstr "Aperçu des paramètres des statuts de révision"
+
+#: admin/options.php:1219
+msgid "Pro Plugin"
+msgstr "Extension Pro"
+
+#: admin/options.php:1220
+msgid "Install Statuses Pro to unlock custom revision statuses."
+msgstr "Installer Statuses Pro pour débloquer les états de révision personnalisés."
+
+#: admin/options.php:1221
+msgid "Configure for any post type and role to match your editing workflow."
+msgstr ""
+"Configurer pour tout type de publication et rôle afin de correspondre à "
+"votre flux de travail de modification."
+
+#: admin/options.php:1227
+#: admin/options.php:1228
+msgid "Get Statuses Pro"
+msgstr "Obtenir Statuses Pro"
+
+#: admin/options.php:1255
+msgid "Maximum revisions per post:"
+msgstr "Nombre maximal de révisions par publication :"
+
+#: admin/options.php:1257
+#: admin/options.php:1296
+msgid "(unlimited)"
+msgstr "(illimité)"
+
+#: admin/options.php:1265
+#, php-format
+msgid "Note that archiving can also be disabled by %1$sPost Type%2$s."
+msgstr ""
+"Noter que l’archivage peut également être désactivé par %1$sType de "
+"publication%2$s."
+
+#: admin/options.php:1299
+msgid "Process Now"
+msgstr "Traiter maintenant"
+
+#: admin/options.php:1301
+msgid ""
+"Leave blank or enter 0 to keep revisions indefinitely. Process Now uses the "
+"saved setting."
+msgstr ""
+"Laissez vide ou entrez 0 pour conserver les révisions indéfiniment. Traiter "
+"maintenant utilise le paramètre enregistré."
+
+#: admin/options.php:1305
+msgid "Past revision cleanup has been queued."
+msgstr "Le nettoyage des révisions passées a été mis en file d'attente."
+
+#: admin/options.php:1309
+msgid "Past revision cleanup could not be queued."
+msgstr "Le nettoyage des révisions passées n'a pas pu être mis en file d'attente."
+
+#: admin/options.php:1336
+#: admin/options.php:1531
+#: admin/options.php:2597
+#, php-format
+msgid "%s capability"
+msgstr "Permission %s"
+
+#: admin/options.php:1341
+#: admin/options.php:1536
+#: admin/options.php:2602
+msgid "Assign capability to roles"
+msgstr "Assigner la permission aux rôles"
+
+#: admin/options.php:1348
+#, php-format
+msgid "Prevent non-Administrators from restoring a revision without the %s."
+msgstr ""
+"Empêcher les non-administrateurs/non-administratrices de restaurer une "
+"révision sans la %s."
+
+#: admin/options.php:1354
+msgid ""
+"Prevent non-Administrators from restoring a revision without the "
+"restore_revisions capability"
+msgstr ""
+"Empêcher les non-administrateurs/non-administratrices de restaurer une "
+"révision sans la permission « restore_revisions »"
+
+#: admin/options.php:1396
+msgid "Revision Creation"
+msgstr "Création de révisions"
+
+#: admin/options.php:1397
+msgid "Submission"
+msgstr "Envoi"
+
+#: admin/options.php:1399
+msgid "Management"
+msgstr "Gestion"
+
+#: admin/options.php:1404
+msgid "Disable"
+msgstr "Désactiver"
+
+#: admin/options.php:1462
+msgid "Duplicate Post capabilities"
+msgstr "Capacités de publication en double"
+
+#: admin/options.php:1466
+#, php-format
+msgid "If the user can't edit the published post, require %s"
+msgstr "Si l'utilisateur ne peut pas modifier le post publié, nécessitez %s"
+
+#: admin/options.php:1469
+#, php-format
+msgid "If enabled, Post Duplication access can be controlled per-role using %s"
+msgstr ""
+"Si activé, l'accès à la duplication de publication peut être contrôlé par "
+"rôle en utilisant %s"
+
+#: admin/options.php:1479
+msgid "Create Revision capabilities"
+msgstr "Créer les permissions de révision"
+
+#: admin/options.php:1484
+#: admin/options.php:1510
+#: admin/options.php:1668
+#: admin/options.php:1790
+msgid "Assign capabilities to roles"
+msgstr "Assigner les permissions aux rôles"
+
+#: admin/options.php:1491
+#: admin/options.php:1675
+#, php-format
+msgid "If the user can't edit the published post, require %s."
+msgstr ""
+"Si l’utilisateur/utilisatrice ne peut pas modifier la publication publiée, "
+"il est obligatorie avoir la %s."
+
+#: admin/options.php:1497
+#, php-format
+msgid "If enabled, Revision Creation access can be controlled per-role using %s"
+msgstr ""
+"Si activé, l'accès à la création de révisions peut être contrôlé par rôle "
+"en utilisant %s"
+
+#: admin/options.php:1506
+#, php-format
+msgid "To expand the Pages list, assign %s."
+msgstr "Pour élargir la liste des pages, assigner %s."
+
+#: admin/options.php:1509
+msgid "Listing capabilities"
+msgstr "Permissions pour lister"
+
+#: admin/options.php:1516
+msgid ""
+"To expand the Pages list, assign Listing capabilities (list_others_pages, "
+"list_published_posts, etc.)"
+msgstr ""
+"Pour élargir la liste des pages, assigner les permissions de listage "
+"(list_others_pages, list_published_posts, etc.)"
+
+#: admin/options.php:1523
+msgid "This plugin introduces a new user role, \"Revisor.\""
+msgstr "Ce plugin introduit un nouveau rôle du compte, « Relecteur/relectrice »."
+
+#: admin/options.php:1543
+#, php-format
+msgid ""
+"Revision by a user who does not have the %s will cause all custom html tags "
+"to be stripped out."
+msgstr ""
+"La révision par un utilisateur qui ne dispose pas de %s entraînera la "
+"suppression de toutes les balises HTML personnalisées."
+
+#: admin/options.php:1549
+msgid ""
+"Revision by a user who does not have the unfiltered_html capability will "
+"cause all custom html tags to be stripped out."
+msgstr ""
+"La révision par un utilisateur qui ne dispose pas de la permission « "
+"unfiltered_html » entraînera la suppression de toutes les balises HTML "
+"personnalisées."
+
+#: admin/options.php:1565
+msgid "Standard storage schema for broadest 3rd party compat"
+msgstr ""
+"Schéma de stockage standard pour une prise en charge la plus large possible "
+"par des tiers"
+
+#: admin/options.php:1566
+msgid "Enhanced Revision access control with PublishPress plugins"
+msgstr "Contrôle d’accès à la révision amélioré avec les extensions PublishPress"
+
+#: admin/options.php:1582
+msgid ""
+"In enhanced mode, a Revision's status is stored by standard WordPress "
+"schema. Some plugins are incompatible."
+msgstr ""
+"En mode amélioré, l’état d’une révision est stocké selon le schéma "
+"WordPress standard. Certaines extensions sont incompatibles."
+
+#: admin/options.php:1610
+msgid ""
+"The editor button creates a revision externally. Enable this setting to "
+"open it in a separate editor at creation."
+msgstr ""
+"Le bouton de l'éditeur crée une révision de manière externe. Activez ce "
+"paramètre pour l'ouvrir dans un éditeur séparé lors de sa création."
+
+#: admin/options.php:1611
+msgid ""
+"If a user asks to create a revision but already has an unsubmitted revision "
+"for the same page, open the existing revision for editing."
+msgstr ""
+"Si un utilisateur demande à créer une révision mais a déjà une révision non "
+"soumise pour la même page, ouvrez la révision existante pour la modifier."
+
+#: admin/options.php:1614
+msgid ""
+"Work around cache plugin conflicts by requerying for revisions before "
+"suppressing the New Revision link."
+msgstr ""
+"Contourner les conflits de l’extension de cache en demandant les révisions "
+"avant de supprimer le lien « Nouvelle révision »."
+
+#: admin/options.php:1618
+msgid ""
+"If the Permissions plugin enables the user to Submit Revisions, also allow "
+"revision creation."
+msgstr ""
+"Si le plugin Permissions permet à l'utilisateur de Soumettre des Révisions, "
+"autorisez également la création de révisions."
+
+#: admin/options.php:1621
+msgid ""
+"Normally, the revision author is tracked without modifying the original "
+"post author. Enable this setting to also allow the post author to be "
+"revised."
+msgstr ""
+"Normalement, l'auteur de la révision est suivi sans modifier l'auteur de la "
+"publication d'origine. Activez ce paramètre pour permettre également la "
+"révision de l'auteur de la publication."
+
+#: admin/options.php:1628
+#, php-format
+msgid ""
+"If the user does not have a regular Edit link, recaption the %s link as "
+"\"Edit.\""
+msgstr ""
+"Si l’utilisateur/utilisatrice ne dispose pas d’un lien de modification "
+"normal, le lien %s est recréé en tant que « Modification »."
+
+#: admin/options.php:1631
+msgid ""
+"Default labels are \"Not Submitted for Approval\", \"Submitted for "
+"Approval\", \"Scheduled Revision\""
+msgstr ""
+"Les libellés par défaut sont « Non envoyée pour approbation », « Envoyée "
+"pour approbation », « Révision planifiée »"
+
+#: admin/options.php:1649
+#, php-format
+msgid ""
+"Enable published content to be copied, edited, submitted for approval and "
+"managed on the %sNew Revisions%s screen."
+msgstr ""
+"Activer le contenu publié pour qu’il puisse être copié, modifié, envoyé "
+"pour approbation et géré dans l’écran %sNouvelles révisions%s."
+
+#: admin/options.php:1663
+msgid "Submit Revision capabilities"
+msgstr "Envoyer les permissions de révision"
+
+#: admin/options.php:1681
+#, php-format
+msgid "If enabled, Revision Submission access can be controlled per-role using %s"
+msgstr ""
+"Si activé, l'accès à la soumission de révisions peut être contrôlé par rôle "
+"en utilisant %s"
+
+#: admin/options.php:1693
+msgid "Revision editor background color"
+msgstr "Couleur de fond de l'éditeur de révision"
+
+#: admin/options.php:1704
+msgid "Select a custom background color to show that a Revision is being edited."
+msgstr ""
+"Sélectionnez une couleur de fond personnalisée pour montrer qu'une révision "
+"est en cours d'édition."
+
+#: admin/options.php:1744
+#: admin/options.php:2409
+#, php-format
+msgid "When a %s is published, update post publish date to current time."
+msgstr ""
+"Lorsqu’une %s est publiée, mettre à jour la date de publication de la "
+"publication à l’heure actuelle."
+
+#: admin/options.php:1747
+#: admin/options.php:2412
+#, php-format
+msgid "When a %s is published, update post modified date to current time."
+msgstr ""
+"Lorsqu’une %s est publiée, mettre à jour la date de modification de la "
+"publication à l’heure actuelle."
+
+#: admin/options.php:1750
+msgid ""
+"When a new revision is created by any user who is allowed to submit "
+"revisions, automatically submit it."
+msgstr ""
+"Lorsqu’une nouvelle révision est créée par un utilisateur/utilisatrice "
+"autorisé à envoyer des révisions, envoyer-la automatiquement."
+
+#: admin/options.php:1753
+msgid "Auto-submit revisions if the user can directly edit the main post."
+msgstr ""
+"Envoyer automatiquement les révisions si l’utilisteur/utilisatrice peut "
+"modifier directement la publication principale."
+
+#: admin/options.php:1758
+msgid ""
+"This allows immediate approval within the Compare screen. If disabled, a "
+"Preview link is provided instead."
+msgstr ""
+"Ceci permet une approbation immédiate dans l’écran « Comparer ». Si "
+"désactivé, un lien d’aperçu est fourni à la place."
+
+#: admin/options.php:1779
+msgid ""
+"Currently, users who can edit the published post can also approve Revisions "
+"to it."
+msgstr ""
+"Actuellement, les utilisateurs qui peuvent éditer le post publié peuvent "
+"également approuver les révisions à celui-ci."
+
+#: admin/options.php:1785
+msgid "Approve Revision capabilities"
+msgstr "Capacités d'approbation de révision"
+
+#: admin/options.php:1794
+#, php-format
+msgid "Control access with %s."
+msgstr "Contrôlez l'accès avec %s."
+
+#: admin/options.php:1802
+#, php-format
+msgid "If enabled, Revision Approval access can be controlled per-role using %s"
+msgstr ""
+"Si activé, l'accès à l'approbation de révisions peut être contrôlé par rôle "
+"en utilisant %s"
+
+#: admin/options.php:1808
+msgid ""
+"Caption the button as either \"Approve and Publish\" or \"Approve and "
+"Schedule.\""
+msgstr "Intituler le bouton « Approuver et publier » ou « Approuver et planifier »."
+
+#: admin/options.php:1815
+msgid ""
+"When Editorial Comments are applied during the revision process, carry "
+"those over to the main post when the revision is published."
+msgstr ""
+"Lorsque les commentaires éditoriaux sont appliqués pendant le processus de "
+"révision, reportez-les à la publication principale lorsque la révision est "
+"publiée."
+
+#: admin/options.php:1817
+msgid "This may improve compatibility with some plugins."
+msgstr "Cela peut améliorer la compatibilité avec certaines extensions."
+
+#: admin/options.php:1839
+#. translators: %s: PublishPress Capabilities plugin name or link.
+#, php-format
+msgid "If enabled, New Revisions screen access can be configured per-role using %s."
+msgstr ""
+"Si activé, l'accès à l'écran Nouvelles Révisions peut être configuré par "
+"rôle en utilisant %s."
+
+#: admin/options.php:1846
+#. translators: %s: PublishPress Capabilities plugin name or link.
+#, php-format
+msgid ""
+"If enabled, access to Unsubmitted Revisions can be configured per-role "
+"using %s."
+msgstr ""
+"Si activé, l'accès aux Révisions non soumises peut être configuré par rôle "
+"en utilisant %s."
+
+#: admin/options.php:1853
+#. translators: %s: PublishPress Capabilities plugin name or link.
+#, php-format
+msgid ""
+"If a user cannot edit the published post, control their access to others’ "
+"Revisions using %s."
+msgstr ""
+"Si un utilisateur ne peut pas éditer le post publié, contrôlez son accès "
+"aux Révisions des autres en utilisant %s."
+
+#: admin/options.php:1860
+#. translators: %s: PublishPress Capabilities plugin name or link.
+#, php-format
+msgid ""
+"If a user cannot edit the published post, control their ability to list "
+"others’ Revisions using %s."
+msgstr ""
+"Si un utilisateur ne peut pas éditer le post publié, contrôlez sa capacité "
+"à lister les Révisions des autres en utilisant %s."
+
+#: admin/options.php:1865
+msgid ""
+"Bypass the above restrictions for others' revisions to logged in user's own "
+"posts."
+msgstr ""
+"Contourner les restrictions ci-dessus pour les révisions par d’autres des "
+"publications de la personne connectée."
+
+#: admin/options.php:1868
+msgid ""
+"If this setting is disabled, Unsubmitted Revisions can be listed by "
+"selecting the \"Unsubmitted Revisions\" view filter."
+msgstr ""
+"Si ce paramètre est désactivé, les Révisions Non Soumises peuvent être "
+"listées en sélectionnant le filtre de vue \"Révisions Non Soumises\"."
+
+#: admin/options.php:1872
+msgid "Display a revision count icon next to the \"Revisions\" admin menu caption."
+msgstr ""
+"Afficher une icône de compte de révisions à côté de la légende du menu "
+"admin \"Révisions\"."
+
+#: admin/options.php:1874
+msgid ""
+"If revisions were created for an editable page, include a floating "
+"Revisions button in front end views."
+msgstr ""
+"Si des révisions ont été créées pour une page éditable, incluez un bouton "
+"Révisions flottant dans les vues du front-end."
+
+#: admin/options.php:1882
+msgid "Regenerate \"post has revision\" flags"
+msgstr "Régénérer les drapeaux « publication avec révision »"
+
+#: admin/options.php:1885
+msgid ""
+"Apply this maintenance operation if Has Revision labels on Posts / Pages "
+"screens mismatch the New Revisions listing."
+msgstr ""
+"Appliquer cette opération de maintenance si les libellés « Dispose d’une "
+"révision » sur les écrans Publications/Pages ne correspondent pas à la "
+"liste des nouvelles révisions."
+
+#: admin/options.php:1909
+#, php-format
+msgid "For enhanced notifications, install %sPublishPress Planner%s."
+msgstr "Pour des notifications améliorées, installer %sPublishPress Planner%s."
+
+#: admin/options.php:1921
+#, php-format
+msgid "For enhanced notifications, update %sPublishPress Planner%s."
+msgstr "Pour des notifications améliorées, mettre à jour %sPublishPress Planner%s."
+
+#: admin/options.php:1942
+#, php-format
+msgid ""
+"Send revision action notifications using the customizable %1$sPublishPress "
+"Planner Notifications system%2$s."
+msgstr ""
+"Envoyer des notifications d’actions de révision à l’aide du système "
+"personnalisable %1$sPublishPress Planner Notifications%2$s."
+
+#: admin/options.php:1943
+#, php-format
+msgid ""
+"Upgrade to Revisions Pro to send revision action notifications using the "
+"customizable %1$sPublishPress Planner Notifications system%2$s."
+msgstr ""
+"Passer à Revisions Pro pour envoyer les notifications des actions de "
+"révision à l’aide du système personnalisable %1$sPublishPress Planner "
+"Notifications%2$s."
+
+#: admin/options.php:1959
+msgid ""
+"Upgrade to Revisions Pro for integration with our PublishPress Planner "
+"Notifications framework."
+msgstr ""
+"Passer à Revisions Pro pour l’intégration avec notre framework PublishPress "
+"Planner Notifications."
+
+#: admin/options.php:1965
+msgid "Customize notification message and subject"
+msgstr "Personnaliser le message et l’objet de notification"
+
+#: admin/options.php:1968
+msgid "Notify for a specific post type, category or term"
+msgstr "Notifier pour un type de publication, une catégorie ou un terme spécifique"
+
+#: admin/options.php:1971
+msgid "Target specific roles, users, or user groups"
+msgstr ""
+"Cibler des rôles, des utilisateurs/utilisatrices ou des groupes "
+"d’utilisateurs/utilisatrices spécifiques"
+
+#: admin/options.php:1974
+msgid "With PublishPress Planner Pro, send notifications to a Slack channel"
+msgstr "Envoyer des notifications à un canal Slack avec PublishPress Planner Pro"
+
+#: admin/options.php:1981
+#: admin/options.php:2010
+#: includes/CoreAdmin.php:192
+msgid "Upgrade to Revisions Pro"
+msgstr "Mettre à niveau vers Revisions Pro"
+
+#: admin/options.php:1987
+msgid "Learn more about advanced revision notifications"
+msgstr "En savoir plus sur les notifications de révision avancées"
+
+#: admin/options.php:1999
+msgid "Revision notifications settings preview"
+msgstr "Aperçu des paramètres de notifications de révision"
+
+#: admin/options.php:2003
+msgid "Upgrade to Revisions Pro to unlock Planner Notifications integration."
+msgstr ""
+"Passer à Revisions Pro pour déverrouiller l’intégration avec Planner "
+"Notifications."
+
+#: admin/options.php:2004
+msgid "Customize notification content and recipients for each notification type."
+msgstr ""
+"Personnaliser le contenu et les destinataires de chaque type de "
+"notification."
+
+#: admin/options.php:2006
+msgid "Learn more about custom email notifications"
+msgstr "En savoir plus sur les notifications par e-mail personnalisées"
+
+#: admin/options.php:2022
+msgid ""
+"Users matching Planner > Notifications configuration get revision "
+"notifications only if they can edit the published post."
+msgstr ""
+"Les utilisateurs/utilisatrices correspondant à la configuration Planner > "
+"Notifications reçoivent des notifications de révision uniquement s’ils "
+"peuvent modifier la publication publiée."
+
+#: admin/options.php:2032
+msgid "Legacy Email Notifications:"
+msgstr "Notifications des e-mails anciens :"
+
+#: admin/options.php:2076
+#: admin/options.php:2124
+msgid "select recipients"
+msgstr "sélectionner les destinataires"
+
+#: admin/options.php:2138
+msgid ""
+"To avoid notification failures, buffer emails for delayed sending once "
+"minute, hour or day limits are exceeded"
+msgstr ""
+"Pour éviter les échecs de notification, les e-mails sont mis en mémoire "
+"tampon pour un envoi différé lorsque les limites de minutes, d’heures ou de "
+"jours sont dépassées."
+
+#: admin/options.php:2161
+msgid "Notification Buffer"
+msgstr "Tampon de notification"
+
+#: admin/options.php:2189
+msgid "Notification Log"
+msgstr "Journal de notification"
+
+#: admin/options.php:2223
+msgid "Purge Notification Buffer"
+msgstr "Tampon de notification de purge"
+
+#: admin/options.php:2234
+msgid "Truncate Notification Log"
+msgstr "Journal des notifications tronquées"
+
+#: admin/options.php:2240
+#, php-format
+msgid "Sent in last minute: %d / %d"
+msgstr "Envoyée à la dernière minute : %d/%d"
+
+#: admin/options.php:2241
+#, php-format
+msgid "Sent in last hour: %d / %d"
+msgstr "Envoyé dans la dernière heure: %d/%d"
+
+#: admin/options.php:2242
+#, php-format
+msgid "Sent in last day: %d / %d"
+msgstr "Envoyé le dernier jour: %d/%d"
+
+#: admin/options.php:2249
+#, php-format
+msgid "Seconds until next buffer processing time: %d"
+msgstr "Secondes jusqu’au temps de traitement de la mémoire tampon suivante : %d"
+
+#: admin/options.php:2260
+msgid "Show Notification Log / Buffer"
+msgstr "Afficher le journal des notifications/tampon"
+
+#: admin/options.php:2262
+msgid "Show with message content"
+msgstr "Afficher avec le contenu du message"
+
+#: admin/options.php:2303
 msgid "Loading terms…"
 msgstr "Chargement des termes…"
 
-#: admin/options.php:954
+#: admin/options.php:2304
 msgid "No available terms."
 msgstr "Aucun terme disponible."
 
-#: admin/options.php:955
+#: admin/options.php:2305
 msgid "Could not load terms."
 msgstr "Impossible de charger les termes."
 
-#: admin/options.php:955
-#: admin/options.php:1023
+#: admin/options.php:2305
+#: admin/options.php:2373
 #: includes/visual-post-compare/visual-post-compare-classic.dev.js:478
 #: includes/visual-post-compare/visual-post-compare-classic.dev.js:604
 #: includes/visual-post-compare/visual-post-compare-classic.dev.js:718
@@ -1966,777 +2698,49 @@ msgstr "Impossible de charger les termes."
 msgid "Remove"
 msgstr "Supprimer"
 
-#: admin/options.php:955
-#: admin/options.php:1030
-#: admin/options.php:1031
+#: admin/options.php:2305
+#: admin/options.php:2380
+#: admin/options.php:2381
 msgid "Reset"
 msgstr "Réinitialiser"
 
-#: admin/options.php:957
+#: admin/options.php:2307
 msgid "Disable Revisions by Term"
 msgstr "Désactiver les Révisions par Terme"
 
-#: admin/options.php:959
+#: admin/options.php:2309
 msgid "Taxonomy"
 msgstr "Taxonomie"
 
-#: admin/options.php:960
+#: admin/options.php:2310
 msgid "Select a taxonomy"
 msgstr "Sélectionner une taxonomie"
 
-#: admin/options.php:967
+#: admin/options.php:2317
 msgid "Select terms..."
 msgstr "Sélectionner des termes..."
 
-#: admin/options.php:967
+#: admin/options.php:2317
 msgid "Terms"
 msgstr "Termes"
 
-#: admin/options.php:970
+#: admin/options.php:2320
 msgid "Retry"
 msgstr "Réessayer"
 
-#: admin/options.php:971
+#: admin/options.php:2321
 msgid "Add selected terms"
 msgstr "Ajouter les termes sélectionnés"
 
-#: admin/options.php:972
+#: admin/options.php:2322
 msgid "Save Changes to apply the disabled terms."
 msgstr "Enregistrer les modifications pour appliquer les termes désactivés."
 
-#: admin/options.php:973
+#: admin/options.php:2323
 msgid "No terms selected"
 msgstr "Aucun terme sélectionné"
 
-#: admin/options.php:1046
-msgid "Revision Fields"
-msgstr "Champs de révision"
-
-#: admin/options.php:1050
-msgid "Specify fields which can be modified by New Revisions."
-msgstr "Spécifier les champs pouvant être modifiés par les nouvelles révisions."
-
-#: admin/options.php:1068
-msgid "Hidden revision field setting"
-msgstr "Paramètre de champ de révision caché"
-
-#: admin/options.php:1074
-msgid "Revision field fallback"
-msgstr "Rétrocompatibilité du champ de révision"
-
-#: admin/options.php:1104
-msgid "Copy post directly without using the revision process."
-msgstr "Copier directement la publication sans utiliser le processus de révision."
-
-#: admin/options.php:1153
-msgid "Navigation menu copy setting"
-msgstr "Paramètre de copie du menu de navigation"
-
-#: admin/options.php:1156
-msgid "Hidden copied post type setting"
-msgstr "Paramètre de type de publication copiée caché"
-
-#: admin/options.php:1162
-msgid "Copied post type fallback"
-msgstr "Rétrocompatibilité du type de publication copiée"
-
-#: admin/options.php:1195
-msgid "Duplicate Fields"
-msgstr "Champs dupliqués"
-
-#: admin/options.php:1199
-msgid "Specify fields to include when Posts are duplicated."
-msgstr "Spécifiez les champs à inclure lors de la duplication des articles."
-
-#: admin/options.php:1217
-msgid "Hidden copied field setting"
-msgstr "Paramètre de champ copié caché"
-
-#: admin/options.php:1223
-msgid "Copied field fallback"
-msgstr "Rétrocompatibilité du champ copié"
-
-#: admin/options.php:1247
-msgid ""
-"Note: Third party code may cause some post types to be incompatible with "
-"PublishPress Revisions."
-msgstr ""
-"Note : Le code d’un tiers peut entraîner l’incompatibilité de certains "
-"types de publication avec PublishPress Revisions."
-
-#: admin/options.php:1257
-#, php-format
-msgid ""
-"For Revisions integration on the Content Calendar, Overview and Content "
-"Board, please update %sPublishPress Planner Pro%s."
-msgstr ""
-"Pour l’intégration des révisions dans le calendrier des contenus, la vue "
-"d’ensemble et le tableau des contenus, veuillez mettre à jour "
-"%sPublishPress Planner Pro%s."
-
-#: admin/options.php:1278
-msgid "Ready to enhance your revision workflow?"
-msgstr "Prêt à améliorer votre flux de travail de révision ?"
-
-#: admin/options.php:1281
-msgid ""
-"Get PublishPress Statuses Pro and optimize your revision process with "
-"custom revision statuses."
-msgstr ""
-"Obtenir PublishPress Statuses Pro et optimiser votre processus de révision "
-"grâce à des états de révision personnalisés."
-
-#: admin/options.php:1287
-msgid "Define your own statuses before or after Revision Submitted"
-msgstr "Définissez vos propres états avant ou après avoir envoyé la révision"
-
-#: admin/options.php:1290
-msgid "New predefined statuses: Deferred, Needs Work, Rejected"
-msgstr ""
-"Nouveaux états prédéfinis : « Différée », « Besoin de modifications », « "
-"Rejetée »"
-
-#: admin/options.php:1293
-msgid "Statuses can be specific to a post type"
-msgstr "Les états peuvent être spécifiques à un type de publication"
-
-#: admin/options.php:1296
-msgid "Control access to statuses per-role"
-msgstr "Contrôler l’accès aux états par rôle"
-
-#: admin/options.php:1299
-msgid "Status workflow can be nested with sub-statuses"
-msgstr "Le flux de travail des états peut être imbriqué avec des sous-états"
-
-#: admin/options.php:1306
-#: admin/options.php:1309
-msgid "Get PublishPress Statuses Pro"
-msgstr "Obtenir PublishPress Statuses Pro"
-
-#: admin/options.php:1312
-#: admin/options.php:1332
-msgid "Learn more about revision statuses"
-msgstr "En savoir plus sur les statuts de révision"
-
-#: admin/options.php:1315
-#: admin/options.php:1333
-#: admin/options.php:2095
-#: admin/options.php:2112
-#: admin/options.php:3059
-#: admin/options.php:3072
-#: admin/options.php:3089
-#: admin/options.php:3103
-#: admin/options.php:3113
-#: admin/options.php:3123
-msgid "Learn More"
-msgstr "Lire la suite"
-
-#: admin/options.php:1324
-msgid "Revision statuses settings preview"
-msgstr "Aperçu des paramètres des statuts de révision"
-
-#: admin/options.php:1328
-msgid "Pro Plugin"
-msgstr "Extension Pro"
-
-#: admin/options.php:1329
-msgid "Install Statuses Pro to unlock custom revision statuses."
-msgstr "Installer Statuses Pro pour débloquer les états de révision personnalisés."
-
-#: admin/options.php:1330
-msgid "Configure for any post type and role to match your editing workflow."
-msgstr ""
-"Configurer pour tout type de publication et rôle afin de correspondre à "
-"votre flux de travail de modification."
-
-#: admin/options.php:1336
-#: admin/options.php:1337
-msgid "Get Statuses Pro"
-msgstr "Obtenir Statuses Pro"
-
-#: admin/options.php:1364
-msgid "Maximum revisions per post:"
-msgstr "Nombre maximal de révisions par publication :"
-
-#: admin/options.php:1366
-#: admin/options.php:1405
-msgid "(unlimited)"
-msgstr "(illimité)"
-
-#: admin/options.php:1374
-#, php-format
-msgid "Note that archiving can also be disabled by %1$sPost Type%2$s."
-msgstr ""
-"Noter que l’archivage peut également être désactivé par %1$sType de "
-"publication%2$s."
-
-#: admin/options.php:1408
-msgid "Process Now"
-msgstr "Traiter maintenant"
-
-#: admin/options.php:1410
-msgid ""
-"Leave blank or enter 0 to keep revisions indefinitely. Process Now uses the "
-"saved setting."
-msgstr ""
-"Laissez vide ou entrez 0 pour conserver les révisions indéfiniment. Traiter "
-"maintenant utilise le paramètre enregistré."
-
-#: admin/options.php:1414
-msgid "Past revision cleanup has been queued."
-msgstr "Le nettoyage des révisions passées a été mis en file d'attente."
-
-#: admin/options.php:1418
-msgid "Past revision cleanup could not be queued."
-msgstr "Le nettoyage des révisions passées n'a pas pu être mis en file d'attente."
-
-#: admin/options.php:1445
-#: admin/options.php:1636
-#: admin/options.php:2582
-#, php-format
-msgid "%s capability"
-msgstr "Permission %s"
-
-#: admin/options.php:1450
-#: admin/options.php:1641
-#: admin/options.php:2587
-msgid "Assign capability to roles"
-msgstr "Assigner la permission aux rôles"
-
-#: admin/options.php:1457
-#, php-format
-msgid "Prevent non-Administrators from restoring a revision without the %s."
-msgstr ""
-"Empêcher les non-administrateurs/non-administratrices de restaurer une "
-"révision sans la %s."
-
-#: admin/options.php:1463
-msgid ""
-"Prevent non-Administrators from restoring a revision without the "
-"restore_revisions capability"
-msgstr ""
-"Empêcher les non-administrateurs/non-administratrices de restaurer une "
-"révision sans la permission « restore_revisions »"
-
-#: admin/options.php:1505
-msgid "Revision Creation"
-msgstr "Création de révisions"
-
-#: admin/options.php:1506
-msgid "Submission"
-msgstr "Envoi"
-
-#: admin/options.php:1508
-msgid "Management"
-msgstr "Gestion"
-
-#: admin/options.php:1567
-msgid "Duplicate Post capabilities"
-msgstr "Capacités de publication en double"
-
-#: admin/options.php:1571
-#, php-format
-msgid "If the user can't edit the published post, require %s"
-msgstr "Si l'utilisateur ne peut pas modifier le post publié, nécessitez %s"
-
-#: admin/options.php:1574
-#, php-format
-msgid "If enabled, Post Duplication access can be controlled per-role using %s"
-msgstr ""
-"Si activé, l'accès à la duplication de publication peut être contrôlé par "
-"rôle en utilisant %s"
-
-#: admin/options.php:1584
-msgid "Create Revision capabilities"
-msgstr "Créer les permissions de révision"
-
-#: admin/options.php:1589
-#: admin/options.php:1615
-#: admin/options.php:1773
-#: admin/options.php:1895
-msgid "Assign capabilities to roles"
-msgstr "Assigner les permissions aux rôles"
-
-#: admin/options.php:1596
-#: admin/options.php:1780
-#, php-format
-msgid "If the user can't edit the published post, require %s."
-msgstr ""
-"Si l’utilisateur/utilisatrice ne peut pas modifier la publication publiée, "
-"il est obligatorie avoir la %s."
-
-#: admin/options.php:1602
-#, php-format
-msgid "If enabled, Revision Creation access can be controlled per-role using %s"
-msgstr ""
-"Si activé, l'accès à la création de révisions peut être contrôlé par rôle "
-"en utilisant %s"
-
-#: admin/options.php:1611
-#, php-format
-msgid "To expand the Pages list, assign %s."
-msgstr "Pour élargir la liste des pages, assigner %s."
-
-#: admin/options.php:1614
-msgid "Listing capabilities"
-msgstr "Permissions pour lister"
-
-#: admin/options.php:1621
-msgid ""
-"To expand the Pages list, assign Listing capabilities (list_others_pages, "
-"list_published_posts, etc.)"
-msgstr ""
-"Pour élargir la liste des pages, assigner les permissions de listage "
-"(list_others_pages, list_published_posts, etc.)"
-
-#: admin/options.php:1628
-msgid "This plugin introduces a new user role, \"Revisor.\""
-msgstr "Ce plugin introduit un nouveau rôle du compte, « Relecteur/relectrice »."
-
-#: admin/options.php:1648
-#, php-format
-msgid ""
-"Revision by a user who does not have the %s will cause all custom html tags "
-"to be stripped out."
-msgstr ""
-"La révision par un utilisateur qui ne dispose pas de %s entraînera la "
-"suppression de toutes les balises HTML personnalisées."
-
-#: admin/options.php:1654
-msgid ""
-"Revision by a user who does not have the unfiltered_html capability will "
-"cause all custom html tags to be stripped out."
-msgstr ""
-"La révision par un utilisateur qui ne dispose pas de la permission « "
-"unfiltered_html » entraînera la suppression de toutes les balises HTML "
-"personnalisées."
-
-#: admin/options.php:1670
-msgid "Standard storage schema for broadest 3rd party compat"
-msgstr ""
-"Schéma de stockage standard pour une prise en charge la plus large possible "
-"par des tiers"
-
-#: admin/options.php:1671
-msgid "Enhanced Revision access control with PublishPress plugins"
-msgstr "Contrôle d’accès à la révision amélioré avec les extensions PublishPress"
-
-#: admin/options.php:1687
-msgid ""
-"In enhanced mode, a Revision's status is stored by standard WordPress "
-"schema. Some plugins are incompatible."
-msgstr ""
-"En mode amélioré, l’état d’une révision est stocké selon le schéma "
-"WordPress standard. Certaines extensions sont incompatibles."
-
-#: admin/options.php:1715
-msgid ""
-"The editor button creates a revision externally. Enable this setting to "
-"open it in a separate editor at creation."
-msgstr ""
-"Le bouton de l'éditeur crée une révision de manière externe. Activez ce "
-"paramètre pour l'ouvrir dans un éditeur séparé lors de sa création."
-
-#: admin/options.php:1716
-msgid ""
-"If a user asks to create a revision but already has an unsubmitted revision "
-"for the same page, open the existing revision for editing."
-msgstr ""
-"Si un utilisateur demande à créer une révision mais a déjà une révision non "
-"soumise pour la même page, ouvrez la révision existante pour la modifier."
-
-#: admin/options.php:1719
-msgid ""
-"Work around cache plugin conflicts by requerying for revisions before "
-"suppressing the New Revision link."
-msgstr ""
-"Contourner les conflits de l’extension de cache en demandant les révisions "
-"avant de supprimer le lien « Nouvelle révision »."
-
-#: admin/options.php:1723
-msgid ""
-"If the Permissions plugin enables the user to Submit Revisions, also allow "
-"revision creation."
-msgstr ""
-"Si le plugin Permissions permet à l'utilisateur de Soumettre des Révisions, "
-"autorisez également la création de révisions."
-
-#: admin/options.php:1726
-msgid ""
-"Normally, the revision author is tracked without modifying the original "
-"post author. Enable this setting to also allow the post author to be "
-"revised."
-msgstr ""
-"Normalement, l'auteur de la révision est suivi sans modifier l'auteur de la "
-"publication d'origine. Activez ce paramètre pour permettre également la "
-"révision de l'auteur de la publication."
-
-#: admin/options.php:1733
-#, php-format
-msgid ""
-"If the user does not have a regular Edit link, recaption the %s link as "
-"\"Edit.\""
-msgstr ""
-"Si l’utilisateur/utilisatrice ne dispose pas d’un lien de modification "
-"normal, le lien %s est recréé en tant que « Modification »."
-
-#: admin/options.php:1736
-msgid ""
-"Default labels are \"Not Submitted for Approval\", \"Submitted for "
-"Approval\", \"Scheduled Revision\""
-msgstr ""
-"Les libellés par défaut sont « Non envoyée pour approbation », « Envoyée "
-"pour approbation », « Révision planifiée »"
-
-#: admin/options.php:1754
-#, php-format
-msgid ""
-"Enable published content to be copied, edited, submitted for approval and "
-"managed on the %sNew Revisions%s screen."
-msgstr ""
-"Activer le contenu publié pour qu’il puisse être copié, modifié, envoyé "
-"pour approbation et géré dans l’écran %sNouvelles révisions%s."
-
-#: admin/options.php:1768
-msgid "Submit Revision capabilities"
-msgstr "Envoyer les permissions de révision"
-
-#: admin/options.php:1786
-#, php-format
-msgid "If enabled, Revision Submission access can be controlled per-role using %s"
-msgstr ""
-"Si activé, l'accès à la soumission de révisions peut être contrôlé par rôle "
-"en utilisant %s"
-
-#: admin/options.php:1798
-msgid "Revision editor background color"
-msgstr "Couleur de fond de l'éditeur de révision"
-
-#: admin/options.php:1809
-msgid "Select a custom background color to show that a Revision is being edited."
-msgstr ""
-"Sélectionnez une couleur de fond personnalisée pour montrer qu'une révision "
-"est en cours d'édition."
-
-#: admin/options.php:1849
-#: admin/options.php:2394
-#, php-format
-msgid "When a %s is published, update post publish date to current time."
-msgstr ""
-"Lorsqu’une %s est publiée, mettre à jour la date de publication de la "
-"publication à l’heure actuelle."
-
-#: admin/options.php:1852
-#: admin/options.php:2397
-#, php-format
-msgid "When a %s is published, update post modified date to current time."
-msgstr ""
-"Lorsqu’une %s est publiée, mettre à jour la date de modification de la "
-"publication à l’heure actuelle."
-
-#: admin/options.php:1855
-msgid ""
-"When a new revision is created by any user who is allowed to submit "
-"revisions, automatically submit it."
-msgstr ""
-"Lorsqu’une nouvelle révision est créée par un utilisateur/utilisatrice "
-"autorisé à envoyer des révisions, envoyer-la automatiquement."
-
-#: admin/options.php:1858
-msgid "Auto-submit revisions if the user can directly edit the main post."
-msgstr ""
-"Envoyer automatiquement les révisions si l’utilisteur/utilisatrice peut "
-"modifier directement la publication principale."
-
-#: admin/options.php:1863
-msgid ""
-"This allows immediate approval within the Compare screen. If disabled, a "
-"Preview link is provided instead."
-msgstr ""
-"Ceci permet une approbation immédiate dans l’écran « Comparer ». Si "
-"désactivé, un lien d’aperçu est fourni à la place."
-
-#: admin/options.php:1884
-msgid ""
-"Currently, users who can edit the published post can also approve Revisions "
-"to it."
-msgstr ""
-"Actuellement, les utilisateurs qui peuvent éditer le post publié peuvent "
-"également approuver les révisions à celui-ci."
-
-#: admin/options.php:1890
-msgid "Approve Revision capabilities"
-msgstr "Capacités d'approbation de révision"
-
-#: admin/options.php:1899
-#, php-format
-msgid "Control access with %s."
-msgstr "Contrôlez l'accès avec %s."
-
-#: admin/options.php:1907
-#, php-format
-msgid "If enabled, Revision Approval access can be controlled per-role using %s"
-msgstr ""
-"Si activé, l'accès à l'approbation de révisions peut être contrôlé par rôle "
-"en utilisant %s"
-
-#: admin/options.php:1913
-msgid ""
-"Caption the button as either \"Approve and Publish\" or \"Approve and "
-"Schedule.\""
-msgstr "Intituler le bouton « Approuver et publier » ou « Approuver et planifier »."
-
-#: admin/options.php:1920
-msgid ""
-"When Editorial Comments are applied during the revision process, carry "
-"those over to the main post when the revision is published."
-msgstr ""
-"Lorsque les commentaires éditoriaux sont appliqués pendant le processus de "
-"révision, reportez-les à la publication principale lorsque la révision est "
-"publiée."
-
-#: admin/options.php:1922
-msgid "This may improve compatibility with some plugins."
-msgstr "Cela peut améliorer la compatibilité avec certaines extensions."
-
-#: admin/options.php:1944
-#. translators: %s: PublishPress Capabilities plugin name or link.
-#, php-format
-msgid "If enabled, New Revisions screen access can be configured per-role using %s."
-msgstr ""
-"Si activé, l'accès à l'écran Nouvelles Révisions peut être configuré par "
-"rôle en utilisant %s."
-
-#: admin/options.php:1951
-#. translators: %s: PublishPress Capabilities plugin name or link.
-#, php-format
-msgid ""
-"If enabled, access to Unsubmitted Revisions can be configured per-role "
-"using %s."
-msgstr ""
-"Si activé, l'accès aux Révisions non soumises peut être configuré par rôle "
-"en utilisant %s."
-
-#: admin/options.php:1958
-#. translators: %s: PublishPress Capabilities plugin name or link.
-#, php-format
-msgid ""
-"If a user cannot edit the published post, control their access to others’ "
-"Revisions using %s."
-msgstr ""
-"Si un utilisateur ne peut pas éditer le post publié, contrôlez son accès "
-"aux Révisions des autres en utilisant %s."
-
-#: admin/options.php:1965
-#. translators: %s: PublishPress Capabilities plugin name or link.
-#, php-format
-msgid ""
-"If a user cannot edit the published post, control their ability to list "
-"others’ Revisions using %s."
-msgstr ""
-"Si un utilisateur ne peut pas éditer le post publié, contrôlez sa capacité "
-"à lister les Révisions des autres en utilisant %s."
-
-#: admin/options.php:1970
-msgid ""
-"Bypass the above restrictions for others' revisions to logged in user's own "
-"posts."
-msgstr ""
-"Contourner les restrictions ci-dessus pour les révisions par d’autres des "
-"publications de la personne connectée."
-
-#: admin/options.php:1973
-msgid ""
-"If this setting is disabled, Unsubmitted Revisions can be listed by "
-"selecting the \"Unsubmitted Revisions\" view filter."
-msgstr ""
-"Si ce paramètre est désactivé, les Révisions Non Soumises peuvent être "
-"listées en sélectionnant le filtre de vue \"Révisions Non Soumises\"."
-
-#: admin/options.php:1977
-msgid "Display a revision count icon next to the \"Revisions\" admin menu caption."
-msgstr ""
-"Afficher une icône de compte de révisions à côté de la légende du menu "
-"admin \"Révisions\"."
-
-#: admin/options.php:1979
-msgid ""
-"If revisions were created for an editable page, include a floating "
-"Revisions button in front end views."
-msgstr ""
-"Si des révisions ont été créées pour une page éditable, incluez un bouton "
-"Révisions flottant dans les vues du front-end."
-
-#: admin/options.php:1987
-msgid "Regenerate \"post has revision\" flags"
-msgstr "Régénérer les drapeaux « publication avec révision »"
-
-#: admin/options.php:1990
-msgid ""
-"Apply this maintenance operation if Has Revision labels on Posts / Pages "
-"screens mismatch the New Revisions listing."
-msgstr ""
-"Appliquer cette opération de maintenance si les libellés « Dispose d’une "
-"révision » sur les écrans Publications/Pages ne correspondent pas à la "
-"liste des nouvelles révisions."
-
-#: admin/options.php:2014
-#, php-format
-msgid "For enhanced notifications, install %sPublishPress Planner%s."
-msgstr "Pour des notifications améliorées, installer %sPublishPress Planner%s."
-
-#: admin/options.php:2026
-#, php-format
-msgid "For enhanced notifications, update %sPublishPress Planner%s."
-msgstr "Pour des notifications améliorées, mettre à jour %sPublishPress Planner%s."
-
-#: admin/options.php:2047
-#, php-format
-msgid ""
-"Send revision action notifications using the customizable %1$sPublishPress "
-"Planner Notifications system%2$s."
-msgstr ""
-"Envoyer des notifications d’actions de révision à l’aide du système "
-"personnalisable %1$sPublishPress Planner Notifications%2$s."
-
-#: admin/options.php:2048
-#, php-format
-msgid ""
-"Upgrade to Revisions Pro to send revision action notifications using the "
-"customizable %1$sPublishPress Planner Notifications system%2$s."
-msgstr ""
-"Passer à Revisions Pro pour envoyer les notifications des actions de "
-"révision à l’aide du système personnalisable %1$sPublishPress Planner "
-"Notifications%2$s."
-
-#: admin/options.php:2064
-msgid ""
-"Upgrade to Revisions Pro for integration with our PublishPress Planner "
-"Notifications framework."
-msgstr ""
-"Passer à Revisions Pro pour l’intégration avec notre framework PublishPress "
-"Planner Notifications."
-
-#: admin/options.php:2070
-msgid "Customize notification message and subject"
-msgstr "Personnaliser le message et l’objet de notification"
-
-#: admin/options.php:2073
-msgid "Notify for a specific post type, category or term"
-msgstr "Notifier pour un type de publication, une catégorie ou un terme spécifique"
-
-#: admin/options.php:2076
-msgid "Target specific roles, users, or user groups"
-msgstr ""
-"Cibler des rôles, des utilisateurs/utilisatrices ou des groupes "
-"d’utilisateurs/utilisatrices spécifiques"
-
-#: admin/options.php:2079
-msgid "With PublishPress Planner Pro, send notifications to a Slack channel"
-msgstr "Envoyer des notifications à un canal Slack avec PublishPress Planner Pro"
-
-#: admin/options.php:2086
-#: admin/options.php:2115
-#: includes/CoreAdmin.php:192
-msgid "Upgrade to Revisions Pro"
-msgstr "Mettre à niveau vers Revisions Pro"
-
-#: admin/options.php:2092
-msgid "Learn more about advanced revision notifications"
-msgstr "En savoir plus sur les notifications de révision avancées"
-
-#: admin/options.php:2104
-msgid "Revision notifications settings preview"
-msgstr "Aperçu des paramètres de notifications de révision"
-
-#: admin/options.php:2108
-msgid "Upgrade to Revisions Pro to unlock Planner Notifications integration."
-msgstr ""
-"Passer à Revisions Pro pour déverrouiller l’intégration avec Planner "
-"Notifications."
-
-#: admin/options.php:2109
-msgid "Customize notification content and recipients for each notification type."
-msgstr ""
-"Personnaliser le contenu et les destinataires de chaque type de "
-"notification."
-
-#: admin/options.php:2111
-msgid "Learn more about custom email notifications"
-msgstr "En savoir plus sur les notifications par e-mail personnalisées"
-
-#: admin/options.php:2127
-msgid ""
-"Users matching Planner > Notifications configuration get revision "
-"notifications only if they can edit the published post."
-msgstr ""
-"Les utilisateurs/utilisatrices correspondant à la configuration Planner > "
-"Notifications reçoivent des notifications de révision uniquement s’ils "
-"peuvent modifier la publication publiée."
-
-#: admin/options.php:2137
-msgid "Legacy Email Notifications:"
-msgstr "Notifications des e-mails anciens :"
-
-#: admin/options.php:2181
-#: admin/options.php:2229
-msgid "select recipients"
-msgstr "sélectionner les destinataires"
-
-#: admin/options.php:2243
-msgid ""
-"To avoid notification failures, buffer emails for delayed sending once "
-"minute, hour or day limits are exceeded"
-msgstr ""
-"Pour éviter les échecs de notification, les e-mails sont mis en mémoire "
-"tampon pour un envoi différé lorsque les limites de minutes, d’heures ou de "
-"jours sont dépassées."
-
-#: admin/options.php:2266
-msgid "Notification Buffer"
-msgstr "Tampon de notification"
-
-#: admin/options.php:2294
-msgid "Notification Log"
-msgstr "Journal de notification"
-
-#: admin/options.php:2328
-msgid "Purge Notification Buffer"
-msgstr "Tampon de notification de purge"
-
-#: admin/options.php:2339
-msgid "Truncate Notification Log"
-msgstr "Journal des notifications tronquées"
-
-#: admin/options.php:2345
-#, php-format
-msgid "Sent in last minute: %d / %d"
-msgstr "Envoyée à la dernière minute : %d/%d"
-
-#: admin/options.php:2346
-#, php-format
-msgid "Sent in last hour: %d / %d"
-msgstr "Envoyé dans la dernière heure: %d/%d"
-
-#: admin/options.php:2347
-#, php-format
-msgid "Sent in last day: %d / %d"
-msgstr "Envoyé le dernier jour: %d/%d"
-
-#: admin/options.php:2354
-#, php-format
-msgid "Seconds until next buffer processing time: %d"
-msgstr "Secondes jusqu’au temps de traitement de la mémoire tampon suivante : %d"
-
-#: admin/options.php:2365
-msgid "Show Notification Log / Buffer"
-msgstr "Afficher le journal des notifications/tampon"
-
-#: admin/options.php:2367
-msgid "Show with message content"
-msgstr "Afficher avec le contenu du message"
-
-#: admin/options.php:2388
+#: admin/options.php:2403
 msgid ""
 "If a currently published post or page is edited and a future date set, the "
 "change will not be applied until the selected date."
@@ -2745,13 +2749,13 @@ msgstr ""
 "date future est définie, la modification ne sera pas appliquée avant la "
 "date sélectionnée."
 
-#: admin/options.php:2400
+#: admin/options.php:2415
 msgid "Leave this setting disabled to use Action Scheduler (recommended)."
 msgstr ""
 "Laissez ce paramètre désactivé pour utiliser le Planificateur d'Action "
 "(recommandé)."
 
-#: admin/options.php:2405
+#: admin/options.php:2420
 msgid ""
 "Support publication of existing scheduled revisions asynchronously, via a "
 "secondary http request from the server.  This is usually best since it "
@@ -2762,7 +2766,7 @@ msgstr ""
 "C'est généralement préférable car cela élimine le délai, mais certains "
 "serveurs peuvent ne pas le prendre en charge."
 
-#: admin/options.php:2410
+#: admin/options.php:2425
 msgid ""
 "The WP-Cron trigger is disabled, but scheduled tasks are still excecuted "
 "using a custom trigger."
@@ -2770,19 +2774,19 @@ msgstr ""
 "Le déclencheur WP-Cron est désactivé, mais les tâches planifiées sont "
 "toujours exécutées à l’aide d’un déclencheur personnalisé."
 
-#: admin/options.php:2429
+#: admin/options.php:2444
 msgid "Comparison"
 msgstr "Comparaison"
 
-#: admin/options.php:2430
+#: admin/options.php:2445
 msgid "Other"
 msgstr "Autre"
 
-#: admin/options.php:2447
+#: admin/options.php:2462
 msgid "Some themes may block revision preview."
 msgstr "Certains thèmes peuvent bloquer l’aperçu de la révision."
 
-#: admin/options.php:2477
+#: admin/options.php:2492
 msgid ""
 "Some themes or plugins may require Revision Slug or Revision ID link type "
 "for proper template loading and field display."
@@ -2791,14 +2795,14 @@ msgstr ""
 "révision » ou « ID de révision » pour un chargement correct du modèle et "
 "l’affichage du champ."
 
-#: admin/options.php:2486
+#: admin/options.php:2501
 #, php-format
 msgid "The revision preview argument is configured by constant definition: %s"
 msgstr ""
 "L’argument de prévisualisation de la révision est configuré par la "
 "définition de la constante : %s"
 
-#: admin/options.php:2493
+#: admin/options.php:2508
 msgid ""
 "Adjust preview links to use \"rv_preview\" argument instead of \"preview\". "
 "Experiment to see which works best with your theme."
@@ -2807,13 +2811,13 @@ msgstr ""
 "» au lieu de « preview ». Expérimentez pour voir ce qui fonctionne le mieux "
 "avec votre thème."
 
-#: admin/options.php:2497
+#: admin/options.php:2512
 msgid "Some themes may require this setting for correct revision preview display."
 msgstr ""
 "Pour certains thèmes, ce réglage peut être obligatoire pour que l’aperçu de "
 "la révision s’affiche correctement."
 
-#: admin/options.php:2519
+#: admin/options.php:2534
 msgid ""
 "Disable this setting if visual comparison shows your changes incorrectly. "
 "Some page-builders and themes don't support the new style of WordPress "
@@ -2823,19 +2827,19 @@ msgstr ""
 "de manière incorrecte. Certains constructeurs de pages et thèmes ne "
 "prennent pas en charge le nouveau style de révisions WordPress."
 
-#: admin/options.php:2524
+#: admin/options.php:2539
 msgid "This feature is incompatible with page builder plugins."
 msgstr ""
 "Cette fonctionnalité est incompatible avec les plugins de constructeurs de "
 "pages."
 
-#: admin/options.php:2532
+#: admin/options.php:2547
 #. translators: %s: page builder plugin name.
 #, php-format
 msgid "Upgrade to Pro for visual comparison with %s."
 msgstr "Mettez à niveau vers Pro pour une comparaison visuelle avec %s."
 
-#: admin/options.php:2543
+#: admin/options.php:2558
 msgid ""
 "This supports the page's normal javascript behavior inside the compare "
 "window."
@@ -2843,7 +2847,7 @@ msgstr ""
 "Cela prend en charge le comportement normal de javascript de la page à "
 "l'intérieur de la fenêtre de comparaison."
 
-#: admin/options.php:2546
+#: admin/options.php:2561
 msgid ""
 "If enabled, Editors and Administrators can see unidentified internal fields "
 "keys in comparisons. An attempt is still made to suppress sensitive and "
@@ -2853,7 +2857,7 @@ msgstr ""
 "internes non identifiés dans les comparaisons. Une tentative est toujours "
 "faite pour supprimer les champs sensibles et transitoires."
 
-#: admin/options.php:2562
+#: admin/options.php:2577
 msgid ""
 "On the legacy Compare Revisions screen, strip HTML tags out of the "
 "displayed post content."
@@ -2861,11 +2865,11 @@ msgstr ""
 "Sur l'écran hérité Comparer les Révisions, retirer les balises HTML du "
 "contenu de la publication affichée."
 
-#: admin/options.php:2564
+#: admin/options.php:2579
 msgid "On the legacy Compare Revisions screen, hide the copy buttons."
 msgstr "Sur l'écran hérité Comparer les Révisions, masquer les boutons de copie."
 
-#: admin/options.php:2571
+#: admin/options.php:2586
 msgid ""
 "This should usually be enabled, except to work around conflicts with other "
 "another plugin's postmeta data."
@@ -2873,14 +2877,14 @@ msgstr ""
 "Cette option doit généralement être activée, sauf pour contourner les "
 "conflits avec les métadonnées de la publication d’autres extensions."
 
-#: admin/options.php:2594
+#: admin/options.php:2609
 #, php-format
 msgid "If the user can't publish, require the %s to edit others' unpublished Posts."
 msgstr ""
 "Si l’utilisateur/utilisatrice ne peut pas publier, il est obligatorie avoir "
 "la %s pour modifier les publications non publiées des autres."
 
-#: admin/options.php:2600
+#: admin/options.php:2615
 msgid ""
 "If the user can't publish, require the edit_others_drafts capability to "
 "edit others' unpublished Posts."
@@ -2889,7 +2893,7 @@ msgstr ""
 "la permission « edit_others_drafts » pour modifier les publications non "
 "publiées des autres."
 
-#: admin/options.php:2606
+#: admin/options.php:2621
 msgid ""
 "If editing limitations or blockages apply to a post, apply the same "
 "Permissions to each of its revisions."
@@ -2897,20 +2901,20 @@ msgstr ""
 "Si des limitations ou des blocages d'édition s'appliquent à un post, "
 "appliquez les mêmes permissions à chacune de ses révisions."
 
-#: admin/options.php:2611
+#: admin/options.php:2626
 msgid "Rank Math SEO may prevent Revision update on some sites."
 msgstr "Rank Math SEO peut empêcher la mise à jour de la révision dans des sites."
 
-#: admin/options.php:2618
+#: admin/options.php:2633
 #: includes/CoreAdmin.php:207
 msgid "WPML Translation Management"
 msgstr "Gestion des traductions WPML"
 
-#: admin/options.php:2623
+#: admin/options.php:2638
 msgid "Sync \"Needs Update\" flags"
 msgstr "Synchroniser les drapeaux « Nécessite une mise à jour »"
 
-#: admin/options.php:2627
+#: admin/options.php:2642
 msgid ""
 "Set \"Needs Update\" for any post with translations which was updated "
 "(possibly by revision approval) more recently than its translations."
@@ -2919,7 +2923,7 @@ msgstr ""
 "traductions qui a été mise à jour (éventuellement par approbation de la "
 "révision) plus récemment que ses traductions."
 
-#: admin/options.php:2640
+#: admin/options.php:2655
 msgid ""
 "Display Submitted Revisions and Scheduled Revisions metaboxes in Classic "
 "Editor."
@@ -2927,13 +2931,13 @@ msgstr ""
 "Afficher les metaboxes de Révisions Soumises et de Révisions Programmées "
 "dans l'Éditeur Classique."
 
-#: admin/options.php:2643
+#: admin/options.php:2658
 msgid "Show descriptive captions for PublishPress Revisions settings."
 msgstr ""
 "Afficher les légendes descriptives pour les réglages de PublishPress "
 "Revisions."
 
-#: admin/options.php:2658
+#: admin/options.php:2673
 msgid ""
 "This plugin repurposes the post_mime_type and comment_count columns of the "
 "posts table. Enable this setting to apply an index to improve query "
@@ -2943,7 +2947,7 @@ msgstr ""
 "table des publications. Activez ce paramètre pour appliquer un index afin "
 "d'améliorer les performances des requêtes."
 
-#: admin/options.php:2661
+#: admin/options.php:2676
 msgid ""
 "Plugin settings, New Revisions contents and related data will be deleted, "
 "but only after the last copy of Revisions / Revisions Pro is deleted."
@@ -2952,11 +2956,11 @@ msgstr ""
 "données associées seront supprimés, mais uniquement après la suppression de "
 "la dernière copie de Revisions/Revisions Pro."
 
-#: admin/options.php:2685
+#: admin/options.php:2700
 msgid "Unlock Pro Integrations"
 msgstr "Déverrouiller les intégrations Pro"
 
-#: admin/options.php:2686
+#: admin/options.php:2701
 msgid ""
 "Upgrade to the Pro version for optimal compatibility and prompt, "
 "professional support."
@@ -2964,54 +2968,54 @@ msgstr ""
 "Passer à Revisions Pro pour une compatibilité optimale et un support rapide "
 "et professionnel."
 
-#: admin/options.php:2699
+#: admin/options.php:2714
 msgid "Filter integrations by category"
 msgstr "Filtrer les intégrations par catégorie"
 
-#: admin/options.php:2704
-#: admin/options.php:2991
+#: admin/options.php:2719
+#: admin/options.php:3006
 msgid "Builder"
 msgstr "Constructeur"
 
-#: admin/options.php:2707
-#: admin/options.php:2992
+#: admin/options.php:2722
+#: admin/options.php:3007
 msgid "Blocks"
 msgstr "Blocs"
 
-#: admin/options.php:2710
-#: admin/options.php:2993, fuzzy
+#: admin/options.php:2725
+#: admin/options.php:3008, fuzzy
 msgid "Cache"
 msgstr "Cache"
 
-#: admin/options.php:2713, fuzzy
+#: admin/options.php:2728, fuzzy
 msgid "E-Commerce"
 msgstr "E-Commerce"
 
-#: admin/options.php:2716
-#: admin/options.php:2995
+#: admin/options.php:2731
+#: admin/options.php:3010
 msgid "Fields"
 msgstr "Champs"
 
-#: admin/options.php:2719
-#: admin/options.php:3000
+#: admin/options.php:2734
+#: admin/options.php:3015
 msgid "Themes"
 msgstr "Thèmes"
 
-#: admin/options.php:2723
+#: admin/options.php:2738
 msgid "Multilingual"
 msgstr "Multilingue"
 
-#: admin/options.php:2727
-#: admin/options.php:2998, fuzzy
+#: admin/options.php:2742
+#: admin/options.php:3013, fuzzy
 msgid "SEO"
 msgstr "SEO"
 
-#: admin/options.php:2730
-#: admin/options.php:3001
+#: admin/options.php:2745
+#: admin/options.php:3016
 msgid "Workflow"
 msgstr "Flux de travail"
 
-#: admin/options.php:2832
+#: admin/options.php:2847
 msgid ""
 "Specify which PublishPress Revisions Settings to control network-wide. "
 "Unselected settings are controlled separately on each site."
@@ -3020,20 +3024,20 @@ msgstr ""
 "l’ensemble du réseau. Les réglages non sélectionnés sont contrôlés "
 "séparément sur chaque site."
 
-#: admin/options.php:2878
+#: admin/options.php:2893
 #, php-format
 msgid "network-wide control of \"%s\""
 msgstr "contrôle à l’échelle du réseau des « %s »"
 
-#: admin/options.php:2905
+#: admin/options.php:2920
 msgid "Save Changes"
 msgstr "Enregistrer le modifications"
 
-#: admin/options.php:2906
+#: admin/options.php:2921
 msgid "Revert to Defaults"
 msgstr "Revenir à la valeur par défaut"
 
-#: admin/options.php:2908
+#: admin/options.php:2923
 msgid ""
 "All settings in this form (including those on unselected tabs) will be "
 "reset to DEFAULTS.  Are you sure?"
@@ -3041,57 +3045,57 @@ msgstr ""
 "Tous les réglages de ce formulaire (y compris ceux sur les onglets non "
 "sélectionnés) seront réinitialisés aux valeurs par défaut.  Confirmez-vous ?"
 
-#: admin/options.php:2994, fuzzy
+#: admin/options.php:3009, fuzzy
 msgid "Commerce"
 msgstr "Commerce"
 
-#: admin/options.php:2996
+#: admin/options.php:3011
 msgid "Form"
 msgstr "Formulaire"
 
-#: admin/options.php:2997
+#: admin/options.php:3012
 msgid "Multilang"
 msgstr "Multilingue"
 
-#: admin/options.php:2999
+#: admin/options.php:3014
 msgid "Slider"
 msgstr "Curseur"
 
-#: admin/options.php:3016, fuzzy
+#: admin/options.php:3031, fuzzy
 msgid "Pro"
 msgstr "Pro"
 
-#: admin/options.php:3020
+#: admin/options.php:3035
 msgid "Active"
 msgstr "Actif"
 
-#: admin/options.php:3032
+#: admin/options.php:3047
 msgid "Supported by PublishPress Revisions"
 msgstr "Prise en charge par PublishPress Revisions"
 
-#: admin/options.php:3034
+#: admin/options.php:3049
 msgid "Supported by Revisions Pro"
 msgstr "Prise en charge par Revisions Pro"
 
-#: admin/options.php:3047
+#: admin/options.php:3062
 msgid "Integration Config Issue"
 msgstr "Problème de configuration d'intégration"
 
-#: admin/options.php:3047
+#: admin/options.php:3062
 msgid "Integration Active"
 msgstr "Intégration active"
 
-#: admin/options.php:3055
-#: admin/options.php:3110
+#: admin/options.php:3070
+#: admin/options.php:3125
 msgid "Supported plugin integration"
 msgstr "Intégration de plugin prise en charge"
 
-#: admin/options.php:3067
-#: admin/options.php:3083
+#: admin/options.php:3082
+#: admin/options.php:3098
 msgid "Pro Feature"
 msgstr "Fonctionnalité Pro"
 
-#: admin/options.php:3068
+#: admin/options.php:3083
 msgid ""
 "Unlock PublishPress Statuses Pro integration to enhance your revisions "
 "solution."
@@ -3099,28 +3103,28 @@ msgstr ""
 "Déverrouillez l'intégration PublishPress Statuses Pro pour améliorer votre "
 "solution de révisions."
 
-#: admin/options.php:3076
+#: admin/options.php:3091
 msgid "Upgrade to Statuses Pro"
 msgstr "Mettez à niveau vers Statuses Pro"
 
-#: admin/options.php:3084
+#: admin/options.php:3099
 #, php-format
 msgid "Unlock %s integration to enhance your revisions solution."
 msgstr "Déverrouiller l’intégration %s pour améliorer votre solution de révision."
 
-#: admin/options.php:3100
+#: admin/options.php:3115
 msgid "Active Plugin"
 msgstr "Extension active"
 
-#: admin/options.php:3100
+#: admin/options.php:3115
 msgid "Active Plugin Integration"
 msgstr "Intégration de l’extension active"
 
-#: admin/options.php:3120
+#: admin/options.php:3135
 msgid "Supported Plugin"
 msgstr "Extension prise en charge"
 
-#: admin/options.php:3176
+#: admin/options.php:3186
 msgid "Color setting"
 msgstr "Paramètre de couleur"
 
@@ -3761,9 +3765,9 @@ msgstr "Pour l'édition de révisions de %1$s et la comparaison visuelle, %2$s."
 #: classes/PublishPress/IntegrationCards.php:60
 #: classes/PublishPress/IntegrationCards.php:63
 #: classes/PublishPress/IntegrationCards.php:66
-#: classes/PublishPress/IntegrationCards.php:472
-#: classes/PublishPress/Revisionary.php:251
-#: classes/PublishPress/Revisionary.php:281
+#: classes/PublishPress/IntegrationCards.php:471
+#: classes/PublishPress/Revisionary.php:250
+#: classes/PublishPress/Revisionary.php:280
 msgid "Revise custom fields and display changes"
 msgstr "Réviser les champs personnalisés et afficher les changements"
 
@@ -3983,11 +3987,6 @@ msgstr "Envoi et approbation des révisions pour les produits."
 msgid "Product revisions"
 msgstr "Révisions de produits"
 
-#: classes/PublishPress/IntegrationCards.php:471
-#: classes/PublishPress/Revisionary.php:250
-msgid "Priority on ongoing compatibility"
-msgstr "Priorité à la compatibilité continue"
-
 #: classes/PublishPress/Revisionary.php:109
 #: includes/CoreAdmin.php:203, fuzzy
 msgid "Advanced Custom Fields"
@@ -4097,40 +4096,40 @@ msgstr "WooCommerce"
 msgid "Compatible with Product Variations"
 msgstr "Compatible avec les variantes de produit"
 
-#: classes/PublishPress/Revisionary.php:259
+#: classes/PublishPress/Revisionary.php:258
 #: includes/CoreAdmin.php:206, fuzzy
 msgid "WPML"
 msgstr "WPML"
 
-#: classes/PublishPress/Revisionary.php:260
+#: classes/PublishPress/Revisionary.php:259
 msgid "Multilingual revisioning with WPML."
 msgstr "Révision multilingue avec WPML."
 
-#: classes/PublishPress/Revisionary.php:264
+#: classes/PublishPress/Revisionary.php:263
 msgid "Language-specific revisions"
 msgstr "Révisions spécifiques à la langue"
 
-#: classes/PublishPress/Revisionary.php:265
+#: classes/PublishPress/Revisionary.php:264
 msgid "Translation Management integration"
 msgstr "Intégration de la gestion des traductions"
 
-#: classes/PublishPress/Revisionary.php:273, fuzzy
+#: classes/PublishPress/Revisionary.php:272, fuzzy
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: classes/PublishPress/Revisionary.php:274, fuzzy
+#: classes/PublishPress/Revisionary.php:273, fuzzy
 msgid "."
 msgstr "."
 
-#: classes/PublishPress/Revisionary.php:278
+#: classes/PublishPress/Revisionary.php:277
 msgid "Prevent indexing of revisions"
 msgstr "Empêcher l’indexation des révisions"
 
-#: classes/PublishPress/Revisionary.php:279
+#: classes/PublishPress/Revisionary.php:278
 msgid "Compatibility for Yoast SEO + Elementor"
 msgstr "Compatibilité avec Yoast SEO + Elementor"
 
-#: classes/PublishPress/Revisionary.php:280
+#: classes/PublishPress/Revisionary.php:279
 msgid "Compare revisions to Yoast SEO fields"
 msgstr "Comparer les révisions vers les champs Yoast SEO"
 
@@ -6102,13 +6101,13 @@ msgctxt "revision date short format"
 msgid "j M @ H:i"
 msgstr "j M @ H:i"
 
-#: admin/options.php:1014
+#: admin/options.php:2364
 #, php-format
 msgctxt "Disabled terms taxonomy caption"
 msgid "%s:"
 msgstr "%s :"
 
-#: admin/options.php:2842
+#: admin/options.php:2857
 #, fuzzy, php-format
 msgctxt "opentag option_tabname closetag (explanatory note)"
 msgid "%1$s%2$s%3$s (%4$s)"
