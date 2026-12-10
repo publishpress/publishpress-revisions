@@ -1474,7 +1474,7 @@ add_filter('posts_where', static function ($where, $query) {
         $statuses = rvy_revision_statuses();
         if ($statuses) {
             $placeholders = implode(', ', array_fill(0, count($statuses), '%s'));
-            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Only generated %s placeholders are interpolated; all status values are bound.
             $where .= $wpdb->prepare(" AND $wpdb->posts.post_mime_type NOT IN ($placeholders)", array_values($statuses));
         }
     }

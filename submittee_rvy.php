@@ -62,12 +62,12 @@ class Revisionary_Submittee {
 			$wpdb->query("CREATE INDEX pp_revisions ON $wpdb->posts (comment_count, post_mime_type)");  // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
 		}
         // The options form has already passed its nonce and capability checks above.
-        if ('update' === $action && 'options' === $_POST['rvy_submission_topic']) {
-            $page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
-            $tab = isset($_POST['ppr_tab']) ? sanitize_key(wp_unslash($_POST['ppr_tab'])) : '';
+        if ('update' === $action && 'options' === $_POST['rvy_submission_topic']) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The settings update already verified the options nonce.
+            $page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The sanitized page selects an allowlisted redirect destination.
+            $tab = isset($_POST['ppr_tab']) ? sanitize_key(wp_unslash($_POST['ppr_tab'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The nonce-verified form field only selects the redirect tab.
             if (in_array($page, ['revisionary-settings', 'rvy-net_options', 'rvy-default_options'], true)
                 && in_array($tab, ['revisions', 'ppr-tab-revisions'], true)) {
-                $subtab = isset($_POST['ppr_subtab']) ? sanitize_key(wp_unslash($_POST['ppr_subtab'])) : '';
+                $subtab = isset($_POST['ppr_subtab']) ? sanitize_key(wp_unslash($_POST['ppr_subtab'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The nonce-verified form field only selects the redirect sub-tab.
                 $url = add_query_arg([
                     'page' => $page,
                     'ppr_tab' => 'revisions',
