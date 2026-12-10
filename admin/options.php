@@ -307,10 +307,10 @@ if ( defined('RVY_CONTENT_ROLES') ) {
 
 $this->form_options = apply_filters('revisionary_option_sections', [
 'features' => [
-	'post_types' =>			 ['enabled_post_types', 'enabled_fields', 'enabled_post_types_archive', 'enabled_post_types_copy', 'enabled_fields_copy', 'revision_excluded_terms'],
+	'post_types' =>			 ['enabled_post_types', 'enabled_fields', 'enabled_post_types_archive', 'enabled_post_types_copy', 'enabled_fields_copy'],
 	'statuses' => 			 [true],
 	'archive' =>			 ['num_revisions', 'max_revision_days', 'archive_postmeta', 'archive_postmeta_on_edit', 'extended_archive', 'revision_archive_deletion', 'revision_restore_require_cap', 'past_revisions_order_by'],
-	'working_copy' =>	 ['duplicate_posts_capability', 'copy_posts_capability', 'revisor_role_add_custom_rolecaps', 'revision_limit_per_post', 'create_revision_reuse_unsubmitted', 'revision_limit_compat_mode', 'submit_permission_enables_creation', 'allow_post_author_revision', 'create_revision_direct_link', 'query_loop_revision_editor_allowance', 'revision_unfiltered_html_check', 'auto_submit_revisions', 'auto_submit_revisions_any_user', 'revision_editor_bg_color', 'caption_copy_as_edit', 'permissions_compat_mode', 'pending_revisions', 'revise_posts_capability', 'pending_revision_update_post_date', 'pending_revision_update_modified_date', 'scheduled_revisions', 'scheduled_publish_cron', 'async_scheduled_publish', 'wp_cron_usage_detected', 'scheduled_revision_update_post_date', 'scheduled_revision_update_modified_date', 'approve_capability', 'approve_button_verbose', 'trigger_post_update_actions', 'copy_revision_comments_to_post', 'rev_publication_delete_ed_comments', 'revision_statuses_noun_labels', 'revision_queue_capability', 'manage_unsubmitted_capability', 'revisor_lock_others_revisions', 'revisor_hide_others_revisions', 'admin_menu_pending_count_icon', 'front_end_indicator', 'admin_revisions_to_own_posts', 'view_filters_include_unsubmitted_revisions', 'deletion_queue', 'hide_submit_if_can_approve', 'compare_revisions_direct_approval', 'use_publishpress_notifications', 'planner_notifications_access_limited', 'legacy_notifications', 'pending_rev_notify_admin', 'pending_rev_notify_author', 'revision_update_notifications', 'rev_approval_notify_admin', 'rev_approval_notify_author', 'rev_approval_notify_revisor', 'publish_scheduled_notify_admin', 'publish_scheduled_notify_author', 'publish_scheduled_notify_revisor', 'use_notification_buffer'],
+	'working_copy' =>	 ['revision_excluded_terms', 'duplicate_posts_capability', 'copy_posts_capability', 'revisor_role_add_custom_rolecaps', 'revision_limit_per_post', 'create_revision_reuse_unsubmitted', 'revision_limit_compat_mode', 'submit_permission_enables_creation', 'allow_post_author_revision', 'create_revision_direct_link', 'query_loop_revision_editor_allowance', 'revision_unfiltered_html_check', 'auto_submit_revisions', 'auto_submit_revisions_any_user', 'revision_editor_bg_color', 'caption_copy_as_edit', 'permissions_compat_mode', 'pending_revisions', 'revise_posts_capability', 'pending_revision_update_post_date', 'pending_revision_update_modified_date', 'scheduled_revisions', 'scheduled_publish_cron', 'async_scheduled_publish', 'wp_cron_usage_detected', 'scheduled_revision_update_post_date', 'scheduled_revision_update_modified_date', 'approve_capability', 'approve_button_verbose', 'trigger_post_update_actions', 'copy_revision_comments_to_post', 'rev_publication_delete_ed_comments', 'revision_statuses_noun_labels', 'revision_queue_capability', 'manage_unsubmitted_capability', 'revisor_lock_others_revisions', 'revisor_hide_others_revisions', 'admin_menu_pending_count_icon', 'front_end_indicator', 'admin_revisions_to_own_posts', 'view_filters_include_unsubmitted_revisions', 'deletion_queue', 'hide_submit_if_can_approve', 'compare_revisions_direct_approval', 'use_publishpress_notifications', 'planner_notifications_access_limited', 'legacy_notifications', 'pending_rev_notify_admin', 'pending_rev_notify_author', 'revision_update_notifications', 'rev_approval_notify_admin', 'rev_approval_notify_author', 'rev_approval_notify_revisor', 'publish_scheduled_notify_admin', 'publish_scheduled_notify_author', 'publish_scheduled_notify_revisor', 'use_notification_buffer'],
 	'notifications' =>		 [true],
 	'integrations' =>		 [true],
 	'revisions'		=>		 ['visual_compare', 'visual_compare_javascript', 'rvy_compare_other_internal_fields', 'revision_preview_links', 'preview_link_type', 'preview_link_alternate_preview_arg', 'home_preview_set_home_flag', 'require_edit_others_drafts', 'apply_post_exceptions', 'enable_postmeta_revision', 'diff_display_strip_tags', 'compare_revisions_hide_copy_buttons', 'revision_edit_disable_rank_math', 'add_revisions_index', 'enable_classic_metaboxes', 'display_hints', 'delete_settings_on_uninstall'],
@@ -929,115 +929,6 @@ $show_notifications_promo = !empty($this->section_captions['features']['notifica
 		?>
 
 		<?php
-		$option_name = 'revision_excluded_terms';
-
-		$this->all_options []= $option_name;
-
-		$excluded_terms = rvy_get_option($option_name, $sitewide, $customize_defaults);
-		if (!is_array($excluded_terms)) {
-			$excluded_terms = [];
-		}
-
-		$term_taxonomies = get_taxonomies(['public' => true, 'show_ui' => true], 'object');
-		$term_taxonomy_names = [];
-
-		foreach ($term_taxonomies as $taxonomy_key => $taxonomy_obj) {
-			$term_taxonomy_names[$taxonomy_key] = $taxonomy_obj->labels->name;
-		}
-
-		$term_taxonomy_names = rvy_order_types($term_taxonomy_names, ['item_type' => 'taxonomy']);
-		?>
-		<br />
-		<div id="rvy-disabled-terms"
-			data-nonce="<?php echo esc_attr(wp_create_nonce('rvy_disabled_term_choices')); ?>"
-			data-loading="<?php esc_attr_e('Loading terms…', 'revisionary'); ?>"
-			data-empty="<?php esc_attr_e('No available terms.', 'revisionary'); ?>"
-			data-error="<?php esc_attr_e('Could not load terms.', 'revisionary'); ?>" data-remove-label="<?php esc_attr_e('Remove', 'revisionary'); ?>" data-reset-label="<?php esc_attr_e('Reset', 'revisionary'); ?>">
-			<input type="hidden" form="rvy-settings-form" name="revision_excluded_terms[_rvy_clear][]" value="" />
-			<h2><?php esc_html_e('Disable Revisions by Term', 'revisionary'); ?></h2>
-			<p>
-				<select id="rvy-term-taxonomy" aria-label="<?php esc_attr_e('Taxonomy', 'revisionary'); ?>" style="width: 100%">
-					<option value=""><?php esc_html_e('Select a taxonomy', 'revisionary'); ?></option>
-					<?php foreach ($term_taxonomy_names as $taxonomy_key => $taxonomy_label) : ?>
-						<option value="<?php echo esc_attr($taxonomy_key); ?>"><?php echo esc_html($taxonomy_label); ?></option>
-					<?php endforeach; ?>
-				</select>
-			</p>
-			<p id="rvy-term-picker-row" hidden>
-				<select id="rvy-term-picker" data-placeholder="<?php esc_attr_e('Select terms...', 'revisionary'); ?>" aria-label="<?php esc_attr_e('Terms', 'revisionary'); ?>" multiple disabled style="width: 100%"></select>
-			</p>
-			<p id="rvy-term-picker-status" role="status" hidden></p>
-			<button type="button" class="button-link" id="rvy-term-picker-retry" hidden><?php esc_html_e('Retry', 'revisionary'); ?></button>
-			<button type="button" class="button" id="rvy-add-disabled-terms" hidden disabled><?php esc_html_e('Add selected terms', 'revisionary'); ?></button>
-			<div id="rvy-disabled-terms-save" class="rvy-subtext" hidden><?php esc_html_e('Save Changes to apply the disabled terms.', 'revisionary'); ?></div>
-			<p id="rvy-disabled-terms-empty"<?php echo !empty(array_filter($excluded_terms)) ? ' hidden' : ''; ?>><?php esc_html_e('No terms selected', 'revisionary'); ?></p>
-			<div class="rvy-disabled-term-groups" aria-live="polite">
-				<?php foreach ($term_taxonomy_names + array_combine(array_keys($excluded_terms), array_keys($excluded_terms)) as $taxonomy_key => $label) : ?>
-					<?php
-					$term_ids = array_unique(array_map('absint', (array) ($excluded_terms[$taxonomy_key] ?? [])));
-					$paths = [];
-					foreach ($term_ids as $term_id) {
-						$ancestors = is_taxonomy_hierarchical($taxonomy_key) ? get_ancestors($term_id, $taxonomy_key, 'taxonomy') : [];
-						$paths[$term_id] = array_reverse($ancestors);
-						$paths[$term_id][] = $term_id;
-					}
-					// Use WordPress term name ordering for the selected terms and their ancestors.
-					$rank = [];
-					if ($paths && isset($term_taxonomies[$taxonomy_key])) {
-						$ordered_ids = get_terms([
-							'taxonomy' => $taxonomy_key,
-							'include' => array_unique(array_merge(...array_values($paths))),
-							'fields' => 'ids',
-							'hide_empty' => false,
-							'orderby' => 'name',
-							'order' => 'ASC',
-						]);
-						if (!is_wp_error($ordered_ids)) {
-							$rank = array_flip($ordered_ids);
-						}
-					}
-					usort($term_ids, static function ($left, $right) use ($paths, $rank) {
-						foreach ($paths[$left] as $level => $left_id) {
-							if (!isset($paths[$right][$level])) {
-								return 1;
-							}
-							$right_id = $paths[$right][$level];
-							if ($left_id !== $right_id) {
-								return (($rank[$left_id] ?? PHP_INT_MAX) <=> ($rank[$right_id] ?? PHP_INT_MAX))
-									?: ($left_id <=> $right_id);
-							}
-						}
-						return count($paths[$left]) <=> count($paths[$right]);
-					});
-					?>
-					<div class="rvy-disabled-term-group" data-taxonomy="<?php echo esc_attr($taxonomy_key); ?>" <?php echo $term_ids ? '' : 'hidden'; ?>>
-						<p class="rvy-disabled-term-caption"><?php echo esc_html(sprintf(_x('%s:', 'Disabled terms taxonomy caption', 'revisionary'), $label)); ?></p>
-						<ul>
-							<?php foreach ($term_ids as $term_id) : ?>
-								<?php
-								$term = isset($term_taxonomies[$taxonomy_key]) ? get_term($term_id, $taxonomy_key) : null;
-								$term_label = $term instanceof WP_Term ? $term->name : (string) $term_id;
-								$depth = count($paths[$term_id]) - 1;
-								?>
-								<li class="rvy-disabled-term-entry" data-taxonomy="<?php echo esc_attr($taxonomy_key); ?>" data-term="<?php echo esc_attr($term_id); ?>">
-									<button type="button" class="button-link button-link-delete rvy-remove-disabled-term" aria-label="<?php esc_attr_e('Remove', 'revisionary'); ?>"><span aria-hidden="true">×</span></button>
-									<span><?php if ($depth) : ?><span aria-hidden="true"><?php echo esc_html(str_repeat('—', $depth)); ?> </span><?php endif; ?><?php echo esc_html($term_label); ?></span>
-									<input type="hidden" form="rvy-settings-form" name="revision_excluded_terms[<?php echo esc_attr($taxonomy_key); ?>][]" value="<?php echo esc_attr($term_id); ?>" />
-								</li>
-							<?php endforeach; ?>
-						<?php if ($term_ids) : ?>
-							<li class="rvy-disabled-term-reset-row">
-								<button type="button" class="button-link button-link-delete rvy-reset-disabled-terms" aria-label="<?php esc_attr_e('Reset', 'revisionary'); ?>"><span aria-hidden="true">×</span></button>
-								<span><?php esc_html_e('Reset', 'revisionary'); ?></span>
-							</li>
-						<?php endif; ?>
-						</ul>
-					</div>
-				<?php endforeach; ?>
-			</div>
-		</div>
-
-		<?php
 		$option_name = 'enabled_fields';
 
 		$this->all_options []= $option_name;
@@ -1508,6 +1399,10 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 		'revision-queue' => esc_html__('Management', 'revisionary'),
 		'notifications' => esc_html__('Notifications', 'revisionary'),
 	];
+
+	if (in_array('revision_excluded_terms', $this->form_options[$tab][$section], true)) {
+		$_sections['revision-disable'] = esc_html__('Disable', 'revisionary');
+	}
 
 	if (!$pending_revisions_available && !$scheduled_revisions_available) {
 		unset($_sections['revision-queue']);
@@ -2374,6 +2269,124 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 
 		$this->closeSubsection();
 		?>
+		<?php if (isset($_sections['revision-disable'])) : ?>
+		<div class="revision-disable"<?php if ('revision-disable' !== $subtab) echo ' style="display:none"'; ?>>
+		<?php
+		wp_enqueue_style('rvy-select2', RVY_URLPATH . '/common/libs/select2/css/select2.min.css', [], '4.1.0-rc.0');
+		wp_add_inline_style('rvy-select2', '#rvy-add-disabled-terms[hidden], #rvy-disabled-terms-save[hidden] { display: none; } #rvy-disabled-terms .select2-container { margin-bottom: 5px; } #rvy-disabled-terms .select2-selection--single { display: flex; align-items: center; height: 30px; } #rvy-disabled-terms .select2-selection--single .select2-selection__rendered { line-height: normal; } #rvy-disabled-terms .select2-selection--single .select2-selection__arrow { top: 1px; } #rvy-disabled-terms .select2-selection--multiple { display: flex; align-items: center; min-height: 30px; } #rvy-disabled-terms span.select2-selection--multiple { padding-top: 5px; } #rvy-disabled-terms button.select2-selection__choice__remove { padding-bottom: 8px; } #rvy-disabled-terms .select2-selection--multiple .select2-selection__rendered { display: flex; flex-wrap: wrap; align-items: center; min-height: 28px; margin: 0; padding: 0 6px; } #rvy-disabled-terms .select2-selection__choice { margin-top: 4px; margin-bottom: 4px; } #rvy-disabled-terms .select2-search--inline, #rvy-disabled-terms .select2-search__field { height: 26px; margin-top: 0; line-height: 26px; } #rvy-add-disabled-terms { float: right; margin-top: 4px; margin-bottom: 5px; } #rvy-disabled-terms .rvy-disabled-term-caption { clear: both; margin: 1em 0 0; padding-top: 5px; } #rvy-disabled-terms ul { padding-top: 4px; margin-top: 0; } #rvy-disabled-terms-save { clear: both; padding-top: 15px; margin-bottom: 5px; } #rvy-disabled-terms .rvy-disabled-term-group li { display: flex; align-items: center; gap: 6px; margin: 0; padding: 4px 0; } #rvy-disabled-terms .rvy-disabled-term-reset-row { padding-top: 8px !important; padding-left: 9px !important; } #rvy-disabled-terms button.rvy-remove-disabled-term, #rvy-disabled-terms button.rvy-reset-disabled-terms { display: inline-flex; flex: 0 0 18px; align-items: center; justify-content: center; box-sizing: border-box; width: 18px; height: 18px; min-width: 0; min-height: 0; padding: 0; font-size: 14px; line-height: 1; text-align: center; vertical-align: middle; }');
+		wp_enqueue_script('rvy-select2', RVY_URLPATH . '/common/libs/select2/js/select2.full.min.js', ['jquery'], '4.1.0-rc.0', true);
+		wp_enqueue_script('rvy-disabled-terms', RVY_URLPATH . '/common/libs/select2/disabled-terms.js', ['jquery', 'rvy-select2'], '1.9', true);
+		?>
+		<?php
+		$option_name = 'revision_excluded_terms';
+
+		$this->all_options []= $option_name;
+
+		$excluded_terms = rvy_get_option($option_name, $sitewide, $customize_defaults);
+		if (!is_array($excluded_terms)) {
+			$excluded_terms = [];
+		}
+
+		$term_taxonomies = get_taxonomies(['public' => true, 'show_ui' => true], 'object');
+		$term_taxonomy_names = [];
+
+		foreach ($term_taxonomies as $taxonomy_key => $taxonomy_obj) {
+			$term_taxonomy_names[$taxonomy_key] = $taxonomy_obj->labels->name;
+		}
+
+		$term_taxonomy_names = rvy_order_types($term_taxonomy_names, ['item_type' => 'taxonomy']);
+		?>
+		<div id="rvy-disabled-terms"
+			data-nonce="<?php echo esc_attr(wp_create_nonce('rvy_disabled_term_choices')); ?>"
+			data-loading="<?php esc_attr_e('Loading terms…', 'revisionary'); ?>"
+			data-empty="<?php esc_attr_e('No available terms.', 'revisionary'); ?>"
+			data-error="<?php esc_attr_e('Could not load terms.', 'revisionary'); ?>" data-remove-label="<?php esc_attr_e('Remove', 'revisionary'); ?>" data-reset-label="<?php esc_attr_e('Reset', 'revisionary'); ?>">
+			<input type="hidden" form="rvy-settings-form" name="revision_excluded_terms[_rvy_clear][]" value="" />
+			<h2><?php esc_html_e('Disable Revisions by Term', 'revisionary'); ?></h2>
+			<p>
+				<select id="rvy-term-taxonomy" aria-label="<?php esc_attr_e('Taxonomy', 'revisionary'); ?>" style="width: 100%">
+					<option value=""><?php esc_html_e('Select a taxonomy', 'revisionary'); ?></option>
+					<?php foreach ($term_taxonomy_names as $taxonomy_key => $taxonomy_label) : ?>
+						<option value="<?php echo esc_attr($taxonomy_key); ?>"><?php echo esc_html($taxonomy_label); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</p>
+			<p id="rvy-term-picker-row" hidden>
+				<select id="rvy-term-picker" data-placeholder="<?php esc_attr_e('Select terms...', 'revisionary'); ?>" aria-label="<?php esc_attr_e('Terms', 'revisionary'); ?>" multiple disabled style="width: 100%"></select>
+			</p>
+			<p id="rvy-term-picker-status" role="status" hidden></p>
+			<button type="button" class="button-link" id="rvy-term-picker-retry" hidden><?php esc_html_e('Retry', 'revisionary'); ?></button>
+			<button type="button" class="button" id="rvy-add-disabled-terms" hidden disabled><?php esc_html_e('Add selected terms', 'revisionary'); ?></button>
+			<div id="rvy-disabled-terms-save" class="rvy-subtext" hidden><?php esc_html_e('Save Changes to apply the disabled terms.', 'revisionary'); ?></div>
+			<p id="rvy-disabled-terms-empty"<?php echo !empty(array_filter($excluded_terms)) ? ' hidden' : ''; ?>><?php esc_html_e('No terms selected', 'revisionary'); ?></p>
+			<div class="rvy-disabled-term-groups" aria-live="polite">
+				<?php foreach ($term_taxonomy_names + array_combine(array_keys($excluded_terms), array_keys($excluded_terms)) as $taxonomy_key => $label) : ?>
+					<?php
+					$term_ids = array_unique(array_map('absint', (array) ($excluded_terms[$taxonomy_key] ?? [])));
+					$paths = [];
+					foreach ($term_ids as $term_id) {
+						$ancestors = is_taxonomy_hierarchical($taxonomy_key) ? get_ancestors($term_id, $taxonomy_key, 'taxonomy') : [];
+						$paths[$term_id] = array_reverse($ancestors);
+						$paths[$term_id][] = $term_id;
+					}
+					// Use WordPress term name ordering for the selected terms and their ancestors.
+					$rank = [];
+					if ($paths && isset($term_taxonomies[$taxonomy_key])) {
+						$ordered_ids = get_terms([
+							'taxonomy' => $taxonomy_key,
+							'include' => array_unique(array_merge(...array_values($paths))),
+							'fields' => 'ids',
+							'hide_empty' => false,
+							'orderby' => 'name',
+							'order' => 'ASC',
+						]);
+						if (!is_wp_error($ordered_ids)) {
+							$rank = array_flip($ordered_ids);
+						}
+					}
+					usort($term_ids, static function ($left, $right) use ($paths, $rank) {
+						foreach ($paths[$left] as $level => $left_id) {
+							if (!isset($paths[$right][$level])) {
+								return 1;
+							}
+							$right_id = $paths[$right][$level];
+							if ($left_id !== $right_id) {
+								return (($rank[$left_id] ?? PHP_INT_MAX) <=> ($rank[$right_id] ?? PHP_INT_MAX))
+									?: ($left_id <=> $right_id);
+							}
+						}
+						return count($paths[$left]) <=> count($paths[$right]);
+					});
+					?>
+					<div class="rvy-disabled-term-group" data-taxonomy="<?php echo esc_attr($taxonomy_key); ?>" <?php echo $term_ids ? '' : 'hidden'; ?>>
+						<p class="rvy-disabled-term-caption"><?php echo esc_html(sprintf(_x('%s:', 'Disabled terms taxonomy caption', 'revisionary'), $label)); ?></p>
+						<ul>
+							<?php foreach ($term_ids as $term_id) : ?>
+								<?php
+								$term = isset($term_taxonomies[$taxonomy_key]) ? get_term($term_id, $taxonomy_key) : null;
+								$term_label = $term instanceof WP_Term ? $term->name : (string) $term_id;
+								$depth = count($paths[$term_id]) - 1;
+								?>
+								<li class="rvy-disabled-term-entry" data-taxonomy="<?php echo esc_attr($taxonomy_key); ?>" data-term="<?php echo esc_attr($term_id); ?>">
+									<button type="button" class="button-link button-link-delete rvy-remove-disabled-term" aria-label="<?php esc_attr_e('Remove', 'revisionary'); ?>"><span aria-hidden="true">×</span></button>
+									<span><?php if ($depth) : ?><span aria-hidden="true"><?php echo esc_html(str_repeat('—', $depth)); ?> </span><?php endif; ?><?php echo esc_html($term_label); ?></span>
+									<input type="hidden" form="rvy-settings-form" name="revision_excluded_terms[<?php echo esc_attr($taxonomy_key); ?>][]" value="<?php echo esc_attr($term_id); ?>" />
+								</li>
+							<?php endforeach; ?>
+						<?php if ($term_ids) : ?>
+							<li class="rvy-disabled-term-reset-row">
+								<button type="button" class="button-link button-link-delete rvy-reset-disabled-terms" aria-label="<?php esc_attr_e('Reset', 'revisionary'); ?>"><span aria-hidden="true">×</span></button>
+								<span><?php esc_html_e('Reset', 'revisionary'); ?></span>
+							</li>
+						<?php endif; ?>
+						</ul>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		</div>
+
+		</div>
+		<?php endif; ?>
 	</div></td></tr></table>
 <?php endif; // any options accessable in this section
 
@@ -3149,11 +3162,6 @@ private function colorPicker($current_value = '', $field_name = '', $attributes 
 {
 	// Load Color Picker
 	if (is_admin()) {
-		wp_enqueue_style('rvy-select2', RVY_URLPATH . '/common/libs/select2/css/select2.min.css', [], '4.1.0-rc.0');
-		wp_add_inline_style('rvy-select2', '#rvy-add-disabled-terms[hidden], #rvy-disabled-terms-save[hidden] { display: none; } #rvy-disabled-terms .select2-container { margin-bottom: 5px; } #rvy-disabled-terms .select2-selection--single { display: flex; align-items: center; height: 30px; } #rvy-disabled-terms .select2-selection--single .select2-selection__rendered { line-height: normal; } #rvy-disabled-terms .select2-selection--single .select2-selection__arrow { top: 1px; } #rvy-disabled-terms .select2-selection--multiple { display: flex; align-items: center; min-height: 30px; } #rvy-disabled-terms span.select2-selection--multiple { padding-top: 5px; } #rvy-disabled-terms button.select2-selection__choice__remove { padding-bottom: 8px; } #rvy-disabled-terms .select2-selection--multiple .select2-selection__rendered { display: flex; flex-wrap: wrap; align-items: center; min-height: 28px; margin: 0; padding: 0 6px; } #rvy-disabled-terms .select2-selection__choice { margin-top: 4px; margin-bottom: 4px; } #rvy-disabled-terms .select2-search--inline, #rvy-disabled-terms .select2-search__field { height: 26px; margin-top: 0; line-height: 26px; } #rvy-add-disabled-terms { float: right; margin-top: 4px; margin-bottom: 5px; } #rvy-disabled-terms .rvy-disabled-term-caption { clear: both; margin: 1em 0 0; padding-top: 5px; } #rvy-disabled-terms ul { padding-top: 4px; margin-top: 0; } #rvy-disabled-terms-save { clear: both; padding-top: 15px; margin-bottom: 5px; } #rvy-disabled-terms .rvy-disabled-term-group li { display: flex; align-items: center; gap: 6px; margin: 0; padding: 4px 0; } #rvy-disabled-terms .rvy-disabled-term-reset-row { padding-top: 8px !important; padding-left: 9px !important; } #rvy-disabled-terms button.rvy-remove-disabled-term, #rvy-disabled-terms button.rvy-reset-disabled-terms { display: inline-flex; flex: 0 0 18px; align-items: center; justify-content: center; box-sizing: border-box; width: 18px; height: 18px; min-width: 0; min-height: 0; padding: 0; font-size: 14px; line-height: 1; text-align: center; vertical-align: middle; }');
-		wp_enqueue_script('rvy-select2', RVY_URLPATH . '/common/libs/select2/js/select2.full.min.js', ['jquery'], '4.1.0-rc.0', true);
-		wp_enqueue_script('rvy-disabled-terms', RVY_URLPATH . '/common/libs/select2/disabled-terms.js', ['jquery', 'rvy-select2'], '1.9', true);
-
 		wp_enqueue_style('wp-color-picker');
 		wp_enqueue_script(
 			'publishpress-color-picker',
