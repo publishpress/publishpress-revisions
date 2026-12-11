@@ -1250,7 +1250,8 @@ function rvy_can_access_copy_source($post_id, $revise = false) {
             // copy_post is the plugin's post-specific Create Revision capability.
             // It includes configured copy/revise permissions and full editors,
             // without requiring direct editing access to the published source.
-            return !$revise || current_user_can('copy_post', $source->ID);
+            return !$revise || ((empty($source->post_password) || current_user_can('edit_post', $source->ID))
+                && current_user_can('copy_post', $source->ID));
         }
     }
 
@@ -1303,15 +1304,30 @@ function rvy_can_view_workflow_revision($revision) {
     return !rvy_get_option('revisor_hide_others_revisions');
 }
 
+/** Require the parent password for revision reads unless the user can edit the parent. */
+function rvy_revision_parent_password_allows_read($parent_id) {
+    $parent = $parent_id ? get_post($parent_id) : null;
+    return $parent && (empty($parent->post_password)
+        || current_user_can('edit_post', $parent->ID)
+        || !post_password_required($parent));
+}
+
 /** Reading a revision may use its existing edit permission; source posts keep normal read checks. */
 function rvy_can_read_post($post_id) {
-    if (current_user_can('read_post', $post_id)) { return true; }
     $post = get_post($post_id);
     if (!$post) { return false; }
+
     $workflow = rvy_in_revision_workflow($post);
-    $parent_id = wp_is_post_revision($post) ?: ($workflow ? rvy_post_id($post->ID) : 0);
-    return $parent_id && (int) $parent_id !== (int) $post->ID
-        && (!$workflow || rvy_can_view_workflow_revision($post))
+    $is_revision = 'revision' === $post->post_type || $workflow;
+    $parent_id = $is_revision ? rvy_post_id($post->ID) : 0;
+    if ($is_revision && (!rvy_revision_parent_password_allows_read($parent_id)
+        || (int) $parent_id === (int) $post->ID)) {
+        return false;
+    }
+
+    if (current_user_can('read_post', $post_id)) { return true; }
+
+    return $parent_id && (!$workflow || rvy_can_view_workflow_revision($post))
         && current_user_can('edit_post', $post_id)
         && current_user_can('read_post', $parent_id);
 }
@@ -1319,7 +1335,15 @@ function rvy_can_read_post($post_id) {
 function rvy_can_read_revision_and_parent($revision_id) {
     $revision = get_post($revision_id);
     if (!$revision) return false;
-    $parent_id = wp_is_post_revision($revision) ?: (rvy_in_revision_workflow($revision) ? rvy_post_id($revision->ID) : $revision->ID);
+    $is_revision = 'revision' === $revision->post_type || rvy_in_revision_workflow($revision);
+    $parent_id = $is_revision ? rvy_post_id($revision->ID) : $revision->ID;
+
+    // A preview token can grant read access, but cannot substitute for the parent password.
+    if ($is_revision && (!rvy_revision_parent_password_allows_read($parent_id)
+        || (int) $parent_id === (int) $revision->ID)) {
+        return false;
+    }
+
     $can_read = $parent_id && rvy_can_view_workflow_revision($revision)
         && rvy_can_read_post($revision->ID)
         && rvy_can_read_post($parent_id);
@@ -1329,6 +1353,38 @@ function rvy_can_read_revision_and_parent($revision_id) {
      * to grant read access to a specific revision for the current request.
      */
     return (bool) apply_filters('revisionary_can_read_revision_and_parent', $can_read, $revision->ID, (int) $parent_id);
+}
+
+/** A revision-specific grant cannot authorize writes to revisions of protected posts. */
+function rvy_limit_password_protected_revision_write_caps($caps, $cap, $user_id, $args) {
+    if (!in_array($cap, ['copy_post', 'edit_post', 'edit_page'], true) || empty($args[0])
+        || in_array('do_not_allow', $caps, true)) {
+        return $caps;
+    }
+
+    $post = get_post($args[0]);
+    if (!$post) {
+        return $caps;
+    }
+
+    if ('revision' === $post->post_type) {
+        $post = $post->post_parent ? get_post($post->post_parent) : null;
+    }
+
+    if ($post && rvy_in_revision_workflow($post)) {
+        $parent_id = (int) rvy_post_id($post->ID);
+        $post = $parent_id ? get_post($parent_id) : null;
+        if (!$post) {
+            return ['do_not_allow'];
+        }
+    } elseif ('copy_post' !== $cap) {
+        // Core handles edit checks for ordinary posts and their native revisions.
+        return $caps;
+    }
+
+    return $post && !empty($post->post_password) && !user_can($user_id, 'edit_post', $post->ID)
+        ? ['do_not_allow']
+        : $caps;
 }
 
 /**
