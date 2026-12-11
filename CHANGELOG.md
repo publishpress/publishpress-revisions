@@ -1,6 +1,6 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
-[4.3.7] - 10 Dec 2026
+[4.4.0] - 10 Dec 2026
 
 - Added : A retention setting for Past Revisions, with daily cleanup and a Process Now action. #2742
 - Added : Block editor shortcuts with separate counts for Past, Submitted, and Scheduled Revisions. #2240

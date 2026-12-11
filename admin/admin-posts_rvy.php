@@ -357,7 +357,10 @@ class RevisionaryAdminPosts {
 				$actions['copy_post'] = "<a href='" . esc_url($url) . "'>" . esc_html__('Duplicate', 'revisionary') . '</a>';
 			}
 
-			if (rvy_is_supported_post_type($post->post_type) && current_user_can('copy_post', $post->ID) && rvy_get_option('pending_revisions') && !$revision_blocked) {
+			// Ignore the temporary list-table edit grant for protected posts.
+			if (rvy_is_supported_post_type($post->post_type) && rvy_get_option('pending_revisions') && !$revision_blocked
+				&& (empty($post->post_password) || (current_user_can('edit_post', $post->ID) && empty($this->filtering_edit_link[$post->ID])))
+				&& current_user_can('copy_post', $post->ID)) {
 				$url = rvy_creation_action_url($post->ID, 'revise', $creation_args);
 				
 
