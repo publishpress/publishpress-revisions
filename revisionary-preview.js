@@ -55,8 +55,8 @@ jQuery(document).ready( function($) {
 				var $menuActions = $previewMessage.find('a').not($compare).not($primaryActions);
 				var $menuCompare = $compare.clone().removeClass('rvy-preview-compare rvy-preview-link rvy_has_empty_spacing components-button is-secondary ppr-purple-button').addClass('rvy-preview-menu-item');
 				var $menu = $('<span class="rvy-preview-actions"></span>');
-				var $menuButton = $('<button type="button" class="rvy-preview-actions-toggle" aria-expanded="false" aria-label="More revision actions"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6.5h16v2H4zM4 11h16v2H4zM4 15.5h16v2H4z"></path></svg></button>');
-				$menuButton.attr('aria-label', $bar.attr('data-menu-label') || 'More revision actions');
+				var $menuButton = $('<button type="button" class="rvy-preview-actions-toggle" aria-expanded="false" aria-label="More revision actions"></button>');
+				$menuButton.text($bar.attr('data-menu-label') || 'More revision actions').removeAttr('aria-label');
 				var $menuPanel = $('<span class="rvy-preview-actions-menu" hidden></span>');
 				var primarySlots = [];
 				var primaryClasses = [];

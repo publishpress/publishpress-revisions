@@ -1,5 +1,28 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+[4.4.0] - 10 Dec 2026
+
+- Added : A retention setting for Past Revisions, with daily cleanup and a Process Now action. #2742
+- Added : Block editor shortcuts with separate counts for Past, Submitted, and Scheduled Revisions. #2240
+- Added : A Disable Revisions by Term setting with searchable taxonomy and term selectors. #2733
+- Added : An option to hide Submit when the current user can approve the revision directly, including in supported Pro page builders. #2756
+- Added : Opt-in revision workflows for Reusable Blocks, with review and submission through the standard WordPress revision comparison screen. #2166
+- Changed : Split Settings > Options into Preview, Comparison, and Other. Saving returns to the selected tab. Clarified and reordered settings captions and help text. #2324, #2744, #2776
+- Changed : Label approval actions Schedule when the revision is future-dated, including in supported Pro page builders. #2755
+- Changed : Improved the placement, sizing, and alignment of revision controls in the block editor. Added a visible More revision actions label to the preview toolbar. #2750, #2771, #2772, #2773
+- Fixed : Restored Create Revision and the revision workflow buttons in the WordPress 7.2 block editor. #2770, #2774
+- Fixed : The block editor did not allow custom revision status assignment under some conditions. #2759, #2763
+- Fixed : The block editor incorrectly displayed the stored custom status under some conditions. #2761, #2764
+- Fixed : Revisions created from an autosave retain the source post's categories. #2757
+- Fixed : Revision creation skips unsupported serialized metadata keys so the remaining content and metadata can be copied. #2724
+- Fixed : Duplicating a post with PublishPress Authors assigns the current user as post author for the duplicate. #2745
+- Fixed : Redis and other persistent object caches no longer leave a stale active-revision flag that blocks creation of a replacement revision. #1098
+- Fixed : Revision approval emails to the post author now respect the legacy notifications setting. #2731
+- Fixed : Completed scheduled revisions show their Action Scheduler logs and timestamps. The legacy migration button appears only when eligible revisions exist. #2478, #2735, #2736
+- Fixed : Exempt Administrators from the optional role capability requirement for revision approval. Preview toolbar actions respect the current user's approval and submission permissions. #2734, #2767
+- Fixed : The upgrade routine no longer repeats migrations when old and new plugin versions share a database during deployment. #2747
+- Security : Tighten revision creation and preview access for password-protected posts.
+
 [4.3.6] - 24 Nov 2026
 
 - Changed : After Update Revision button click, show update status indicator on button

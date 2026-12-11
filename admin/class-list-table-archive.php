@@ -1133,7 +1133,7 @@ class Revisionary_Archive_List_Table extends WP_List_Table {
 
 		if ( is_post_type_viewable( $post_type_object ) || ('revision' == $post_type_object->name) ) {
 			if ( $can_read_post && $post_type_object && (! empty( $post_type_object->public || ('revision' == $post_type_object->name) ) ) ) {
-				if ( rvy_get_option( 'revision_preview_links' ) || $is_administrator ) {
+				if ((rvy_get_option('revision_preview_links') || $is_administrator) && rvy_revision_has_public_preview($item)) {
 					do_action('pp_revisions_get_post_link', $item->ID);
 
 					$preview_link = rvy_preview_url( $item );

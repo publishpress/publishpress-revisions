@@ -5,7 +5,7 @@
  * Description: Maintain published content with teamwork and precision using the Revisions model to submit, approve and schedule changes.
  * Author: PublishPress
  * Author URI: https://publishpress.com
- * Version: 4.3.6
+ * Version: 4.4.0
  * Text Domain: revisionary
  * Domain Path: /languages/
  * Requires at least: 5.5
@@ -41,7 +41,7 @@ defined('ABSPATH') || exit;
 // Temporary usage within this module only; avoids multiple instances of version string
 global $pp_revisions_version;
 
-$pp_revisions_version = '4.3.6';
+$pp_revisions_version = '4.4.0';
 
 global $wp_version;
 
@@ -272,7 +272,7 @@ if (!defined('REVISIONARY_FILE') && (!$revisionary_pro_active || $revisionary_lo
 	function revisionary_load() {
 		global $pp_revisions_version;
 		
-		define('PUBLISHPRESS_REVISIONS_VERSION', '4.3.6');
+		define('PUBLISHPRESS_REVISIONS_VERSION', '4.4.0');
 
 		if ( ! defined( 'RVY_VERSION' ) ) {
 			define( 'RVY_VERSION', PUBLISHPRESS_REVISIONS_VERSION );  // back compat
@@ -307,6 +307,8 @@ if (!defined('REVISIONARY_FILE') && (!$revisionary_pro_active || $revisionary_lo
 		require_once( dirname(__FILE__).'/classes/PublishPress/Revisionary.php');
 		require_once( dirname(__FILE__).'/rvy_init.php');	// Contains activate, deactivate, init functions. Adds mod_rewrite_rules.
 		require_once( dirname(__FILE__).'/functions.php');
+		require_once __DIR__ . '/includes/PastRevisionRetention.php';
+		\PublishPress\Revisions\PastRevisionRetention::init();
 
 		// avoid lockout in case of editing plugin via wp-admin
 		if ( defined('RS_DEBUG') && is_admin() && isset($_SERVER['REQUEST_URI']) && ( strpos( urldecode(esc_url_raw(wp_unslash($_SERVER['REQUEST_URI']))), 'p-admin/plugin-editor.php' ) || strpos( urldecode(esc_url_raw(wp_unslash($_SERVER['REQUEST_URI']))), 'p-admin/plugins.php' ) ) && false === strpos( esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])), 'activate' ) )

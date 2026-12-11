@@ -153,7 +153,7 @@ class RvyOptionUI {
         $available += array_fill_keys([
             'revise_posts_capability', 'revision_editor_bg_color', 'pending_revision_update_post_date',
             'pending_revision_update_modified_date', 'auto_submit_revisions_any_user',
-            'auto_submit_revisions', 'compare_revisions_direct_approval',
+            'auto_submit_revisions', 'hide_submit_if_can_approve', 'compare_revisions_direct_approval',
         ], $pending);
         $available += array_fill_keys([
             'scheduled_revision_update_post_date', 'scheduled_revision_update_modified_date', 'scheduled_publish_cron',
@@ -264,6 +264,7 @@ $this->option_captions = apply_filters('revisionary_option_captions',
 	'preview_link_type' => 						esc_html__('Preview Link Type', 'revisionary'),
 	'preview_link_alternate_preview_arg' =>		esc_html__('Modify preview link for better theme compatibility', 'revisionary'),
 	'home_preview_set_home_flag' =>				esc_html__('Theme Compat: For front page revision preview, set home flag', 'revisionary'),
+	'hide_submit_if_can_approve' => esc_html__('Hide submit button if user can approve revisions directly', 'revisionary'),
 	'compare_revisions_direct_approval' => 		esc_html__('Approve Button on Compare screen', 'revisionary'),
 	'copy_revision_comments_to_post' => 		esc_html__('Copy revision comments to published post', 'revisionary'),
 	'past_revisions_order_by' =>				esc_html__('Compare Past Revisions ordering:', 'revisionary'),
@@ -277,6 +278,7 @@ $this->option_captions = apply_filters('revisionary_option_captions',
 	'revision_restore_require_cap' =>			esc_html__('Restoring a Revision requires role capability', 'revisionary'),
 	'permissions_compat_mode' => 				esc_html__('Compatibility Mode', 'revisionary'),
 	'planner_notifications_access_limited' =>	esc_html__('Planner Notifications Access-Limited', 'revisionary'),
+	'max_revision_days' =>                     esc_html__('Maximum days to keep a revision', 'revisionary'),
 	'num_revisions' =>							esc_html__('Maximum Revisions per post', 'revisionary'),
 	'apply_post_exceptions' =>					esc_html__('Apply Post Permissions to Revisions', 'revisionary'),
 	'legacy_notifications' =>					esc_html__('Enable legacy email notifications', 'revisionary'),
@@ -288,7 +290,7 @@ $this->option_captions = apply_filters('revisionary_option_captions',
 	'revision_edit_disable_rank_math' => 		esc_html__('Disable Rank Math SEO panel for Revision edit', 'revisionary'),
 	'enable_postmeta_revision' =>				esc_html__('Allow custom fields (post meta) to be revisioned', 'revisionary'),
 	'submit_permission_enables_creation' =>		esc_html__('Permission for Submit Revision also enables Revision creation', 'revisionary'),
-	'enable_classic_metaboxes' =>				esc_html__('Enable classic metaboxes in editor', 'revisionary'),
+	'enable_classic_metaboxes' =>				esc_html__('Enable Revisions metaboxes in Classic Editor', 'revisionary'),
 	]
 );
 
@@ -307,8 +309,8 @@ $this->form_options = apply_filters('revisionary_option_sections', [
 'features' => [
 	'post_types' =>			 ['enabled_post_types', 'enabled_fields', 'enabled_post_types_archive', 'enabled_post_types_copy', 'enabled_fields_copy'],
 	'statuses' => 			 [true],
-	'archive' =>			 ['num_revisions', 'archive_postmeta', 'archive_postmeta_on_edit', 'extended_archive', 'revision_archive_deletion', 'revision_restore_require_cap', 'past_revisions_order_by'],
-	'working_copy' =>		 ['duplicate_posts_capability', 'copy_posts_capability', 'revisor_role_add_custom_rolecaps', 'revision_limit_per_post', 'create_revision_reuse_unsubmitted', 'revision_limit_compat_mode', 'submit_permission_enables_creation', 'allow_post_author_revision', 'create_revision_direct_link', 'query_loop_revision_editor_allowance', 'revision_unfiltered_html_check', 'auto_submit_revisions', 'auto_submit_revisions_any_user', 'revision_editor_bg_color', 'caption_copy_as_edit', 'permissions_compat_mode', 'pending_revisions', 'revise_posts_capability', 'pending_revision_update_post_date', 'pending_revision_update_modified_date', 'scheduled_revisions', 'scheduled_publish_cron', 'async_scheduled_publish', 'wp_cron_usage_detected', 'scheduled_revision_update_post_date', 'scheduled_revision_update_modified_date', 'approve_capability', 'approve_button_verbose', 'trigger_post_update_actions', 'copy_revision_comments_to_post', 'rev_publication_delete_ed_comments', 'revision_statuses_noun_labels', 'revision_queue_capability', 'manage_unsubmitted_capability', 'revisor_lock_others_revisions', 'revisor_hide_others_revisions', 'admin_menu_pending_count_icon', 'front_end_indicator', 'admin_revisions_to_own_posts', 'view_filters_include_unsubmitted_revisions', 'deletion_queue', 'compare_revisions_direct_approval', 'use_publishpress_notifications', 'planner_notifications_access_limited', 'legacy_notifications', 'pending_rev_notify_admin', 'pending_rev_notify_author', 'revision_update_notifications', 'rev_approval_notify_admin', 'rev_approval_notify_author', 'rev_approval_notify_revisor', 'publish_scheduled_notify_admin', 'publish_scheduled_notify_author', 'publish_scheduled_notify_revisor', 'use_notification_buffer'],
+	'archive' =>			 ['num_revisions', 'max_revision_days', 'archive_postmeta', 'archive_postmeta_on_edit', 'extended_archive', 'revision_archive_deletion', 'revision_restore_require_cap', 'past_revisions_order_by'],
+	'working_copy' =>	 ['revision_excluded_terms', 'duplicate_posts_capability', 'copy_posts_capability', 'revisor_role_add_custom_rolecaps', 'revision_limit_per_post', 'create_revision_reuse_unsubmitted', 'revision_limit_compat_mode', 'submit_permission_enables_creation', 'allow_post_author_revision', 'create_revision_direct_link', 'query_loop_revision_editor_allowance', 'revision_unfiltered_html_check', 'auto_submit_revisions', 'auto_submit_revisions_any_user', 'revision_editor_bg_color', 'caption_copy_as_edit', 'permissions_compat_mode', 'pending_revisions', 'revise_posts_capability', 'pending_revision_update_post_date', 'pending_revision_update_modified_date', 'scheduled_revisions', 'scheduled_publish_cron', 'async_scheduled_publish', 'wp_cron_usage_detected', 'scheduled_revision_update_post_date', 'scheduled_revision_update_modified_date', 'approve_capability', 'approve_button_verbose', 'trigger_post_update_actions', 'copy_revision_comments_to_post', 'rev_publication_delete_ed_comments', 'revision_statuses_noun_labels', 'revision_queue_capability', 'manage_unsubmitted_capability', 'revisor_lock_others_revisions', 'revisor_hide_others_revisions', 'admin_menu_pending_count_icon', 'front_end_indicator', 'admin_revisions_to_own_posts', 'view_filters_include_unsubmitted_revisions', 'deletion_queue', 'hide_submit_if_can_approve', 'compare_revisions_direct_approval', 'use_publishpress_notifications', 'planner_notifications_access_limited', 'legacy_notifications', 'pending_rev_notify_admin', 'pending_rev_notify_author', 'revision_update_notifications', 'rev_approval_notify_admin', 'rev_approval_notify_author', 'rev_approval_notify_revisor', 'publish_scheduled_notify_admin', 'publish_scheduled_notify_author', 'publish_scheduled_notify_revisor', 'use_notification_buffer'],
 	'notifications' =>		 [true],
 	'integrations' =>		 [true],
 	'revisions'		=>		 ['visual_compare', 'visual_compare_javascript', 'rvy_compare_other_internal_fields', 'revision_preview_links', 'preview_link_type', 'preview_link_alternate_preview_arg', 'home_preview_set_home_flag', 'require_edit_others_drafts', 'apply_post_exceptions', 'enable_postmeta_revision', 'diff_display_strip_tags', 'compare_revisions_hide_copy_buttons', 'revision_edit_disable_rank_math', 'add_revisions_index', 'enable_classic_metaboxes', 'display_hints', 'delete_settings_on_uninstall'],
@@ -358,7 +360,7 @@ $this->form_options = apply_filters('revisionary_option_sections', [
 			}
 
 			if ( $hint_text && $this->display_hints ) {
-				echo "<div class='rvy-subtext'>";
+				echo '<div class="' . esc_attr($args['hint_class'] ?? 'rvy-subtext') . '">';
 				
 				if (!empty($args['no_escape'])) {
 					echo $hint_text;			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -484,7 +486,7 @@ do_action('revisionary_settings_ui', $this, $sitewide, $customize_defaults);
 <header>
 
 <?php
-echo '<form action="" method="post" autocomplete="off">';
+echo '<form id="rvy-settings-form" action="" method="post" autocomplete="off">';
 wp_nonce_field( 'rvy-update-options' );
 
 if ( $sitewide )
@@ -494,7 +496,7 @@ if ( $customize_defaults )
 	echo "<input type='hidden' name='rvy_options_customize_defaults' value='1' />";
 ?>
 
-<input type='hidden' name='ppr_tab' value='<?php !empty($_REQUEST['ppr_tab']) ? esc_attr(sanitize_key(str_replace('#', '', wp_unslash($_REQUEST['ppr_tab'])))) : ""; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized ?>' />
+<input type='hidden' name='ppr_tab' value='<?php echo !empty($_REQUEST['ppr_tab']) ? esc_attr(sanitize_key(str_replace('#', '', wp_unslash($_REQUEST['ppr_tab'])))) : ""; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized ?>' />
 <input type='hidden' name='ppr_subtab' value='<?php echo !empty($_REQUEST['ppr_subtab']) ? esc_attr(sanitize_key(wp_unslash($_REQUEST['ppr_subtab']))) : ""; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized ?>' />
 
 <table role="presentation"><tr>
@@ -844,6 +846,8 @@ $show_notifications_promo = !empty($this->section_captions['features']['notifica
 			get_post_types(['public' => true, 'show_ui' => true], 'object', 'or'),
 			$revisionary->getAvailablePrivatePostTypes()
 		);
+
+		unset($types['wp_block']);
 
 		$type_names = [];
 
@@ -1280,6 +1284,36 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 	</div>
 	<?php
 
+	if (!$sitewide && !$customize_defaults) :
+		$show_retention_form = true;
+		$option_name = 'max_revision_days';
+		$days = \PublishPress\Revisions\PastRevisionRetention::days();
+		$this->register_option($option_name);
+		?>
+		<div class="agp-vspaced_input" style="vertical-align: middle;">
+			<label for="<?php echo esc_attr($option_name); ?>"><?php esc_html_e('Maximum days to keep a revision', 'revisionary'); ?></label>
+			<input name="<?php echo esc_attr($option_name); ?>" type="text" id="<?php echo esc_attr($option_name); ?>" size="10"
+				value="<?php echo esc_attr($days ?: ''); ?>" placeholder="<?php esc_attr_e('(unlimited)', 'revisionary'); ?>"
+				inputmode="numeric" style="vertical-align:middle" autocomplete="off" />
+			<button type="submit" class="button" form="rvy-retention-form" <?php disabled(!$days); ?>>
+				<?php esc_html_e('Process Now', 'revisionary'); ?>
+			</button>
+			<div class="rvy-subtext"><?php esc_html_e('Leave blank or enter 0 to keep revisions indefinitely. Process Now uses the saved setting.', 'revisionary'); ?></div>
+			<?php if (isset($_GET['rvy_retention_queued'])) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only. ?>
+				<?php if ('1' === $_GET['rvy_retention_queued']) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+					<div class="notice notice-success" role="status">
+						<p><?php esc_html_e('Past revision cleanup has been queued.', 'revisionary'); ?></p>
+					</div>
+				<?php else : ?>
+					<div class="notice notice-error" role="status">
+						<p><?php esc_html_e('Past revision cleanup could not be queued.', 'revisionary'); ?></p>
+					</div>
+				<?php endif; ?>
+			<?php endif; ?>
+		</div>
+		<?php
+	endif;
+
 	do_action('revisionary_option_ui_archive', $this, $sitewide, $customize_defaults);
 
 	$this->option_checkbox( 'extended_archive', $tab, $section, '', '' );
@@ -1365,6 +1399,10 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 		'revision-queue' => esc_html__('Management', 'revisionary'),
 		'notifications' => esc_html__('Notifications', 'revisionary'),
 	];
+
+	if (in_array('revision_excluded_terms', $this->form_options[$tab][$section], true)) {
+		$_sections['revision-disable'] = esc_html__('Disable', 'revisionary');
+	}
 
 	if (!$pending_revisions_available && !$scheduled_revisions_available) {
 		unset($_sections['revision-queue']);
@@ -1569,22 +1607,19 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 		echo '<br><br>';
 	}
 
-    $this->option_checkbox( 'create_revision_reuse_unsubmitted', $tab, $section, '', '' );
+	$this->option_checkbox( 'create_revision_direct_link', $tab, $section, __('The editor button creates a revision externally. Enable this setting to open it in a separate editor at creation.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
+	$this->option_checkbox( 'create_revision_reuse_unsubmitted', $tab, $section, __('If a user asks to create a revision but already has an unsubmitted revision for the same page, open the existing revision for editing.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 
 	$hide = empty(rvy_get_option('revision_limit_per_post'));
 	$hint = esc_html__('Work around cache plugin conflicts by requerying for revisions before suppressing the New Revision link.', 'revisionary');
 	$this->option_checkbox( 'revision_limit_compat_mode', $tab, $section, $hint, '', compact('hide') );
 
 	if (defined('PRESSPERMIT_VERSION')) {
-		$hint = '';
-		$this->option_checkbox( 'submit_permission_enables_creation', $tab, $section, $hint, '');
+		$this->option_checkbox( 'submit_permission_enables_creation', $tab, $section, __('If the Permissions plugin enables the user to Submit Revisions, also allow revision creation.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 	}
 
-	$hint = '';
-	$this->option_checkbox( 'allow_post_author_revision', $tab, $section, $hint, '');
+	$this->option_checkbox( 'allow_post_author_revision', $tab, $section, __('Normally, the revision author is tracked without modifying the original post author. Enable this setting to also allow the post author to be revised.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 
-	$hint = '';
-	$this->option_checkbox( 'create_revision_direct_link', $tab, $section, $hint, '');
 
 	$hint = '';
 	?>
@@ -1718,6 +1753,8 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 			$hint = esc_html__('Auto-submit revisions if the user can directly edit the main post.', 'revisionary');
 			$this->option_checkbox( 'auto_submit_revisions', $tab, $section, $hint, '' );
 
+			$this->option_checkbox( 'hide_submit_if_can_approve', $tab, $section, '', '' );
+
 			$hint = esc_html__('This allows immediate approval within the Compare screen. If disabled, a Preview link is provided instead.', 'revisionary');
 			$this->option_checkbox( 'compare_revisions_direct_approval', $tab, $section, $hint, '' );
 
@@ -1775,7 +1812,7 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 			$this->option_checkbox( 'rev_publication_delete_ed_comments', $tab, $section, '', '' );
 		}
 
-		$this->option_checkbox( 'copy_revision_comments_to_post', $tab, $section, '', '' );
+		$this->option_checkbox( 'copy_revision_comments_to_post', $tab, $section, __('When Editorial Comments are applied during the revision process, carry those over to the main post when the revision is published.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 
 		$hint = esc_html__('This may improve compatibility with some plugins.', 'revisionary');
 		$this->option_checkbox( 'trigger_post_update_actions', $tab, $section, $hint, '' );
@@ -1828,13 +1865,11 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 			$hint = esc_html__('Bypass the above restrictions for others\' revisions to logged in user\'s own posts.', 'revisionary');
 			$this->option_checkbox( 'admin_revisions_to_own_posts', $tab, $section, $hint, '' );
 
-			$hint = '';
-			$this->option_checkbox( 'view_filters_include_unsubmitted_revisions', $tab, $section, $hint, '' );
+			$this->option_checkbox( 'view_filters_include_unsubmitted_revisions', $tab, $section, __('If this setting is disabled, Unsubmitted Revisions can be listed by selecting the "Unsubmitted Revisions" view filter.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 
 			echo '<br>';
 
-			$hint = '';
-			$this->option_checkbox('admin_menu_pending_count_icon', $tab, $section, $hint, '');
+			$this->option_checkbox('admin_menu_pending_count_icon', $tab, $section, __('Display a revision count icon next to the "Revisions" admin menu caption.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 
 			$hint = esc_html__('If revisions were created for an editable page, include a floating Revisions button in front end views.', 'revisionary');
 			$this->option_checkbox('front_end_indicator', $tab, $section, $hint, '');
@@ -2234,6 +2269,126 @@ if ( ! empty( $this->form_options[$tab][$section] ) ) :?>
 
 		$this->closeSubsection();
 		?>
+		</div>
+
+		<?php if (isset($_sections['revision-disable'])) : ?>
+		<div class="revision-disable"<?php if ('revision-disable' !== $subtab) echo ' style="display:none"'; ?>>
+		<?php
+		wp_enqueue_style('rvy-select2', RVY_URLPATH . '/common/libs/select2/css/select2.min.css', [], '4.1.0-rc.0');
+		wp_add_inline_style('rvy-select2', '#rvy-add-disabled-terms[hidden], #rvy-disabled-terms-save[hidden] { display: none; } #rvy-disabled-terms .select2-container { margin-bottom: 5px; } #rvy-disabled-terms .select2-selection--single { display: flex; align-items: center; height: 30px; } #rvy-disabled-terms .select2-selection--single .select2-selection__rendered { line-height: normal; } #rvy-disabled-terms .select2-selection--single .select2-selection__arrow { top: 1px; } #rvy-disabled-terms .select2-selection--multiple { display: flex; align-items: center; min-height: 30px; } #rvy-disabled-terms span.select2-selection--multiple { padding-top: 5px; } #rvy-disabled-terms button.select2-selection__choice__remove { padding-bottom: 8px; } #rvy-disabled-terms .select2-selection--multiple .select2-selection__rendered { display: flex; flex-wrap: wrap; align-items: center; min-height: 28px; margin: 0; padding: 0 6px; } #rvy-disabled-terms .select2-selection__choice { margin-top: 4px; margin-bottom: 4px; } #rvy-disabled-terms .select2-search--inline, #rvy-disabled-terms .select2-search__field { height: 26px; margin-top: 0; line-height: 26px; } #rvy-add-disabled-terms { float: right; margin-top: 4px; margin-bottom: 5px; } #rvy-disabled-terms .rvy-disabled-term-caption { clear: both; margin: 1em 0 0; padding-top: 5px; } #rvy-disabled-terms ul { padding-top: 4px; margin-top: 0; } #rvy-disabled-terms-save { clear: both; padding-top: 15px; margin-bottom: 5px; } #rvy-disabled-terms .rvy-disabled-term-group li { display: flex; align-items: center; gap: 6px; margin: 0; padding: 4px 0; } #rvy-disabled-terms .rvy-disabled-term-reset-row { padding-top: 8px !important; padding-left: 9px !important; } #rvy-disabled-terms button.rvy-remove-disabled-term, #rvy-disabled-terms button.rvy-reset-disabled-terms { display: inline-flex; flex: 0 0 18px; align-items: center; justify-content: center; box-sizing: border-box; width: 18px; height: 18px; min-width: 0; min-height: 0; padding: 0; font-size: 14px; line-height: 1; text-align: center; vertical-align: middle; }');
+		wp_enqueue_script('rvy-select2', RVY_URLPATH . '/common/libs/select2/js/select2.full.min.js', ['jquery'], '4.1.0-rc.0', true);
+		wp_enqueue_script('rvy-disabled-terms', RVY_URLPATH . '/common/libs/select2/disabled-terms.js', ['jquery', 'rvy-select2'], '1.10', true);
+		?>
+		<?php
+		$option_name = 'revision_excluded_terms';
+
+		$this->all_options []= $option_name;
+
+		$excluded_terms = rvy_get_option($option_name, $sitewide, $customize_defaults);
+		if (!is_array($excluded_terms)) {
+			$excluded_terms = [];
+		}
+
+		$term_taxonomies = get_taxonomies(['public' => true, 'show_ui' => true], 'object');
+		$term_taxonomy_names = [];
+
+		foreach ($term_taxonomies as $taxonomy_key => $taxonomy_obj) {
+			$term_taxonomy_names[$taxonomy_key] = $taxonomy_obj->labels->name;
+		}
+
+		$term_taxonomy_names = rvy_order_types($term_taxonomy_names, ['item_type' => 'taxonomy']);
+		?>
+		<div id="rvy-disabled-terms"
+			data-nonce="<?php echo esc_attr(wp_create_nonce('rvy_disabled_term_choices')); ?>"
+			data-loading="<?php esc_attr_e('Loading terms…', 'revisionary'); ?>"
+			data-empty="<?php esc_attr_e('No available terms.', 'revisionary'); ?>"
+			data-error="<?php esc_attr_e('Could not load terms.', 'revisionary'); ?>" data-remove-label="<?php esc_attr_e('Remove', 'revisionary'); ?>" data-reset-label="<?php esc_attr_e('Reset', 'revisionary'); ?>">
+			<input type="hidden" form="rvy-settings-form" name="revision_excluded_terms[_rvy_clear][]" value="" />
+			<h2><?php esc_html_e('Disable Revisions by Term', 'revisionary'); ?></h2>
+			<p>
+				<select id="rvy-term-taxonomy" aria-label="<?php esc_attr_e('Taxonomy', 'revisionary'); ?>" style="width: 250px">
+					<option value=""><?php esc_html_e('Select a taxonomy', 'revisionary'); ?></option>
+					<?php foreach ($term_taxonomy_names as $taxonomy_key => $taxonomy_label) : ?>
+						<option value="<?php echo esc_attr($taxonomy_key); ?>"><?php echo esc_html($taxonomy_label . ' (' . $taxonomy_key . ')'); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</p>
+			<p id="rvy-term-picker-row" hidden>
+				<select id="rvy-term-picker" data-placeholder="<?php esc_attr_e('Select terms...', 'revisionary'); ?>" aria-label="<?php esc_attr_e('Terms', 'revisionary'); ?>" multiple disabled style="width: 100%"></select>
+			</p>
+			<p id="rvy-term-picker-status" role="status" hidden></p>
+			<button type="button" class="button-link" id="rvy-term-picker-retry" hidden><?php esc_html_e('Retry', 'revisionary'); ?></button>
+			<button type="button" class="button" id="rvy-add-disabled-terms" hidden disabled><?php esc_html_e('Add selected terms', 'revisionary'); ?></button>
+			<div id="rvy-disabled-terms-save" class="rvy-subtext" hidden><?php esc_html_e('Save Changes to apply the disabled terms.', 'revisionary'); ?></div>
+			<p id="rvy-disabled-terms-empty"<?php echo !empty(array_filter($excluded_terms)) ? ' hidden' : ''; ?>><?php esc_html_e('No terms selected', 'revisionary'); ?></p>
+			<div class="rvy-disabled-term-groups" aria-live="polite">
+				<?php foreach ($term_taxonomy_names + array_combine(array_keys($excluded_terms), array_keys($excluded_terms)) as $taxonomy_key => $label) : ?>
+					<?php
+					$term_ids = array_unique(array_map('absint', (array) ($excluded_terms[$taxonomy_key] ?? [])));
+					$paths = [];
+					foreach ($term_ids as $term_id) {
+						$ancestors = is_taxonomy_hierarchical($taxonomy_key) ? get_ancestors($term_id, $taxonomy_key, 'taxonomy') : [];
+						$paths[$term_id] = array_reverse($ancestors);
+						$paths[$term_id][] = $term_id;
+					}
+					// Use WordPress term name ordering for the selected terms and their ancestors.
+					$rank = [];
+					if ($paths && isset($term_taxonomies[$taxonomy_key])) {
+						$ordered_ids = get_terms([
+							'taxonomy' => $taxonomy_key,
+							'include' => array_unique(array_merge(...array_values($paths))),
+							'fields' => 'ids',
+							'hide_empty' => false,
+							'orderby' => 'name',
+							'order' => 'ASC',
+						]);
+						if (!is_wp_error($ordered_ids)) {
+							$rank = array_flip($ordered_ids);
+						}
+					}
+					usort($term_ids, static function ($left, $right) use ($paths, $rank) {
+						foreach ($paths[$left] as $level => $left_id) {
+							if (!isset($paths[$right][$level])) {
+								return 1;
+							}
+							$right_id = $paths[$right][$level];
+							if ($left_id !== $right_id) {
+								return (($rank[$left_id] ?? PHP_INT_MAX) <=> ($rank[$right_id] ?? PHP_INT_MAX))
+									?: ($left_id <=> $right_id);
+							}
+						}
+						return count($paths[$left]) <=> count($paths[$right]);
+					});
+					?>
+					<div class="rvy-disabled-term-group" data-taxonomy="<?php echo esc_attr($taxonomy_key); ?>" <?php echo $term_ids ? '' : 'hidden'; ?>>
+						<p class="rvy-disabled-term-caption"><?php echo esc_html(sprintf(_x('%s:', 'Disabled terms taxonomy caption', 'revisionary'), $label)); ?></p>
+						<ul>
+							<?php foreach ($term_ids as $term_id) : ?>
+								<?php
+								$term = isset($term_taxonomies[$taxonomy_key]) ? get_term($term_id, $taxonomy_key) : null;
+								$term_label = $term instanceof WP_Term ? $term->name : (string) $term_id;
+								$depth = count($paths[$term_id]) - 1;
+								?>
+								<li class="rvy-disabled-term-entry" data-taxonomy="<?php echo esc_attr($taxonomy_key); ?>" data-term="<?php echo esc_attr($term_id); ?>">
+									<button type="button" class="button-link button-link-delete rvy-remove-disabled-term" aria-label="<?php esc_attr_e('Remove', 'revisionary'); ?>"><span aria-hidden="true">×</span></button>
+									<span><?php if ($depth) : ?><span aria-hidden="true"><?php echo esc_html(str_repeat('—', $depth)); ?> </span><?php endif; ?><?php echo esc_html($term_label); ?></span>
+									<input type="hidden" form="rvy-settings-form" name="revision_excluded_terms[<?php echo esc_attr($taxonomy_key); ?>][]" value="<?php echo esc_attr($term_id); ?>" />
+								</li>
+							<?php endforeach; ?>
+						<?php if ($term_ids) : ?>
+							<li class="rvy-disabled-term-reset-row">
+								<button type="button" class="button-link button-link-delete rvy-reset-disabled-terms" aria-label="<?php esc_attr_e('Reset', 'revisionary'); ?>"><span aria-hidden="true">×</span></button>
+								<span><?php esc_html_e('Reset', 'revisionary'); ?></span>
+							</li>
+						<?php endif; ?>
+						</ul>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		</div>
+
+		</div>
+		<?php endif; ?>
 	</div></td></tr></table>
 <?php endif; // any options accessable in this section
 
@@ -2284,52 +2439,25 @@ if (!empty($this->form_options[$tab][$section])) :?>
 		<table class="form-table rs-form-table" role="presentation" id="<?php echo esc_attr("ppr-tab-$section");?>"<?php echo ($setActiveTab != $section) ? ' style="display:none;"' : '' ?>><tr><td><div class="rvy-opt-wrap">
 
 		<?php
-		if (version_compare($wp_version, '7.0', '>=')) {
-			$hint = esc_html__("Disable this setting if visual comparison shows your changes incorrectly. Some page-builders and themes don't support the new style of WordPress revisions.", 'revisionary');
-			$check_args = [];
-			$setting = rvy_use_visual_compare();
-			if (!$setting && rvy_visual_compare_disabled()) {
-				$check_args['disabled'] = true;
-				$hint = esc_html__('This feature is incompatible with page builder plugins.', 'revisionary');
-			}
-			if ( ! defined( 'PUBLISHPRESS_REVISIONS_PRO_VERSION' ) ) {
-				$builder_promos = [];
-				foreach ( rvy_visual_compare_pro_builders() as $builder_name ) {
-					$builder_promos[] = '<a class="rvy-visual-compare-upgrade" href="' . esc_url( self::UPGRADE_PRO_URL ) . '" target="_blank" rel="noopener noreferrer">'
-						. sprintf(
-							/* translators: %s: page builder plugin name. */
-							esc_html__( 'Upgrade to Pro for visual comparison with %s.', 'revisionary' ),
-							esc_html( $builder_name )
-						) . '</a>';
-				}
-				$check_args['after_label'] = implode( ' ', $builder_promos );
-				if ( $builder_promos ) {
-					$hint = '';
-				}
-			}
-			$check_args['val'] = (int) $setting;
-			$this->option_checkbox('visual_compare', $tab, $section, $hint, '', $check_args);
-            $this->option_checkbox('visual_compare_javascript', $tab, $section, esc_html__("This supports the page's normal javascript behavior inside the compare window.", 'revisionary'));
-            do_action('revisionary_option_ui_builder_compare', $this, $tab, $section);
-
-			$hint = esc_html__('If enabled, Editors and Administrators can see unidentified internal fields keys in comparisons. An attempt is still made to suppress sensitive and transient fields.', 'revisionary');
-			echo '<div id="rvy-compare-other-internal-fields"' . (!$setting ? ' style="display:none"' : '') . '>';
-			$this->option_checkbox('rvy_compare_other_internal_fields', $tab, $section, $hint, '');
-			echo '</div>';
-			do_action('revisionary_option_ui_visual_compare_options', $this, $sitewide, $customize_defaults);
-			?>
-			<script type="text/javascript">
-			jQuery(function($) {
-				$('#visual_compare').on('change', function() {
-					$('#rvy-compare-other-internal-fields').toggle(this.checked);
-				});
-			});
-			</script>
-			<?php
-		}
-
+		$options_subtabs = [
+			'preview' => esc_html__('Preview', 'revisionary'),
+			'comparison' => esc_html__('Comparison', 'revisionary'),
+			'other' => esc_html__('Other', 'revisionary'),
+		];
+		$options_subtab = ('revisions' === $setActiveTab && isset($options_subtabs[$requested_subtab])) ? $requested_subtab : 'preview';
 		?>
-		<br />
+		<ul class="rvy-option-section-tabs">
+			<?php foreach ($options_subtabs as $slug => $caption) : ?>
+				<?php if ('preview' !== $slug) : ?>
+					<li aria-hidden="true">&nbsp;|&nbsp;</li>
+				<?php endif; ?>
+				<li class="<?php echo ($slug === $options_subtab) ? 'active' : ''; ?>">
+					<a href="#rvy-options-<?php echo esc_attr($slug); ?>" role="button" data-rvy-option-subtab="<?php echo esc_attr($slug); ?>"<?php if ($slug === $options_subtab) echo ' aria-current="true"'; ?>><?php echo esc_html($caption); ?></a>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+
+		<div id="rvy-options-preview" class="rvy-options-subpanel"<?php if ('preview' !== $options_subtab) echo ' style="display:none;"'; ?>>
 		<?php
 		$hint = esc_html__('Some themes may block revision preview.', 'revisionary');
 		$this->option_checkbox( 'revision_preview_links', $tab, $section, $hint, '' );
@@ -2398,13 +2526,67 @@ if (!empty($this->form_options[$tab][$section])) :?>
 			<?php
 		}
 		?>
+		</div>
 
+		<div id="rvy-options-comparison" class="rvy-options-subpanel"<?php if ('comparison' !== $options_subtab) echo ' style="display:none;"'; ?>>
+		<?php
+		if (version_compare($wp_version, '7.0', '>=')) {
+			$hint = esc_html__("Disable this setting if visual comparison shows your changes incorrectly. Some page-builders and themes don't support the new style of WordPress revisions.", 'revisionary');
+			$check_args = [];
+			$setting = rvy_use_visual_compare();
+			if (!$setting && rvy_visual_compare_disabled()) {
+				$check_args['disabled'] = true;
+				$hint = esc_html__('This feature is incompatible with page builder plugins.', 'revisionary');
+			}
+			if ( ! defined( 'PUBLISHPRESS_REVISIONS_PRO_VERSION' ) ) {
+				$builder_promos = [];
+				foreach ( rvy_visual_compare_pro_builders() as $builder_name ) {
+					$builder_promos[] = '<a class="rvy-visual-compare-upgrade" href="' . esc_url( self::UPGRADE_PRO_URL ) . '" target="_blank" rel="noopener noreferrer">'
+						. sprintf(
+							/* translators: %s: page builder plugin name. */
+							esc_html__( 'Upgrade to Pro for visual comparison with %s.', 'revisionary' ),
+							esc_html( $builder_name )
+						) . '</a>';
+				}
+				$check_args['after_label'] = implode( ' ', $builder_promos );
+				if ( $builder_promos ) {
+					$hint = '';
+				}
+			}
+			$check_args['val'] = (int) $setting;
+			$this->option_checkbox('visual_compare', $tab, $section, $hint, '', $check_args);
+            $this->option_checkbox('visual_compare_javascript', $tab, $section, esc_html__("This supports the page's normal javascript behavior inside the compare window.", 'revisionary'));
+            do_action('revisionary_option_ui_builder_compare', $this, $tab, $section);
+
+			$hint = esc_html__('If enabled, Editors and Administrators can see unidentified internal fields keys in comparisons. An attempt is still made to suppress sensitive and transient fields.', 'revisionary');
+			echo '<div id="rvy-compare-other-internal-fields"' . (!$setting ? ' style="display:none"' : '') . '>';
+			$this->option_checkbox('rvy_compare_other_internal_fields', $tab, $section, $hint, '');
+			echo '</div>';
+			do_action('revisionary_option_ui_visual_compare_options', $this, $sitewide, $customize_defaults);
+			?>
+			<script type="text/javascript">
+			jQuery(function($) {
+				$('#visual_compare').on('change', function() {
+					$('#rvy-compare-other-internal-fields').toggle(this.checked);
+				});
+			});
+			</script>
+			<?php
+		}
+
+		$this->option_checkbox( 'diff_display_strip_tags', $tab, $section, __('On the legacy Compare Revisions screen, strip HTML tags out of the displayed post content.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
+
+		$this->option_checkbox( 'compare_revisions_hide_copy_buttons', $tab, $section, __('On the legacy Compare Revisions screen, hide the copy buttons.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
+
+		?>
+		</div>
+
+		<div id="rvy-options-other" class="rvy-options-subpanel"<?php if ('other' !== $options_subtab) echo ' style="display:none;"'; ?>>
 		<?php
 		$hint = esc_html__('This should usually be enabled, except to work around conflicts with other another plugin\'s postmeta data.', 'revisionary');
 		$this->option_checkbox('enable_postmeta_revision', $tab, $section, $hint, '');
 		?>
 
-		<br>
 		<?php
 
 		$checkbox_args = [];
@@ -2440,14 +2622,7 @@ if (!empty($this->form_options[$tab][$section])) :?>
 			$this->option_checkbox('apply_post_exceptions', $tab, $section, $hint, '');
 		}
 
-		$hint = '';
-		$this->option_checkbox( 'diff_display_strip_tags', $tab, $section, $hint, '' );
-
-		$hint = '';
-		$this->option_checkbox( 'compare_revisions_hide_copy_buttons', $tab, $section, $hint, '' );
-
 		if (class_exists('RankMath')) {
-			echo '<br>';
 			$hint = esc_html__('Rank Math SEO may prevent Revision update on some sites.', 'revisionary');
 			$this->option_checkbox( 'revision_edit_disable_rank_math', $tab, $section, $hint, '' );
 		}
@@ -2458,7 +2633,7 @@ if (!empty($this->form_options[$tab][$section])) :?>
 			<h2><?php esc_html_e('WPML Translation Management', 'revisionary') ?></h2>
 			<p>
 			<?php
-			$url = admin_url('admin.php?page=revisionary-settings&rvy_wpml_sync_needs_update=1');
+			$url = wp_nonce_url(admin_url('admin.php?page=revisionary-settings&rvy_wpml_sync_needs_update=1'), 'wpml-sync-update');
 			?>
 			<a href="<?php echo esc_url($url);?>"><?php esc_html_e('Sync "Needs Update" flags', 'revisionary');?></a>
 
@@ -2477,9 +2652,7 @@ if (!empty($this->form_options[$tab][$section])) :?>
 
 		if (version_compare($wp_version, '7.0', '>=')) {
 			echo '<br>';
-			$hint = '';
-			$this->option_checkbox( 'enable_classic_metaboxes', $tab, $section, $hint, '' );
-		    echo '<br>';
+			$this->option_checkbox( 'enable_classic_metaboxes', $tab, $section, __('Display Submitted Revisions and Scheduled Revisions metaboxes in Classic Editor.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 		}
 
 		$hint = esc_html__( 'Show descriptive captions for PublishPress Revisions settings.', 'revisionary' );
@@ -2497,12 +2670,14 @@ if (!empty($this->form_options[$tab][$section])) :?>
 		}
 
 		if (empty($have_pp_revisions_index)) {
-			$this->option_checkbox('add_revisions_index', $tab, $section, '', '');
+			$this->option_checkbox('add_revisions_index', $tab, $section, __('This plugin repurposes the post_mime_type and comment_count columns of the posts table. Enable this setting to apply an index to improve query performance.', 'revisionary'), '', ['hint_class' => 'pp-subtext']);
 		}
 
 		$hint = esc_html__('Plugin settings, New Revisions contents and related data will be deleted, but only after the last copy of Revisions / Revisions Pro is deleted.', 'revisionary');
 		$this->option_checkbox('delete_settings_on_uninstall', $tab, $section, $hint);
 		?>
+		</div>
+
 
 	</div></td></tr></table>
 	<?php endif; // any options accessable in this section
@@ -2761,6 +2936,12 @@ echo "javascript:if (confirm('"
 </div>
 
 </form>
+<?php if (!empty($show_retention_form)) : ?>
+	<form id="rvy-retention-form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+		<input type="hidden" name="action" value="rvy_process_past_revision_retention" />
+		<?php wp_nonce_field('rvy-process-past-revision-retention'); ?>
+	</form>
+<?php endif; ?>
 
 <p style='clear:both'></p>
 

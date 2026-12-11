@@ -207,7 +207,12 @@ class RevisionaryAdminPosts {
 			?>
 			<div class='error' style="padding-top: 10px; padding-bottom: 10px"><?php esc_html_e('The post already has a revision in process.', 'revisionary');?>
 			</div>
-			<?php	
+			<?php																		//phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    } elseif ( !empty($_GET['revision_action']) && ('blocked_term_excluded' == $_GET['revision_action'] ) ) {
+			?>
+			<div class='error' style="padding-top: 10px; padding-bottom: 10px"><?php esc_html_e('Revisions are disabled for posts in this term.', 'revisionary');?>
+			</div>
+			<?php
     	}
     }
     
@@ -352,7 +357,10 @@ class RevisionaryAdminPosts {
 				$actions['copy_post'] = "<a href='" . esc_url($url) . "'>" . esc_html__('Duplicate', 'revisionary') . '</a>';
 			}
 
-			if (rvy_is_supported_post_type($post->post_type) && current_user_can('copy_post', $post->ID) && rvy_get_option('pending_revisions') && !$revision_blocked) {
+			// Ignore the temporary list-table edit grant for protected posts.
+			if (rvy_is_supported_post_type($post->post_type) && rvy_get_option('pending_revisions') && !$revision_blocked
+				&& (empty($post->post_password) || (current_user_can('edit_post', $post->ID) && empty($this->filtering_edit_link[$post->ID])))
+				&& current_user_can('copy_post', $post->ID)) {
 				$url = rvy_creation_action_url($post->ID, 'revise', $creation_args);
 				
 

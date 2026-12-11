@@ -239,7 +239,8 @@ padding: 0;
 .rs-agents_list_29_5 li { width: 29.5em; }
 .rs-agents_list_30_5 li { width: 30.5em; }
 
-.rvy-subtext {
+.rvy-subtext,
+.pressshack-admin-wrapper .pp-subtext {
 color: #646464;
 font-style:italic;
 margin-top:5px;
@@ -700,6 +701,27 @@ margin-bottom: 8px;
 border-left: 1px solid #cc1818;
 }
 
+/* Match the post summary's inline padding when revision controls follow it. */
+.editor-sidebar__panel .editor-post-summary + .rvy-creation-ui {
+    margin-inline: 16px;
+}
+
+.editor-sidebar__panel .rvy-creation-ui a.revision-approve,
+.editor-sidebar__panel .rvy-creation-ui a.revision-decline,
+.editor-sidebar__panel .rvy-creation-ui a.revision-preview,
+.editor-sidebar__panel .rvy-creation-ui a.revision-edit {
+    display: block;
+    width: 100%;
+    margin-inline: 0 !important;
+    box-sizing: border-box;
+}
+
+.editor-sidebar__panel .rvy-creation-ui button.revision-approve,
+.editor-sidebar__panel .rvy-creation-ui button.revision-preview {
+    width: 100%;
+    box-sizing: border-box;
+}
+
 .rvy-metabox-links li span {
 white-space: nowrap;
 }
@@ -781,10 +803,6 @@ div.components-panel a.revision-preview {
 text-decoration: none;
 }
 
-a.revision-approve button.is-primary {
-margin-top: 5px;
-}
-
 .edit-post-sidebar .ppr-purple-button.components-button.is-tertiary,
 .edit-post-sidebar .ppr-purple-button.components-button.is-secondary {
 	padding: 0 7px;
@@ -819,17 +837,32 @@ div.rvy-creation-ui a.revision-preview, div.rvy-creation-ui a.revision-edit
 margin-right: 5px !important;
 }
 
-div.edit-post-revision-status {
+div.edit-post-revision-status:not(.dataforms-layouts-panel__field-trigger) {
 justify-content: left;
 }
 
-div.edit-post-revision-status span {
+div.edit-post-revision-status:not(.dataforms-layouts-panel__field-trigger) > span {
 width: 35%;
+}
+
+.editor-sidebar__panel .rvy-current-status {
+text-align: left;
+}
+
+/* Match the native PostPanelRow typography in the pre-DataForm sidebar. */
+.editor-sidebar__panel .edit-post-revision-status:not(.dataforms-layouts-panel__field-trigger) > span,
+.editor-sidebar__panel .rvy-current-status:not(.dataforms-layouts-panel__field-trigger .rvy-current-status) {
+font-family: inherit;
+font-size: 13px;
+font-weight: 400;
+line-height: 20px;
 }
 
 .rvy-author-selection #rvy_post_author {
 max-width: inherit;
 width: 100%;
+margin-top: 10px;
+margin-bottom: 15px;
 }
 
 div.components-panel button.revision-create, div.components-panel button.revision-schedule {
@@ -852,11 +885,27 @@ display: inherit;
 text-decoration: none;
 }
 
-div.rvy-submission-div button.revision-approve,
-div.rvy-submission-div button.revision-preview
-{
-margin-top: 8px;
-margin-bottom: 8px;
+.rvy-submission-div .rvy-revision-actions {
+    display: grid;
+    row-gap: 15px;
+    padding-block: 8px;
+}
+
+div.rvy-submission-div .rvy-revision-actions > a {
+    display: block;
+    margin: 0;
+    margin-inline: 0 !important;
+}
+
+.rvy-submission-div .rvy-revision-actions button {
+    margin-block: 0;
+}
+
+.editor-sidebar__panel .rvy-submission-div,
+.editor-sidebar__panel .rvy-revision-actions > a,
+.editor-sidebar__panel .rvy-revision-actions button {
+    box-sizing: border-box;
+    width: 100%;
 }
 
 div.rvy-creation-ui button.revision-approve {
@@ -875,7 +924,7 @@ padding-right: 2px !important;
 
 div.components-panel a.revision-approve{
 text-decoration: none;
-margin: 15px 5px 0 0;
+margin: 0 5px 0 0;
 }
 
 .components-button.editor-post-last-revision__title {

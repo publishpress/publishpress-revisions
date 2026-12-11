@@ -548,9 +548,36 @@ function rvy_configuration_late_init() {
 /** Native custom-type role additions, shared with callers that must review proposed grants. */
 function rvy_custom_type_rolecaps($post_type, $type_obj, $listing_only = false) {
     $cap = $type_obj->cap;
-    $caps = $listing_only ? [] : array_fill_keys([$cap->read_private_posts, $cap->edit_posts, $cap->edit_others_posts, "delete_{$post_type}s"], true);
+    $caps = [];
+
+    // Only derive role grants from names scoped to this actual post type.
+    // Registered capability aliases can also be used for unrelated privileges.
+    $plural = "{$post_type}s";
+    $protected = [
+        'edit_posts', 'edit_pages', 'edit_users', 'edit_files', 'edit_plugins', 'edit_themes',
+        'edit_theme_options', 'delete_posts', 'delete_pages', 'delete_users', 'delete_plugins',
+        'delete_themes', 'delete_sites', 'delete_site',
+    ];
+
+    if (!$listing_only) {
+        foreach (['read_private_posts', 'edit_posts', 'edit_others_posts'] as $property) {
+            $expected = substr($property, 0, -strlen('posts')) . $plural;
+            if (($cap->$property ?? null) === $expected && !in_array($expected, $protected, true)) {
+                $caps[$expected] = true;
+            }
+        }
+
+        $delete_cap = "delete_{$plural}";
+        if (!in_array($delete_cap, $protected, true)) {
+            $caps[$delete_cap] = true;
+        }
+    }
+
     foreach (['edit_published_posts', 'edit_private_posts'] as $property) {
-        if (!empty($cap->$property)) { $caps[str_replace('edit_', 'list_', $cap->$property)] = true; }
+        $expected = substr($property, 0, -strlen('posts')) . $plural;
+        if (($cap->$property ?? null) === $expected) {
+            $caps['list_' . substr($expected, strlen('edit_'))] = true;
+        }
     }
     return $caps;
 }
@@ -729,7 +756,7 @@ function revisionary_count_revisions($post_id, $args = []) {
 	$ignore_revisions = array_map('intval', $ignore_revisions);
 	$ignore_clause = ($ignore_revisions) ? ' AND ID NOT IN (' . implode(', ', array_fill(0, count($ignore_revisions), '%d')) . ')' : '';
 
-	if (defined('REVISIONARY_LIMIT_IGNORE_UNSUBMITTED')) {
+	if (defined('REVISIONARY_LIMIT_IGNORE_UNSUBMITTED') || !empty($args['submitted_only'])) {
 		$ignore_clause .= " AND post_mime_type != 'draft-revision'";
 	}
 
@@ -793,21 +820,29 @@ function rvy_post_revision_blocked($post, $args = []) {
 	}
 
 	$post_id = (is_scalar($post)) ? $post : $post->ID;
+	$source = is_scalar($post) ? get_post($post_id) : $post;
 
-	if ($limit_per_post = rvy_get_option('revision_limit_per_post')) {
-		if (rvy_get_post_meta($post_id, '_rvy_has_revisions')) {
-			if ('submitted' === $limit_per_post) {
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-				if (!$wpdb->get_var(
-					$wpdb->prepare(
-						"SELECT COUNT(r.ID) FROM $wpdb->posts r INNER JOIN $wpdb->posts p ON r.comment_count = p.ID WHERE p.ID = %d AND r.post_status NOT IN ('draft', 'draft-revision')",
-						$post_id
-					)
-				)) {
-					return false;
-				}
-			}
-			
+	if ($source && 'wp_block' === $source->post_type && !rvy_in_revision_workflow($source)
+	&& ('publish' !== $source->post_status || 'unsynced' === get_post_meta($post_id, 'wp_pattern_sync_status', true))) {
+		return ['code' => 'blocked_pattern_revision', 'description' => __('Only published synced patterns support new revisions.', 'revisionary')];
+	}
+
+	// Exclude revisions for posts that belong to a selected term.
+	if (rvy_post_is_term_excluded($post_id)) {
+		return [
+			'code'        => 'blocked_term_excluded',
+			'description' => __('Revisions are disabled for posts in this term.', 'revisionary'),
+		];
+	}
+
+	if (($limit_per_post = rvy_get_option('revision_limit_per_post')) && rvy_get_post_meta($post_id, '_rvy_has_revisions')) {
+		$num_revisions = revisionary_count_revisions($post_id);
+
+		if (0 === (int) $num_revisions && null !== $num_revisions) {
+			rvy_delete_post_meta($post_id, '_rvy_has_revisions');
+			// The flag may exist only in a persistent metadata cache.
+			wp_cache_delete($post_id, 'post_meta');
+		} elseif ('submitted' !== $limit_per_post || revisionary_count_revisions($post_id, ['submitted_only' => true])) {
 			return [
 				'code' => 'blocked_revision_limit',
 				'description' => esc_html__('The post already has a revision in process.', 'revisionary')
@@ -829,6 +864,129 @@ function rvy_post_revision_blocked($post, $args = []) {
 	}
 
 	return false;
+}
+
+/**
+ * Whether a post is excluded from revisions because it belongs to a selected term.
+ *
+ * The stored option is keyed by taxonomy: $excluded = [ 'category' => [3, 7], ... ].
+ *
+ * @param int|WP_Post $post Post ID or object.
+ * @return bool True if the post belongs to an excluded term in any taxonomy.
+ */
+function rvy_post_is_term_excluded($post) {
+	$_post = (is_scalar($post)) ? get_post($post) : $post;
+
+	if (empty($_post) || empty($_post->post_type)) {
+		return false;
+	}
+
+	$excluded = rvy_get_option('revision_excluded_terms');
+
+	if (empty($excluded) || !is_array($excluded)) {
+		return false;
+	}
+
+	$post_taxonomies = get_object_taxonomies($_post->post_type);
+	if (empty($post_taxonomies)) {
+		return false;
+	}
+
+	foreach ($post_taxonomies as $taxonomy) {
+		if (empty($excluded[$taxonomy]) || !is_array($excluded[$taxonomy])) {
+			continue;
+		}
+
+		$post_term_ids = wp_get_object_terms($_post->ID, $taxonomy, ['fields' => 'ids']);
+		if (is_wp_error($post_term_ids) || empty($post_term_ids)) {
+			continue;
+		}
+
+		if (array_intersect(array_map('intval', $post_term_ids), array_map('intval', $excluded[$taxonomy]))) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+add_action('wp_ajax_rvy_disabled_term_choices', 'rvy_ajax_disabled_term_choices');
+
+function rvy_ajax_disabled_term_choices() {
+	check_ajax_referer('rvy_disabled_term_choices', 'nonce');
+
+	if (!current_user_can('manage_options')) {
+		wp_send_json_error(null, 403);
+	}
+
+	$taxonomy = isset($_POST['taxonomy']) && is_string($_POST['taxonomy'])
+		? sanitize_key(wp_unslash($_POST['taxonomy']))
+		: '';
+	$taxonomy_object = get_taxonomy($taxonomy);
+
+	if (!$taxonomy_object || empty($taxonomy_object->public) || empty($taxonomy_object->show_ui)) {
+		wp_send_json_error(null, 400);
+	}
+
+	$terms = get_terms([
+		'taxonomy' => $taxonomy,
+		'hide_empty' => false,
+		'fields' => 'id=>name',
+	]);
+
+	if (is_wp_error($terms)) {
+		wp_send_json_error(null, 500);
+	}
+
+	wp_send_json_success((object) $terms);
+}
+
+/**
+ * Sanitize the revision_excluded_terms setting (taxonomy slug => term IDs).
+ *
+ * Drops any taxonomy that is not a registered public taxonomy and any term ID
+ * that does not belong to its taxonomy, so stored data can be trusted at runtime.
+ *
+ * @param array $input Raw input, keyed by taxonomy slug.
+ * @return array Cleaned input: [ 'taxonomy' => [int, int, ...] ].
+ */
+function rvy_sanitize_excluded_terms($input) {
+	if (!is_array($input)) {
+		return [];
+	}
+
+	$public_taxonomies = get_taxonomies(['public' => true, 'show_ui' => true], 'names');
+
+	$clean = [];
+
+	foreach ($input as $taxonomy => $term_ids) {
+		$taxonomy = sanitize_key($taxonomy);
+
+		if (!$taxonomy || !in_array($taxonomy, $public_taxonomies, true)) {
+			continue;
+		}
+
+		$term_ids = array_filter(array_map('absint', (array) $term_ids));
+
+		if (empty($term_ids)) {
+			continue;
+		}
+
+		$existing = get_terms([
+			'taxonomy'   => $taxonomy,
+			'include'    => $term_ids,
+			'fields'     => 'ids',
+			'hide_empty' => false,
+		]);
+
+		if (is_wp_error($existing) || empty($existing)) {
+			continue;
+		}
+
+		$clean[$taxonomy] = array_values(array_map('intval', $existing));
+	}
+
+	return $clean;
 }
 
 if (!empty($_REQUEST['rvy_flush_flags'])) {
@@ -874,27 +1032,12 @@ function revisionary_refresh_revision_flags($published_post_id = 0, $args = []) 
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 	$arr_have_revisions = $wpdb->get_col($wpdb->prepare($query, $query_args));
 
-	$have_revisions = array_map('intval', array_unique($arr_have_revisions));
-
-	if ($have_revisions) {
-		$have_revision_placeholders = implode(', ', array_fill(0, count($have_revisions), '%d'));
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$ids = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT meta_id FROM $wpdb->postmeta WHERE meta_key = '_rvy_has_revisions' AND post_id NOT IN ($have_revision_placeholders)",  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Placeholders are generated from the value count.
-				$have_revisions
-			)
-		);
-	} else {
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$ids = $wpdb->get_col("SELECT meta_id FROM $wpdb->postmeta WHERE meta_key = '_rvy_has_revisions'");
+	// A failed lookup must not clear flags.
+	if ($wpdb->last_error) {
+		return;
 	}
 
-	if ($ids) {
-		foreach ($ids as $post_id) {
-			rvy_delete_post_meta($post_id, '_rvy_has_revisions');
-		}
-	}
+	$arr_have_revisions = array_unique($arr_have_revisions);
 
 	$query = "SELECT post_id FROM $wpdb->postmeta WHERE meta_key = '_rvy_has_revisions'";
 
@@ -912,7 +1055,7 @@ function revisionary_refresh_revision_flags($published_post_id = 0, $args = []) 
 	}
 
 	if ($posts_invalid_flag = array_diff($have_flag_ids, $arr_have_revisions)) {
-		foreach($posts_missing_flag as $post_id) {
+		foreach($posts_invalid_flag as $post_id) {
 			rvy_delete_post_meta($post_id, '_rvy_has_revisions');
 		}
 	}
@@ -1344,7 +1487,7 @@ function rvy_get_manageable_types() {
 	$types = array_diff_key(
 		$types, 
 		array_fill_keys(
-			['attachment', 'psppnotif_workflow', 'tablepress_table', 'acf-field-group', 'acf-field', 'nav_menu_item', 'custom_css', 'customize_changeset', 'wp_block', 'wp_template', 'wp_template_part', 'wp_global_styles', 'wp_navigation'], 
+			['attachment', 'psppnotif_workflow', 'tablepress_table', 'acf-field-group', 'acf-field', 'nav_menu_item', 'custom_css', 'customize_changeset', 'wp_template', 'wp_template_part', 'wp_global_styles', 'wp_navigation'],
 			true
 		)
 	);
@@ -1571,6 +1714,11 @@ function rvy_compare_url($revision, $args = []) {
 	}
 
 	$use_visual = (isset($args['use_visual'])) ? $args['use_visual'] : rvy_use_visual_compare();
+	$comparison_id = $post_id ?? $revision_id;
+	$comparison_post = $comparison_id ? get_post($comparison_id) : null;
+	if ($comparison_post && !rvy_revision_has_public_preview($comparison_post)) {
+		$use_visual = false;
+	}
 
 	if ($use_visual) {
 		if (empty($post_id)) {
@@ -1586,13 +1734,28 @@ function rvy_compare_url($revision, $args = []) {
 		$url = admin_url('revision.php');
 		
 		if (!empty($post_id)) {
-			$url = add_query_arg('post', $post_id, $url);
+			$url = add_query_arg('post_id', $post_id, $url);
 		}
 
-		$url = add_query_arg('revision', $revision_id, $url);
+		$url = add_query_arg('revision', $revision_id ?: $revision_status, $url);
 	}
 
 	return $url;
+}
+
+function rvy_revision_has_public_preview($post) {
+	if (!$post) {
+		return false;
+	}
+	$post = get_post($post);
+	if (!$post) {
+		return false;
+	}
+	if ('revision' === $post->post_type) {
+		$post = get_post($post->post_parent);
+	}
+	$type = $post ? get_post_type_object($post->post_type) : null;
+	return $type && $type->public && is_post_type_viewable($type);
 }
 
 function rvy_preview_url($revision, $args = []) {
@@ -1600,19 +1763,13 @@ function rvy_preview_url($revision, $args = []) {
 		$revision = get_post($revision);
 	}
 
-	$defaults = ['post_type' => $revision->post_type];  // support preview url for past revisions, which are stored with post_type = 'revision'
-	foreach(array_keys($defaults) as $var) {
-		$$var = (!empty($args[$var])) ? $args[$var] : $defaults[$var]; 
+	if (!$revision || !rvy_revision_has_public_preview($revision)) {
+		return '';
 	}
 
-	if ('revision' == $post_type) {
+	$post_type = !empty($args['post_type']) ? $args['post_type'] : $revision->post_type;
+	if ('revision' === $post_type) {
 		$post_type = get_post_field('post_type', $revision->post_parent);
-	} else {
-		if ($post_type_obj = get_post_type_object($revision->post_type)) {
-			if (empty($post_type_obj->public) && !defined('FL_BUILDER_VERSION') && !apply_filters('revisionary_private_type_use_preview_url', false, $revision)) { // For non-public types, preview is not available so default to Compare Revisions screen
-				return apply_filters('revisionary_preview_url', rvy_admin_url("revision.php?revision=$revision->ID"), $revision, $args);
-			}
-		}
 	}
 	$post_type = sanitize_key($post_type);
 

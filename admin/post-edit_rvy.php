@@ -247,11 +247,10 @@ class RvyPostEdit {
             return;
         }
 
-        if ($type_obj = get_post_type_object($post->post_type)) {
-            if (empty($type_obj->public) && empty($type_obj->publicly_queryable)) {
-                return;
-            }
+        if (!rvy_revision_has_public_preview($post)) {
+            return;
         }
+        $type_obj = get_post_type_object($post->post_type);
 
         ?>
         <?php
