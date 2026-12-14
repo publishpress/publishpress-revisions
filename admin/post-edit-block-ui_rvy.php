@@ -98,7 +98,7 @@ class RVY_PostBlockEditUI {
         // This hook runs on existing post editor screens, not post-new.php.
         $is_new_post = false;
 
-        if ('post-new.php' == $pagenow) {
+        if ('post-new.php' === ($pagenow ?? '')) {
             return;
         }
         
