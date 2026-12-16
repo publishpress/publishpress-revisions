@@ -39,7 +39,7 @@ class PlannerContentBoard {
                         }
                     }
 
-                    if (version_compare('PUBLISHPRESS_VERSION', '4.6.1-beta', '<')) {
+                    if (version_compare(PUBLISHPRESS_VERSION, '4.6.1-beta', '<')) {
                         // Work around plugin API bug in Planner 4.6.0
                         global $pp_post_type_status_options;
                         $pp_post_type_status_options = [];
@@ -57,7 +57,7 @@ class PlannerContentBoard {
                     <script type="text/javascript">
                     /* <![CDATA[ */
                     jQuery(document).ready(function ($) {
-						<?php if (defined('PUBLISHPRESS_VERSION') && version_compare('PUBLISHPRESS_VERSION', '4.6.2-beta', '<')):?>
+						<?php if (defined('PUBLISHPRESS_VERSION') && version_compare(PUBLISHPRESS_VERSION, '4.6.2-beta', '<')):?>
 						$('div.pp-content-board-filters button.post_status').html('<?php esc_html_e('Revision Status', 'revisionary');?>').show();
 						<?php endif;?>
 
@@ -77,7 +77,7 @@ class PlannerContentBoard {
 
                     <style type="text/css">
 					<?php /* Hide on load to prevent caption flash from "Post Status" to "Revision Status" */
-					if (defined('PUBLISHPRESS_VERSION') && version_compare('PUBLISHPRESS_VERSION', '4.6.2-beta', '<')):?>
+					if (defined('PUBLISHPRESS_VERSION') && version_compare(PUBLISHPRESS_VERSION, '4.6.2-beta', '<')):?>
 					div.pp-content-board-filters button.post_status {
 						display: none;
 					}
