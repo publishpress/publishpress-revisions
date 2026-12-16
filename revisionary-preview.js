@@ -55,8 +55,21 @@ jQuery(document).ready( function($) {
 				var $menuActions = $previewMessage.find('a').not($compare).not($primaryActions);
 				var $menuCompare = $compare.clone().removeClass('rvy-preview-compare rvy-preview-link rvy_has_empty_spacing components-button is-secondary ppr-purple-button').addClass('rvy-preview-menu-item');
 				var $menu = $('<span class="rvy-preview-actions"></span>');
-				var $menuButton = $('<button type="button" class="rvy-preview-actions-toggle" aria-expanded="false" aria-label="More revision actions"></button>');
-				$menuButton.text($bar.attr('data-menu-label') || 'More revision actions').removeAttr('aria-label');
+				var menuLabel = $bar.attr('data-menu-label') || 'More revision actions';
+				var menuIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+				menuIcon.setAttribute('viewBox', '0 0 24 24');
+				menuIcon.setAttribute('aria-hidden', 'true');
+				menuIcon.setAttribute('focusable', 'false');
+				[5, 12, 19].forEach(function(y) {
+					var dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+					dot.setAttribute('cx', '12');
+					dot.setAttribute('cy', String(y));
+					dot.setAttribute('r', '1.75');
+					menuIcon.appendChild(dot);
+				});
+				var $menuButton = $('<button type="button" class="rvy-preview-actions-toggle" aria-expanded="false"></button>')
+					.attr('aria-label', menuLabel)
+					.append(menuIcon);
 				var $menuPanel = $('<span class="rvy-preview-actions-menu" hidden></span>');
 				var primarySlots = [];
 				var primaryClasses = [];
