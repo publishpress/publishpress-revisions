@@ -440,16 +440,15 @@ final class Visual_Post_Compare {
 		$script_dependencies = array( 'wp-api-fetch', 'wp-block-editor', 'wp-block-library', 'wp-block-serialization-default-parser', 'wp-blocks', 'wp-components', 'wp-element', 'wp-hooks', 'wp-i18n', 'wp-private-apis', 'wp-rich-text' );
 		$script_dependencies = apply_filters( 'visual_post_compare_script_dependencies', $script_dependencies );
 
-		if ( $current_post && ! has_blocks( self::strip_stray_empty_blocks( $current_post->post_content ) ) ) {
-			wp_enqueue_script(
-				'visual-post-compare-classic',
-				plugins_url( "visual-post-compare-classic{$suffix}.js", __FILE__ ),
-				array( 'wp-blocks', 'wp-i18n', 'wp-rich-text' ),
-				file_exists( $classic_path ) ? filemtime( $classic_path ) : '0.11.0',
-				true
-			);
-			$script_dependencies[] = 'visual-post-compare-classic';
-		}
+		// The revision slider can load Classic content even when the parent uses blocks.
+		wp_enqueue_script(
+			'visual-post-compare-classic',
+			plugins_url( "visual-post-compare-classic{$suffix}.js", __FILE__ ),
+			array( 'wp-blocks', 'wp-i18n', 'wp-rich-text' ),
+			file_exists( $classic_path ) ? filemtime( $classic_path ) : '0.11.0',
+			true
+		);
+		$script_dependencies[] = 'visual-post-compare-classic';
 
 		wp_enqueue_script(
 			'visual-post-compare-standalone',
