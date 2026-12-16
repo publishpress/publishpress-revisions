@@ -1303,15 +1303,31 @@ function rvy_can_view_workflow_revision($revision) {
     return !rvy_get_option('revisor_hide_others_revisions');
 }
 
-/** Reading a revision may use its existing edit permission; source posts keep normal read checks. */
+/** Require the source post password unless the user can edit the source post. */
+function rvy_revision_parent_password_allows_read($parent_id) {
+    $parent = $parent_id ? get_post($parent_id) : null;
+    return $parent && (empty($parent->post_password)
+        || current_user_can('edit_post', $parent->ID)
+        || !post_password_required($parent));
+}
+
+/** Require password access and check read permissions for source posts and revisions. */
 function rvy_can_read_post($post_id) {
-    if (current_user_can('read_post', $post_id)) { return true; }
     $post = get_post($post_id);
     if (!$post) { return false; }
+
     $workflow = rvy_in_revision_workflow($post);
-    $parent_id = wp_is_post_revision($post) ?: ($workflow ? rvy_post_id($post->ID) : 0);
-    return $parent_id && (int) $parent_id !== (int) $post->ID
-        && (!$workflow || rvy_can_view_workflow_revision($post))
+    $is_revision = 'revision' === $post->post_type || $workflow;
+    $parent_id = $is_revision ? rvy_post_id($post->ID) : 0;
+    $source_id = $is_revision ? $parent_id : $post->ID;
+    if (($is_revision && (int) $parent_id === (int) $post->ID)
+        || !rvy_revision_parent_password_allows_read($source_id)) {
+        return false;
+    }
+
+    if (current_user_can('read_post', $post_id)) { return true; }
+
+    return $parent_id && (!$workflow || rvy_can_view_workflow_revision($post))
         && current_user_can('edit_post', $post_id)
         && current_user_can('read_post', $parent_id);
 }
@@ -1319,7 +1335,15 @@ function rvy_can_read_post($post_id) {
 function rvy_can_read_revision_and_parent($revision_id) {
     $revision = get_post($revision_id);
     if (!$revision) return false;
-    $parent_id = wp_is_post_revision($revision) ?: (rvy_in_revision_workflow($revision) ? rvy_post_id($revision->ID) : $revision->ID);
+    $is_revision = 'revision' === $revision->post_type || rvy_in_revision_workflow($revision);
+    $parent_id = $is_revision ? rvy_post_id($revision->ID) : $revision->ID;
+
+    // A preview token can grant read access, but cannot substitute for the parent password.
+    if ($is_revision && (!rvy_revision_parent_password_allows_read($parent_id)
+        || (int) $parent_id === (int) $revision->ID)) {
+        return false;
+    }
+
     $can_read = $parent_id && rvy_can_view_workflow_revision($revision)
         && rvy_can_read_post($revision->ID)
         && rvy_can_read_post($parent_id);
