@@ -448,6 +448,7 @@ final class Visual_Post_Compare {
 			file_exists( $classic_path ) ? filemtime( $classic_path ) : '0.11.0',
 			true
 		);
+		wp_set_script_translations('visual-post-compare-classic', 'revisionary', plugin_dir_path(REVISIONARY_FILE) . 'languages');
 		$script_dependencies[] = 'visual-post-compare-classic';
 
 		wp_enqueue_script(
@@ -541,6 +542,8 @@ final class Visual_Post_Compare {
 			file_exists( $script_path ) ? filemtime( $script_path ) : '0.11.0',
 			true
 		);
+
+		wp_set_script_translations('rvy-visual-compare', 'revisionary', plugin_dir_path(REVISIONARY_FILE) . 'languages');
 
 		wp_add_inline_script(
 			'rvy-visual-compare',

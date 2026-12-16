@@ -2,34 +2,31 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: PublishPress Revisions Free 3.8.0-rc4\n"
+"Project-Id-Version: PublishPress Revisions Free 4.3.7\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-29T04:26:37+00:00\n"
+"POT-Creation-Date: 2026-12-10T22:37:56+00:00\n"
 "PO-Revision-Date: 2026-12-10 22:40+0000\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: revisionary\n"
-"&& (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
-"&& (n % 100 < 10 || n % 100 >= 20) ? 1: 2);\n"
 "Language: pl_PL\n"
-"(n%100<10 || n%100>=20) ? 1: 2);\n"
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
 
-#: revisionary.php:5
+#: revisionary.php:3
 #. Plugin Name of the plugin
 msgid "PublishPress Revisions Free"
 msgstr "PublishPress Revisions Free"
 
-#: revisionary.php:7
+#: revisionary.php:4
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/revisionary/"
 msgstr "https://publishpress.com/revisionary/"
 
-#: revisionary.php:9
+#: revisionary.php:5
 #. Description of the plugin
 msgid ""
 "Maintain published content with teamwork and precision using the Revisions "
@@ -38,13 +35,13 @@ msgstr ""
 "Zarządzaj opublikowaną treścią z zespołem i precyzją, korzystając z modelu "
 "Revisions do przesyłania, zatwierdzania i planowania zmian."
 
-#: revisionary.php:11
+#: revisionary.php:6
 #: includes/Mcp/bootstrap.php:16
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: revisionary.php:13
+#: revisionary.php:7
 #. Author URI of the plugin
 msgid "https://publishpress.com"
 msgstr "https://publishpress.com"
@@ -100,15 +97,15 @@ msgstr "Dziennik harmonogramu"
 #: admin/action-scheduler_rvy.php:212
 #: admin/admin-posts_rvy.php:297
 #: admin/class-list-table-archive.php:477
-#: admin/post-edit-block-ui_rvy.php:174
+#: admin/post-edit-block-ui_rvy.php:175
 #: admin/post-edit_rvy.php:136
 #: rvy_init-functions.php:489
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3204
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3205
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3464
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3466
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3225
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3226
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3485
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3487
 msgid "Revision"
 msgstr "Rewizja"
 
@@ -125,7 +122,8 @@ msgstr "Podgląd"
 
 #: admin/action-scheduler_rvy.php:214
 #: admin/action-scheduler_rvy.php:436
-#: admin/action-scheduler_rvy.php:495, fuzzy
+#: admin/action-scheduler_rvy.php:495
+#, fuzzy
 msgid "Hook"
 msgstr "Hook"
 
@@ -167,21 +165,10 @@ msgstr "Zobacz podgląd"
 msgid ""
 "Note: %1$d Revision is scheduled for future publication with legacy "
 "triggering."
-msgid_plural ""
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-"Note: %1$d Revisions are scheduled for future publication with legacy "
-"triggering."
-msgstr[0] ""
-"Uwaga: %1$d rewizja jest zaplanowana do opublikowania w przyszłości z "
-"użyciem starszego mechanizmu wyzwalania."
-msgstr[1] ""
-"Uwaga: %1$d rewizje są zaplanowane do opublikowania w przyszłości z użyciem "
-"starszego mechanizmu wyzwalania."
-msgstr[2] ""
-"Uwaga: %1$d rewizji jest zaplanowanych do opublikowania w przyszłości z "
-"użyciem starszego mechanizmu wyzwalania."
+msgid_plural "Note: %1$d Revisions are scheduled for future publication with legacy triggering."
+msgstr[0] "Uwaga: %1$d rewizja jest zaplanowana do opublikowania w przyszłości z użyciem starszego mechanizmu wyzwalania."
+msgstr[1] "Uwaga: %1$d rewizje są zaplanowane do opublikowania w przyszłości z użyciem starszego mechanizmu wyzwalania."
+msgstr[2] "Uwaga: %1$d rewizji jest zaplanowanych do opublikowania w przyszłości z użyciem starszego mechanizmu wyzwalania."
 
 #: admin/action-scheduler_rvy.php:322
 msgid "Migrate it to Action Scheduler for better reliability"
@@ -216,7 +203,8 @@ msgstr "Zaplanowane"
 msgid "Scheduler"
 msgstr "Harmonogram"
 
-#: admin/action-scheduler_rvy.php:429, fuzzy
+#: admin/action-scheduler_rvy.php:429
+#, fuzzy
 msgid "WP-Cron"
 msgstr "WP-Cron"
 
@@ -343,7 +331,7 @@ msgstr "Nowe rewizje"
 msgid "Duplicate"
 msgstr "Duplikat"
 
-#: admin/admin-posts_rvy.php:367
+#: admin/admin-posts_rvy.php:364
 #: admin/class-list-table_rvy.php:1065
 #: admin/class-list-table_rvy.php:2338
 #: admin/edit-revision-classic-ui_rvy.php:215
@@ -557,7 +545,7 @@ msgstr "Wyniki wyszukiwania dla \"%s\""
 #: admin/class-list-table-archive.php:437
 #: admin/class-list-table_rvy.php:1836
 #: admin/class-list-table_rvy.php:2364
-#: admin/post-edit-block-ui_rvy.php:128
+#: admin/post-edit-block-ui_rvy.php:129
 #: admin/post-edit_rvy.php:123
 #: admin/post-edit_rvy.php:129
 #: admin/RevisionEditSubmitMetabox.php:64
@@ -841,7 +829,8 @@ msgstr "Przykro mi, nie masz uprawnień do usunięcia tego elementu."
 
 #: admin/class-list-table_rvy.php:800
 #: admin/options.php:91
-#: admin/post-editor-workflow-ui_rvy.php:36, fuzzy
+#: admin/post-editor-workflow-ui_rvy.php:36
+#, fuzzy
 msgid "Status"
 msgstr "Status"
 
@@ -996,7 +985,7 @@ msgstr "Anuluj harmonogram"
 #: admin/class-list-table_rvy.php:1836
 #: admin/class-list-table_rvy.php:2360
 #: admin/class-list-table_rvy.php:2364
-#: admin/post-edit-block-ui_rvy.php:128
+#: admin/post-edit-block-ui_rvy.php:129
 #: admin/post-edit_rvy.php:129
 #: admin/RevisionEditSubmitMetabox.php:64
 #. translators: %s: post title
@@ -1199,8 +1188,8 @@ msgstr "Tytuł"
 #: admin/history_rvy.php:580
 #: admin/options.php:90
 #: admin/restrict-editor-features.php:108
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3386
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3407
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3384
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3405
 msgid "Content"
 msgstr "Treść"
 
@@ -1255,8 +1244,8 @@ msgid "Beaver Builder Settings"
 msgstr "Ustawienia Beaver Builder"
 
 #: admin/history_rvy.php:1079
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3443
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3464
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3444
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3465
 msgid "No changes detected."
 msgstr "Nie wykryto zmian."
 
@@ -1318,12 +1307,13 @@ msgstr "Data"
 msgid "Parent"
 msgstr "Rodzic"
 
-#: admin/options.php:92, fuzzy
+#: admin/options.php:92
+#, fuzzy
 msgid "Slug"
 msgstr "Slug"
 
 #: admin/options.php:93
-#: admin/post-edit-block-ui_rvy.php:225
+#: admin/post-edit-block-ui_rvy.php:226
 #: admin/post-edit_rvy.php:382
 #: admin/restrict-editor-features.php:149
 #: admin/revision-ui_rvy.php:392
@@ -1877,7 +1867,8 @@ msgstr ""
 "PRO: Revisions Pro jest wymagany dla tego typu posta (otwiera w nowej "
 "karcie)"
 
-#: admin/options.php:816, fuzzy
+#: admin/options.php:816
+#, fuzzy
 msgid "PRO"
 msgstr "PRO"
 
@@ -2548,7 +2539,8 @@ msgstr ""
 "Użytkownicy odpowiadający konfiguracji Planner > Powiadomienia otrzymują "
 "powiadomienia o rewizjach tylko wtedy, gdy mogą edytować opublikowany wpis."
 
-#: admin/options.php:2032, fuzzy
+#: admin/options.php:2032
+#, fuzzy
 msgid "Legacy Email Notifications:"
 msgstr "Legacy Email Notifications:"
 
@@ -2912,7 +2904,8 @@ msgstr "Bloki"
 msgid "Cache"
 msgstr "Bufor"
 
-#: admin/options.php:2728, fuzzy
+#: admin/options.php:2728
+#, fuzzy
 msgid "E-Commerce"
 msgstr "E-Commerce"
 
@@ -2931,12 +2924,14 @@ msgid "Multilingual"
 msgstr "Wielojęzyczny"
 
 #: admin/options.php:2742
-#: admin/options.php:3013, fuzzy
+#: admin/options.php:3013
+#, fuzzy
 msgid "SEO"
 msgstr "SEO"
 
 #: admin/options.php:2745
-#: admin/options.php:3016, fuzzy
+#: admin/options.php:3016
+#, fuzzy
 msgid "Workflow"
 msgstr "Workflow"
 
@@ -2969,7 +2964,8 @@ msgstr ""
 "Wszystkie ustawienia w tym formularzu (w tym te na niezaznaczonych kartach) "
 "zostaną zresetowane do DOMYŚLNYCH. Czy jesteś pewny?"
 
-#: admin/options.php:3009, fuzzy
+#: admin/options.php:3009
+#, fuzzy
 msgid "Commerce"
 msgstr "Commerce"
 
@@ -2985,7 +2981,8 @@ msgstr "Wielojęzyczny"
 msgid "Slider"
 msgstr "Suwak"
 
-#: admin/options.php:3031, fuzzy
+#: admin/options.php:3031
+#, fuzzy
 msgid "Pro"
 msgstr "Pro"
 
@@ -3052,16 +3049,16 @@ msgstr "Wtyczka obsługiwana"
 msgid "Color setting"
 msgstr "Ustawienie koloru"
 
-#: admin/post-edit-block-ui_rvy.php:173
+#: admin/post-edit-block-ui_rvy.php:174
 msgid "Now"
 msgstr "Teraz"
 
-#: admin/post-edit-block-ui_rvy.php:251
+#: admin/post-edit-block-ui_rvy.php:252
 #: admin/post-edit_rvy.php:407
 msgid "Author saved."
 msgstr "Autor zapisany."
 
-#: admin/post-edit-block-ui_rvy.php:256
+#: admin/post-edit-block-ui_rvy.php:257
 #: admin/post-edit_rvy.php:412
 msgid "The author could not be saved."
 msgstr "Nie można zapisać autora."
@@ -3112,7 +3109,7 @@ msgid "%s%s Revision Edit"
 msgid_plural "%s%s Revision Edits"
 msgstr[0] "%s%s Edytuj rewizję"
 msgstr[1] "%s%s Edycje rewizji"
-msgstr[2] ""
+msgstr[2] "%s%s edycji rewizji"
 
 #: admin/post-editor-workflow-ui_rvy.php:109
 msgid "Revision Submission Error"
@@ -3222,7 +3219,8 @@ msgstr "Wyświetl zapisaną rewizję"
 msgid "Status & visibility"
 msgstr "Status & widoczność"
 
-#: admin/restrict-editor-features.php:126, fuzzy
+#: admin/restrict-editor-features.php:126
+#, fuzzy
 msgid "Permalink"
 msgstr "Permalink"
 
@@ -3333,7 +3331,7 @@ msgid "%s revision permanently deleted."
 msgid_plural "%s revisions permanently deleted."
 msgstr[0] "%s rewizja została trwale usunięta."
 msgstr[1] "%s rewizje zostały trwale usunięte."
-msgstr[2] ""
+msgstr[2] "%s rewizji trwale usuniętych."
 
 #: admin/revision-archive_rvy.php:76
 #: admin/revision-queue_rvy.php:215
@@ -3410,7 +3408,7 @@ msgid "%s revision submitted."
 msgid_plural "%s revisions submitted."
 msgstr[0] "%s rewizja przesłana."
 msgstr[1] "%s rewizje przesłane."
-msgstr[2] ""
+msgstr[2] "%s rewizji przesłanych."
 
 #: admin/revision-queue_rvy.php:92
 #, php-format
@@ -3418,7 +3416,7 @@ msgid "%s revision declined."
 msgid_plural "%s revisions declined."
 msgstr[0] "%s rewizja odrzucona."
 msgstr[1] "%s rewizje odrzucone."
-msgstr[2] ""
+msgstr[2] "%s rewizji odrzuconych."
 
 #: admin/revision-queue_rvy.php:93
 #, php-format
@@ -3426,7 +3424,7 @@ msgid "%s revision approved."
 msgid_plural "%s revisions approved."
 msgstr[0] "%s rewizja zatwierdzona."
 msgstr[1] "%s rewizje zatwierdzone."
-msgstr[2] ""
+msgstr[2] "%s rewizji zatwierdzonych."
 
 #: admin/revision-queue_rvy.php:94
 #, php-format
@@ -3434,7 +3432,7 @@ msgid "%s revision unscheduled."
 msgid_plural "%s revisions unscheduled."
 msgstr[0] "%s rewizja została usunięta z harmonogramu."
 msgstr[1] "%s rewizje zostały usunięte z harmonogramu."
-msgstr[2] ""
+msgstr[2] "%s rewizji usuniętych z harmonogramu."
 
 #: admin/revision-queue_rvy.php:95
 #, php-format
@@ -3442,7 +3440,7 @@ msgid "%s revision published."
 msgid_plural "%s revisions published."
 msgstr[0] "%s rewizja opublikowana."
 msgstr[1] "%s rewizje opublikowane."
-msgstr[2] ""
+msgstr[2] "%s rewizji opublikowanych."
 
 #: admin/revision-queue_rvy.php:165
 #, php-format
@@ -3573,7 +3571,8 @@ msgstr "Przenieś do kosza"
 msgid "Preview revision in progress"
 msgstr "Podgląd rewizji w toku"
 
-#: admin/RevisionEditSubmitMetabox.php:149, fuzzy
+#: admin/RevisionEditSubmitMetabox.php:149
+#, fuzzy
 msgid "Status:"
 msgstr "Status:"
 
@@ -3775,11 +3774,13 @@ msgstr "Wyczyść pamięć podręczną przy publikacji rewizji"
 msgid "Support immediate and scheduled publication"
 msgstr "Wsparcie dla natychmiastowej i zaplanowanej publikacji"
 
-#: classes/PublishPress/IntegrationCards.php:367, fuzzy
+#: classes/PublishPress/IntegrationCards.php:367
+#, fuzzy
 msgid "Avada Builder"
 msgstr "Avada Builder"
 
-#: classes/PublishPress/IntegrationCards.php:368, fuzzy
+#: classes/PublishPress/IntegrationCards.php:368
+#, fuzzy
 msgid "WPBakery Page Builder"
 msgstr "WPBakery Page Builder"
 
@@ -3811,19 +3812,23 @@ msgstr "Porównaj wizualnie zmiany"
 msgid "Revision preview with builder styling"
 msgstr "Podgląd rewizji z stylizacją buildera"
 
-#: classes/PublishPress/IntegrationCards.php:369, fuzzy
+#: classes/PublishPress/IntegrationCards.php:369
+#, fuzzy
 msgid "SiteOrigin Page Builder"
 msgstr "SiteOrigin Page Builder"
 
-#: classes/PublishPress/IntegrationCards.php:370, fuzzy
+#: classes/PublishPress/IntegrationCards.php:370
+#, fuzzy
 msgid "SeedProd"
 msgstr "SeedProd"
 
-#: classes/PublishPress/IntegrationCards.php:371, fuzzy
+#: classes/PublishPress/IntegrationCards.php:371
+#, fuzzy
 msgid "Breakdance"
 msgstr "Breakdance"
 
-#: classes/PublishPress/IntegrationCards.php:372, fuzzy
+#: classes/PublishPress/IntegrationCards.php:372
+#, fuzzy
 msgid "Bricks"
 msgstr "Bricks"
 
@@ -3835,31 +3840,38 @@ msgstr "Prześlij rewizje do bloków"
 msgid "Revision preview with block styling"
 msgstr "Podgląd rewizji z stylizacją bloków"
 
-#: classes/PublishPress/IntegrationCards.php:385, fuzzy
+#: classes/PublishPress/IntegrationCards.php:385
+#, fuzzy
 msgid "Kadence Blocks"
 msgstr "Kadence Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:386, fuzzy
+#: classes/PublishPress/IntegrationCards.php:386
+#, fuzzy
 msgid "Spectra Legacy"
 msgstr "Spectra Legacy"
 
-#: classes/PublishPress/IntegrationCards.php:387, fuzzy
+#: classes/PublishPress/IntegrationCards.php:387
+#, fuzzy
 msgid "Otter Blocks"
 msgstr "Otter Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:388, fuzzy
+#: classes/PublishPress/IntegrationCards.php:388
+#, fuzzy
 msgid "Essential Blocks"
 msgstr "Essential Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:389, fuzzy
+#: classes/PublishPress/IntegrationCards.php:389
+#, fuzzy
 msgid "Stackable"
 msgstr "Stackable"
 
-#: classes/PublishPress/IntegrationCards.php:390, fuzzy
+#: classes/PublishPress/IntegrationCards.php:390
+#, fuzzy
 msgid "Ultimate Blocks"
 msgstr "Ultimate Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:391, fuzzy
+#: classes/PublishPress/IntegrationCards.php:391
+#, fuzzy
 msgid "PublishPress Blocks"
 msgstr "PublishPress Blocks"
 
@@ -3868,35 +3880,43 @@ msgstr "PublishPress Blocks"
 msgid "Integration with %s."
 msgstr "Integracja z %s."
 
-#: classes/PublishPress/IntegrationCards.php:432, fuzzy
+#: classes/PublishPress/IntegrationCards.php:432
+#, fuzzy
 msgid "LiteSpeed Cache"
 msgstr "LiteSpeed Cache"
 
-#: classes/PublishPress/IntegrationCards.php:433, fuzzy
+#: classes/PublishPress/IntegrationCards.php:433
+#, fuzzy
 msgid "WP Fastest Cache"
 msgstr "WP Fastest Cache"
 
-#: classes/PublishPress/IntegrationCards.php:434, fuzzy
+#: classes/PublishPress/IntegrationCards.php:434
+#, fuzzy
 msgid "WP Super Cache"
 msgstr "WP Super Cache"
 
-#: classes/PublishPress/IntegrationCards.php:435, fuzzy
+#: classes/PublishPress/IntegrationCards.php:435
+#, fuzzy
 msgid "WP-Optimize"
 msgstr "WP-Optimize"
 
-#: classes/PublishPress/IntegrationCards.php:436, fuzzy
+#: classes/PublishPress/IntegrationCards.php:436
+#, fuzzy
 msgid "W3 Total Cache"
 msgstr "W3 Total Cache"
 
-#: classes/PublishPress/IntegrationCards.php:437, fuzzy
+#: classes/PublishPress/IntegrationCards.php:437
+#, fuzzy
 msgid "Breeze"
 msgstr "Breeze"
 
-#: classes/PublishPress/IntegrationCards.php:438, fuzzy
+#: classes/PublishPress/IntegrationCards.php:438
+#, fuzzy
 msgid "SpeedyCache"
 msgstr "SpeedyCache"
 
-#: classes/PublishPress/IntegrationCards.php:463, fuzzy
+#: classes/PublishPress/IntegrationCards.php:463
+#, fuzzy
 msgid "PublishPress Cart"
 msgstr "PublishPress Cart"
 
@@ -3911,7 +3931,8 @@ msgid "Product revisions"
 msgstr "Rewizje produktów"
 
 #: classes/PublishPress/Revisionary.php:109
-#: includes/CoreAdmin.php:203, fuzzy
+#: includes/CoreAdmin.php:203
+#, fuzzy
 msgid "Advanced Custom Fields"
 msgstr "Advanced Custom Fields"
 
@@ -3919,7 +3940,8 @@ msgstr "Advanced Custom Fields"
 msgid "Compatibility with ACF custom fields."
 msgstr "Zgodność z polami niestandardowymi ACF."
 
-#: classes/PublishPress/Revisionary.php:124, fuzzy
+#: classes/PublishPress/Revisionary.php:124
+#, fuzzy
 msgid "ACF Extended"
 msgstr "ACF Extended"
 
@@ -3936,7 +3958,8 @@ msgid "Correct field display on Compare screen"
 msgstr "Poprawne wyświetlanie pól na ekranie Porównaj"
 
 #: classes/PublishPress/Revisionary.php:138
-#: includes/CoreAdmin.php:202, fuzzy
+#: includes/CoreAdmin.php:202
+#, fuzzy
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
@@ -3944,7 +3967,8 @@ msgstr "Beaver Builder"
 msgid "Integration with Beaver Builder's front end editor."
 msgstr "Integracja z edytorem front-end Beaver Builder'a."
 
-#: classes/PublishPress/Revisionary.php:154, fuzzy
+#: classes/PublishPress/Revisionary.php:154
+#, fuzzy
 msgid "Divi"
 msgstr "Divi"
 
@@ -3953,7 +3977,8 @@ msgid "Integration with Divi Builder and Divi Theme."
 msgstr "Integracja z Divi Builder i motywem Divi."
 
 #: classes/PublishPress/Revisionary.php:170
-#: includes/CoreAdmin.php:200, fuzzy
+#: includes/CoreAdmin.php:200
+#, fuzzy
 msgid "Elementor"
 msgstr "Elementor"
 
@@ -3961,7 +3986,8 @@ msgstr "Elementor"
 msgid "Integration with Elementor's front end editor."
 msgstr "Integracja z edytorem front-end Elementor'a."
 
-#: classes/PublishPress/Revisionary.php:186, fuzzy
+#: classes/PublishPress/Revisionary.php:186
+#, fuzzy
 msgid "Nitro Pack"
 msgstr "Nitro Pack"
 
@@ -3970,7 +3996,8 @@ msgid "Compatibility with Nitro Pack cache."
 msgstr "Zgodność z pamięcią podręczną Nitro Pack."
 
 #: classes/PublishPress/Revisionary.php:200
-#: includes/CoreAdmin.php:204, fuzzy
+#: includes/CoreAdmin.php:204
+#, fuzzy
 msgid "Pods"
 msgstr "Pods"
 
@@ -3978,7 +4005,8 @@ msgstr "Pods"
 msgid "Compatibility with Pods custom fields."
 msgstr "Zgodność z polami niestandardowymi Pods."
 
-#: classes/PublishPress/Revisionary.php:215, fuzzy
+#: classes/PublishPress/Revisionary.php:215
+#, fuzzy
 msgid "Polylang"
 msgstr "Polylang"
 
@@ -3994,7 +4022,8 @@ msgstr "Rewizje przenoszą dane Polylang"
 msgid "Translation retained on Revision approval"
 msgstr "Tłumaczenie zachowane po zatwierdzeniu rewizji"
 
-#: classes/PublishPress/Revisionary.php:229, fuzzy
+#: classes/PublishPress/Revisionary.php:229
+#, fuzzy
 msgid "PublishPress Planner"
 msgstr "PublishPress Planner"
 
@@ -4020,7 +4049,8 @@ msgid "Compatible with Product Variations"
 msgstr "Zgodność z wariantami produktów"
 
 #: classes/PublishPress/Revisionary.php:258
-#: includes/CoreAdmin.php:206, fuzzy
+#: includes/CoreAdmin.php:206
+#, fuzzy
 msgid "WPML"
 msgstr "WPML"
 
@@ -4036,11 +4066,13 @@ msgstr "Rewizje specyficzne dla języka"
 msgid "Translation Management integration"
 msgstr "Integracja zarządzania tłumaczeniami"
 
-#: classes/PublishPress/Revisionary.php:272, fuzzy
+#: classes/PublishPress/Revisionary.php:272
+#, fuzzy
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: classes/PublishPress/Revisionary.php:273, fuzzy
+#: classes/PublishPress/Revisionary.php:273
+#, fuzzy
 msgid "."
 msgstr "."
 
@@ -4230,7 +4262,7 @@ msgstr "Użyj kontrolek przepływu pracy rewizji, aby zmienić status rewizji."
 msgid "You are not allowed to publish this post type."
 msgstr "Nie masz pozwolenia na publikację tego typu posta."
 
-#: functions.php:1509
+#: functions.php:1453
 #: rvy_init-functions.php:492
 msgid "Post Author"
 msgstr "Autor postu"
@@ -4252,7 +4284,8 @@ msgstr ""
 "Ulepsz do PublishPress Revisions Pro, aby zintegrować kluczowe funkcje tych "
 "wtyczek:"
 
-#: includes/CoreAdmin.php:201, fuzzy
+#: includes/CoreAdmin.php:201
+#, fuzzy
 msgid "Divi Builder"
 msgstr "Divi Builder"
 
@@ -4652,8 +4685,8 @@ msgid "The target post content has been replaced with the approved content."
 msgstr "Treść docelowego posta została zastąpiona zatwierdzoną treścią."
 
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:224
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3480
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3501
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3482
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3503
 msgid "Classic compare screen"
 msgstr "Klasyczny ekran porównania"
 
@@ -4729,8 +4762,8 @@ msgstr "Rewizja została zatwierdzona i zaplanowana do publikacji."
 #: includes/visual-post-compare/visual-post-compare.php:482
 #: visual-compare_rvy.php:13
 #: visual-compare_rvy.php:14
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3613
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3634
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3615
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3636
 msgid "Compare Revisions"
 msgstr "Porównaj wersje"
 
@@ -4739,8 +4772,8 @@ msgid "You are not allowed to view this comparison."
 msgstr "Nie masz uprawnień do przeglądania tego porównania."
 
 #: includes/visual-post-compare/visual-post-compare.php:483
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3539
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3560
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3541
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3562
 msgid "Loading comparison…"
 msgstr "Ładowanie porównania…"
 
@@ -4753,7 +4786,7 @@ msgstr "%1$s zapytań w %2$s sekund. Użyto %3$s MB."
 msgid "Could not insert post into the database"
 msgstr "Nie można wstawić posta do bazy danych"
 
-#: revision-creation_rvy.php:516
+#: revision-creation_rvy.php:545
 msgid "Could not insert revision into the database"
 msgstr "Nie można wstawić rewizji do bazy danych"
 
@@ -4867,7 +4900,7 @@ msgid "Working Copies <span class=\"count\">(%d)</span>"
 msgid_plural "Working Copies <span class=\"count\">(%d)</span>"
 msgstr[0] "Kopie robocze <span class=\"count\">(%d)</span>"
 msgstr[1] "Kopie robocze <span class=\"count\">(%d)</span>"
-msgstr[2] ""
+msgstr[2] "Kopie robocze <span class=\"count\">(%d)</span>"
 
 #: rvy_init-functions.php:299
 #: rvy_init-functions.php:311
@@ -5036,7 +5069,7 @@ msgid "%sMy Copies & Changes%s(%s)"
 msgid_plural "%sMy Copies & Changes%s(%s)"
 msgstr[0] "%sMoje kopie & zmiany%s(%s)"
 msgstr[1] "%sMoje kopie & zmiany%s(%s)"
-msgstr[2] ""
+msgstr[2] "%sMoje kopie & zmiany%s(%s)"
 
 #: rvy_init-functions.php:485
 #, php-format
@@ -5044,7 +5077,7 @@ msgid "%sMy Revisions%s(%s)"
 msgid_plural "%sMy Revisions%s(%s)"
 msgstr[0] "%sMoje rewizje%s(%s)"
 msgstr[1] "%sMoje rewizje%s(%s)"
-msgstr[2] ""
+msgstr[2] "%sMoje rewizje%s(%s)"
 
 #: rvy_init-functions.php:487
 #, php-format
@@ -5052,7 +5085,7 @@ msgid "%sRevisions to My Posts%s(%s)</span>"
 msgid_plural "%sRevisions to My Posts%s(%s)"
 msgstr[0] "%sRewizje moich postów%s(%s)</span>"
 msgstr[1] "%sRewizje moich postów%s(%s)"
-msgstr[2] ""
+msgstr[2] "%sRewizje moich postów%s(%s)"
 
 #: rvy_init-functions.php:493
 msgid "Published Post"
@@ -5482,7 +5515,8 @@ msgid "text"
 msgstr "tekst"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1286
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1286, fuzzy
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1286
+#, fuzzy
 msgid "format"
 msgstr "format"
 
@@ -5496,7 +5530,8 @@ msgid "change"
 msgstr "zmień"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1287
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1287, fuzzy
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1287
+#, fuzzy
 msgid "link"
 msgstr "link"
 
@@ -5759,14 +5794,16 @@ msgid "Image"
 msgstr "Obraz"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2602
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2623, fuzzy
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2623
+#, fuzzy
 msgid "Link"
 msgstr "Link"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2618
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3470
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3472
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2639
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3491, fuzzy
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3493
+#, fuzzy
 msgid "Info"
 msgstr "Info"
 
@@ -5885,76 +5922,76 @@ msgstr "Zmiany w polach niestandardowych"
 msgid "%s: %d"
 msgstr "%s: %d"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3382
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3403
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3380
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3401
 msgid "Preview content"
 msgstr "Podgląd treści"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3387
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3408
 msgid "Field Changes"
 msgstr "Zmiany w polu"
 
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3391
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3393
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3395
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3412
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3414
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3416
 msgid "Show sidebar"
 msgstr "Pokaż pasek boczny"
 
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3391
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3393
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3395
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3412
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3414
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3416
 msgid "Collapse sidebar"
 msgstr "Zwiń pasek boczny"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3402
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3423
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3400
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3421
 msgid "Comparison preview"
 msgstr "Podgląd porównania"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3430
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3451
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3431
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3452
 msgid "This title was changed"
 msgstr "Ten tytuł został zmieniony"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3430
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3451
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3431
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3452
 msgid "Change Title"
 msgstr "Zmień tytuł"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3458
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3479
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3460
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3481
 msgid "Sidebar view"
 msgstr "Widok paska bocznego"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3470
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3491
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3472
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3493
 msgid "Block"
 msgstr "Blok"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3534
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3555
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3536
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3557
 msgid "Unable to load this comparison."
 msgstr "Nie można załadować tego porównania."
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3562
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3583
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3564
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3585
 msgid "Unable to reload this comparison."
 msgstr "Nie można ponownie załadować tego porównania."
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3602
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3623
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3604
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3625
 msgid "Unable to approve this comparison."
 msgstr "Nie można zatwierdzić tego porównania."
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3629
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3650
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3631
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3652
 msgid "Compare to current post"
 msgstr "Porównaj z bieżącym postem"
 
@@ -6009,7 +6046,8 @@ msgctxt "verb"
 msgid "Preview"
 msgstr "Podgląd"
 
-#: admin/history_rvy.php:1356, fuzzy
+#: admin/history_rvy.php:1356
+#, fuzzy
 msgctxt "revision date short format"
 msgid "j M @ H:i"
 msgstr "j M @ H:i"
