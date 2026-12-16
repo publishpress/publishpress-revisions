@@ -1828,6 +1828,15 @@ function rvy_preview_url($revision, $args = []) {
 		}
 	}
 
+	// A CPT permalink filter may leave a custom rewrite tag unresolved.
+	// Fall back to a usable ID URL rather than emitting a broken pretty link.
+	if (!in_array($post_type, ['post', 'page', 'attachment'], true)
+		&& preg_match('/%(?:25[A-Za-z_][A-Za-z0-9_-]*%25|(?![0-9A-Fa-f]{2}%)[A-Za-z_][A-Za-z0-9_-]*%)/', (string) wp_parse_url($preview_url, PHP_URL_PATH))) {
+		$preview_url = add_query_arg($preview_arg, true, home_url('/'));
+		$id_arg = 'p';
+		unset($home_id_arg);
+	}
+
 	if (strpos($preview_url, "{$id_arg}=")) {
 		$preview_url = remove_query_arg($id_arg, $preview_url);
 	}
