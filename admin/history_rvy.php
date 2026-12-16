@@ -457,8 +457,8 @@ class RevisionaryHistory
             return;
         }
 
-        if ( ! current_user_can( 'read_post', $post->ID ) ) {
-            return;
+        if (!current_user_can('read_post', $post->ID) || !rvy_can_read_post($post->ID)) {
+            wp_send_json_error();
         }
 
         $revision_id = (isset($_REQUEST['revision'])) ? absint($_REQUEST['revision']) : '';     //phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -528,6 +528,11 @@ class RevisionaryHistory
                 }
             }
         } else {
+            // Match core's authorization for native revision history.
+            if (!current_user_can('edit_post', $post->ID)) {
+                wp_send_json_error();
+            }
+
             // Really just pre-loading the cache here.
             $revisions = wp_get_post_revisions( $post->ID, array( 'check_enabled' => false ) );
             if ( ! $revisions ) {
