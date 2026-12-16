@@ -2,31 +2,31 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: PublishPress Revisions Free 3.8.0-rc4\n"
+"Project-Id-Version: PublishPress Revisions Free 4.3.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-19T17:53:04+00:00\n"
+"POT-Creation-Date: 2026-12-10T22:37:56+00:00\n"
 "PO-Revision-Date: 2026-12-10 22:40+0000\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: revisionary\n"
 "Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: revisionary.php:5
+#: revisionary.php:3
 #. Plugin Name of the plugin
 msgid "PublishPress Revisions Free"
 msgstr "PublishPress Revisions Free"
 
-#: revisionary.php:7
+#: revisionary.php:4
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/revisionary/"
 msgstr "https://publishpress.com/revisionary/"
 
-#: revisionary.php:9
+#: revisionary.php:5
 #. Description of the plugin
 msgid ""
 "Maintain published content with teamwork and precision using the Revisions "
@@ -35,13 +35,13 @@ msgstr ""
 "Duy trì nội dung đã xuất bản với sự hợp tác và chính xác bằng cách sử dụng "
 "mô hình Revisions để gửi, phê duyệt và lên lịch thay đổi."
 
-#: revisionary.php:11
+#: revisionary.php:6
 #: includes/Mcp/bootstrap.php:16
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: revisionary.php:13
+#: revisionary.php:7
 #. Author URI of the plugin
 msgid "https://publishpress.com"
 msgstr "https://publishpress.com"
@@ -95,15 +95,15 @@ msgstr "Nhật ký Lịch trình"
 #: admin/action-scheduler_rvy.php:212
 #: admin/admin-posts_rvy.php:297
 #: admin/class-list-table-archive.php:477
-#: admin/post-edit-block-ui_rvy.php:174
+#: admin/post-edit-block-ui_rvy.php:175
 #: admin/post-edit_rvy.php:136
 #: rvy_init-functions.php:489
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3204
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3205
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3464
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3466
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3225
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3226
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3485
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3487
 msgid "Revision"
 msgstr "Lịch sử"
 
@@ -162,13 +162,8 @@ msgstr "Xem trước"
 msgid ""
 "Note: %1$d Revision is scheduled for future publication with legacy "
 "triggering."
-msgid_plural ""
-msgstr[0] ""
-"Note: %1$d Revisions are scheduled for future publication with legacy "
-"triggering."
-msgstr[0] ""
-"Note: %1$d Revisions are scheduled for future publication with legacy "
-"triggering."
+msgid_plural "Note: %1$d Revisions are scheduled for future publication with legacy triggering."
+msgstr[0] "Lưu ý: %1$d bản sửa đổi được lên lịch xuất bản trong tương lai bằng cơ chế kích hoạt cũ."
 
 #: admin/action-scheduler_rvy.php:322
 msgid "Migrate it to Action Scheduler for better reliability"
@@ -201,7 +196,8 @@ msgstr "Đã lên lịch"
 msgid "Scheduler"
 msgstr "Trình lập lịch"
 
-#: admin/action-scheduler_rvy.php:429, fuzzy
+#: admin/action-scheduler_rvy.php:429
+#, fuzzy
 msgid "WP-Cron"
 msgstr "WP-Cron"
 
@@ -328,7 +324,7 @@ msgstr "Bản Sửa Đổi Mới"
 msgid "Duplicate"
 msgstr "Trùng lặp"
 
-#: admin/admin-posts_rvy.php:367
+#: admin/admin-posts_rvy.php:364
 #: admin/class-list-table_rvy.php:1065
 #: admin/class-list-table_rvy.php:2338
 #: admin/edit-revision-classic-ui_rvy.php:215
@@ -544,7 +540,7 @@ msgstr "Kết quả tìm kiếm cho \"%s\""
 #: admin/class-list-table-archive.php:437
 #: admin/class-list-table_rvy.php:1836
 #: admin/class-list-table_rvy.php:2364
-#: admin/post-edit-block-ui_rvy.php:128
+#: admin/post-edit-block-ui_rvy.php:129
 #: admin/post-edit_rvy.php:123
 #: admin/post-edit_rvy.php:129
 #: admin/RevisionEditSubmitMetabox.php:64
@@ -984,7 +980,7 @@ msgstr "Hủy lịch"
 #: admin/class-list-table_rvy.php:1836
 #: admin/class-list-table_rvy.php:2360
 #: admin/class-list-table_rvy.php:2364
-#: admin/post-edit-block-ui_rvy.php:128
+#: admin/post-edit-block-ui_rvy.php:129
 #: admin/post-edit_rvy.php:129
 #: admin/RevisionEditSubmitMetabox.php:64
 #. translators: %s: post title
@@ -1187,8 +1183,8 @@ msgstr "Tiêu đề"
 #: admin/history_rvy.php:580
 #: admin/options.php:90
 #: admin/restrict-editor-features.php:108
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3386
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3407
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3384
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3405
 msgid "Content"
 msgstr "Nội dung"
 
@@ -1243,8 +1239,8 @@ msgid "Beaver Builder Settings"
 msgstr "Cài đặt Beaver Builder"
 
 #: admin/history_rvy.php:1079
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3443
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3464
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3444
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3465
 msgid "No changes detected."
 msgstr "Không phát hiện thay đổi nào."
 
@@ -1306,12 +1302,13 @@ msgstr "Ngày"
 msgid "Parent"
 msgstr "Cha"
 
-#: admin/options.php:92, fuzzy
+#: admin/options.php:92
+#, fuzzy
 msgid "Slug"
 msgstr "Slug"
 
 #: admin/options.php:93
-#: admin/post-edit-block-ui_rvy.php:225
+#: admin/post-edit-block-ui_rvy.php:226
 #: admin/post-edit_rvy.php:382
 #: admin/restrict-editor-features.php:149
 #: admin/revision-ui_rvy.php:392
@@ -1857,7 +1854,8 @@ msgstr "Post type này không hỗ trợ các phiên bản trước."
 msgid "PRO: Revisions Pro is required for this post type (opens in a new tab)"
 msgstr "PRO: Revisions Pro là cần thiết cho post type này (mở trong một tab mới)"
 
-#: admin/options.php:816, fuzzy
+#: admin/options.php:816
+#, fuzzy
 msgid "PRO"
 msgstr "PRO"
 
@@ -2881,17 +2879,20 @@ msgid "Filter integrations by category"
 msgstr "Lọc tích hợp theo danh mục"
 
 #: admin/options.php:2719
-#: admin/options.php:3006, fuzzy
+#: admin/options.php:3006
+#, fuzzy
 msgid "Builder"
 msgstr "Builder"
 
 #: admin/options.php:2722
-#: admin/options.php:3007, fuzzy
+#: admin/options.php:3007
+#, fuzzy
 msgid "Blocks"
 msgstr "Blocks"
 
 #: admin/options.php:2725
-#: admin/options.php:3008, fuzzy
+#: admin/options.php:3008
+#, fuzzy
 msgid "Cache"
 msgstr "Cache"
 
@@ -2900,7 +2901,8 @@ msgid "E-Commerce"
 msgstr "Thương mại điện tử"
 
 #: admin/options.php:2731
-#: admin/options.php:3010, fuzzy
+#: admin/options.php:3010
+#, fuzzy
 msgid "Fields"
 msgstr "Fields"
 
@@ -2914,7 +2916,8 @@ msgid "Multilingual"
 msgstr "Đa ngôn ngữ"
 
 #: admin/options.php:2742
-#: admin/options.php:3013, fuzzy
+#: admin/options.php:3013
+#, fuzzy
 msgid "SEO"
 msgstr "SEO"
 
@@ -2964,11 +2967,13 @@ msgstr "Biểu mẫu"
 msgid "Multilang"
 msgstr "Đa ngôn ngữ"
 
-#: admin/options.php:3014, fuzzy
+#: admin/options.php:3014
+#, fuzzy
 msgid "Slider"
 msgstr "Slider"
 
-#: admin/options.php:3031, fuzzy
+#: admin/options.php:3031
+#, fuzzy
 msgid "Pro"
 msgstr "Pro"
 
@@ -3035,16 +3040,16 @@ msgstr "Plugin được hỗ trợ"
 msgid "Color setting"
 msgstr "Cài đặt màu sắc"
 
-#: admin/post-edit-block-ui_rvy.php:173
+#: admin/post-edit-block-ui_rvy.php:174
 msgid "Now"
 msgstr "Bây giờ"
 
-#: admin/post-edit-block-ui_rvy.php:251
+#: admin/post-edit-block-ui_rvy.php:252
 #: admin/post-edit_rvy.php:407
 msgid "Author saved."
 msgstr "Tác giả đã được lưu."
 
-#: admin/post-edit-block-ui_rvy.php:256
+#: admin/post-edit-block-ui_rvy.php:257
 #: admin/post-edit_rvy.php:412
 msgid "The author could not be saved."
 msgstr "Không thể lưu tác giả."
@@ -3743,11 +3748,13 @@ msgstr "Xóa bộ nhớ cache khi xuất bản bản sửa đổi"
 msgid "Support immediate and scheduled publication"
 msgstr "Hỗ trợ xuất bản ngay lập tức và theo lịch"
 
-#: classes/PublishPress/IntegrationCards.php:367, fuzzy
+#: classes/PublishPress/IntegrationCards.php:367
+#, fuzzy
 msgid "Avada Builder"
 msgstr "Avada Builder"
 
-#: classes/PublishPress/IntegrationCards.php:368, fuzzy
+#: classes/PublishPress/IntegrationCards.php:368
+#, fuzzy
 msgid "WPBakery Page Builder"
 msgstr "WPBakery Page Builder"
 
@@ -3779,19 +3786,23 @@ msgstr "So sánh trực quan các thay đổi"
 msgid "Revision preview with builder styling"
 msgstr "Xem trước bản sửa đổi với kiểu dáng của builder"
 
-#: classes/PublishPress/IntegrationCards.php:369, fuzzy
+#: classes/PublishPress/IntegrationCards.php:369
+#, fuzzy
 msgid "SiteOrigin Page Builder"
 msgstr "SiteOrigin Page Builder"
 
-#: classes/PublishPress/IntegrationCards.php:370, fuzzy
+#: classes/PublishPress/IntegrationCards.php:370
+#, fuzzy
 msgid "SeedProd"
 msgstr "SeedProd"
 
-#: classes/PublishPress/IntegrationCards.php:371, fuzzy
+#: classes/PublishPress/IntegrationCards.php:371
+#, fuzzy
 msgid "Breakdance"
 msgstr "Breakdance"
 
-#: classes/PublishPress/IntegrationCards.php:372, fuzzy
+#: classes/PublishPress/IntegrationCards.php:372
+#, fuzzy
 msgid "Bricks"
 msgstr "Bricks"
 
@@ -3803,31 +3814,38 @@ msgstr "Gửi bản sửa đổi tới các khối"
 msgid "Revision preview with block styling"
 msgstr "Xem trước bản sửa đổi với kiểu dáng của khối"
 
-#: classes/PublishPress/IntegrationCards.php:385, fuzzy
+#: classes/PublishPress/IntegrationCards.php:385
+#, fuzzy
 msgid "Kadence Blocks"
 msgstr "Kadence Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:386, fuzzy
+#: classes/PublishPress/IntegrationCards.php:386
+#, fuzzy
 msgid "Spectra Legacy"
 msgstr "Spectra Legacy"
 
-#: classes/PublishPress/IntegrationCards.php:387, fuzzy
+#: classes/PublishPress/IntegrationCards.php:387
+#, fuzzy
 msgid "Otter Blocks"
 msgstr "Otter Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:388, fuzzy
+#: classes/PublishPress/IntegrationCards.php:388
+#, fuzzy
 msgid "Essential Blocks"
 msgstr "Essential Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:389, fuzzy
+#: classes/PublishPress/IntegrationCards.php:389
+#, fuzzy
 msgid "Stackable"
 msgstr "Stackable"
 
-#: classes/PublishPress/IntegrationCards.php:390, fuzzy
+#: classes/PublishPress/IntegrationCards.php:390
+#, fuzzy
 msgid "Ultimate Blocks"
 msgstr "Ultimate Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:391, fuzzy
+#: classes/PublishPress/IntegrationCards.php:391
+#, fuzzy
 msgid "PublishPress Blocks"
 msgstr "PublishPress Blocks"
 
@@ -3836,35 +3854,43 @@ msgstr "PublishPress Blocks"
 msgid "Integration with %s."
 msgstr "Tích hợp với %s."
 
-#: classes/PublishPress/IntegrationCards.php:432, fuzzy
+#: classes/PublishPress/IntegrationCards.php:432
+#, fuzzy
 msgid "LiteSpeed Cache"
 msgstr "LiteSpeed Cache"
 
-#: classes/PublishPress/IntegrationCards.php:433, fuzzy
+#: classes/PublishPress/IntegrationCards.php:433
+#, fuzzy
 msgid "WP Fastest Cache"
 msgstr "WP Fastest Cache"
 
-#: classes/PublishPress/IntegrationCards.php:434, fuzzy
+#: classes/PublishPress/IntegrationCards.php:434
+#, fuzzy
 msgid "WP Super Cache"
 msgstr "WP Super Cache"
 
-#: classes/PublishPress/IntegrationCards.php:435, fuzzy
+#: classes/PublishPress/IntegrationCards.php:435
+#, fuzzy
 msgid "WP-Optimize"
 msgstr "WP-Optimize"
 
-#: classes/PublishPress/IntegrationCards.php:436, fuzzy
+#: classes/PublishPress/IntegrationCards.php:436
+#, fuzzy
 msgid "W3 Total Cache"
 msgstr "W3 Total Cache"
 
-#: classes/PublishPress/IntegrationCards.php:437, fuzzy
+#: classes/PublishPress/IntegrationCards.php:437
+#, fuzzy
 msgid "Breeze"
 msgstr "Breeze"
 
-#: classes/PublishPress/IntegrationCards.php:438, fuzzy
+#: classes/PublishPress/IntegrationCards.php:438
+#, fuzzy
 msgid "SpeedyCache"
 msgstr "SpeedyCache"
 
-#: classes/PublishPress/IntegrationCards.php:463, fuzzy
+#: classes/PublishPress/IntegrationCards.php:463
+#, fuzzy
 msgid "PublishPress Cart"
 msgstr "PublishPress Cart"
 
@@ -3879,7 +3905,8 @@ msgid "Product revisions"
 msgstr "Sửa đổi sản phẩm"
 
 #: classes/PublishPress/Revisionary.php:109
-#: includes/CoreAdmin.php:203, fuzzy
+#: includes/CoreAdmin.php:203
+#, fuzzy
 msgid "Advanced Custom Fields"
 msgstr "Advanced Custom Fields"
 
@@ -3887,7 +3914,8 @@ msgstr "Advanced Custom Fields"
 msgid "Compatibility with ACF custom fields."
 msgstr "Tương thích với các trường tùy chỉnh ACF."
 
-#: classes/PublishPress/Revisionary.php:124, fuzzy
+#: classes/PublishPress/Revisionary.php:124
+#, fuzzy
 msgid "ACF Extended"
 msgstr "ACF Extended"
 
@@ -3904,7 +3932,8 @@ msgid "Correct field display on Compare screen"
 msgstr "Hiển thị trường chính xác trên màn hình So sánh"
 
 #: classes/PublishPress/Revisionary.php:138
-#: includes/CoreAdmin.php:202, fuzzy
+#: includes/CoreAdmin.php:202
+#, fuzzy
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
@@ -3912,7 +3941,8 @@ msgstr "Beaver Builder"
 msgid "Integration with Beaver Builder's front end editor."
 msgstr "Tích hợp với trình chỉnh sửa giao diện của Beaver Builder."
 
-#: classes/PublishPress/Revisionary.php:154, fuzzy
+#: classes/PublishPress/Revisionary.php:154
+#, fuzzy
 msgid "Divi"
 msgstr "Divi"
 
@@ -3921,7 +3951,8 @@ msgid "Integration with Divi Builder and Divi Theme."
 msgstr "Tích hợp với Divi Builder và Divi Theme."
 
 #: classes/PublishPress/Revisionary.php:170
-#: includes/CoreAdmin.php:200, fuzzy
+#: includes/CoreAdmin.php:200
+#, fuzzy
 msgid "Elementor"
 msgstr "Elementor"
 
@@ -3929,7 +3960,8 @@ msgstr "Elementor"
 msgid "Integration with Elementor's front end editor."
 msgstr "Tích hợp với trình chỉnh sửa giao diện của Elementor."
 
-#: classes/PublishPress/Revisionary.php:186, fuzzy
+#: classes/PublishPress/Revisionary.php:186
+#, fuzzy
 msgid "Nitro Pack"
 msgstr "Nitro Pack"
 
@@ -3938,7 +3970,8 @@ msgid "Compatibility with Nitro Pack cache."
 msgstr "Tương thích với bộ nhớ cache Nitro Pack."
 
 #: classes/PublishPress/Revisionary.php:200
-#: includes/CoreAdmin.php:204, fuzzy
+#: includes/CoreAdmin.php:204
+#, fuzzy
 msgid "Pods"
 msgstr "Pods"
 
@@ -3946,7 +3979,8 @@ msgstr "Pods"
 msgid "Compatibility with Pods custom fields."
 msgstr "Tương thích với các trường tùy chỉnh Pods."
 
-#: classes/PublishPress/Revisionary.php:215, fuzzy
+#: classes/PublishPress/Revisionary.php:215
+#, fuzzy
 msgid "Polylang"
 msgstr "Polylang"
 
@@ -3962,7 +3996,8 @@ msgstr "Các sửa đổi mang theo dữ liệu Polylang"
 msgid "Translation retained on Revision approval"
 msgstr "Dịch giữ lại khi phê duyệt sửa đổi"
 
-#: classes/PublishPress/Revisionary.php:229, fuzzy
+#: classes/PublishPress/Revisionary.php:229
+#, fuzzy
 msgid "PublishPress Planner"
 msgstr "PublishPress Planner"
 
@@ -3988,7 +4023,8 @@ msgid "Compatible with Product Variations"
 msgstr "Tương thích với Các biến thể sản phẩm"
 
 #: classes/PublishPress/Revisionary.php:258
-#: includes/CoreAdmin.php:206, fuzzy
+#: includes/CoreAdmin.php:206
+#, fuzzy
 msgid "WPML"
 msgstr "WPML"
 
@@ -4004,11 +4040,13 @@ msgstr "Các sửa đổi theo ngôn ngữ cụ thể"
 msgid "Translation Management integration"
 msgstr "Tích hợp Quản lý Dịch thuật"
 
-#: classes/PublishPress/Revisionary.php:272, fuzzy
+#: classes/PublishPress/Revisionary.php:272
+#, fuzzy
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: classes/PublishPress/Revisionary.php:273, fuzzy
+#: classes/PublishPress/Revisionary.php:273
+#, fuzzy
 msgid "."
 msgstr "."
 
@@ -4200,7 +4238,7 @@ msgstr ""
 msgid "You are not allowed to publish this post type."
 msgstr "Bạn không được phép xuất bản loại bài viết này."
 
-#: functions.php:1509
+#: functions.php:1453
 #: rvy_init-functions.php:492
 msgid "Post Author"
 msgstr "Tác giả bài viết"
@@ -4222,7 +4260,8 @@ msgstr ""
 "Nâng cấp lên PublishPress Revisions Pro để tích hợp với các tính năng chính "
 "của các plugin này:"
 
-#: includes/CoreAdmin.php:201, fuzzy
+#: includes/CoreAdmin.php:201
+#, fuzzy
 msgid "Divi Builder"
 msgstr "Divi Builder"
 
@@ -4629,8 +4668,8 @@ msgid "The target post content has been replaced with the approved content."
 msgstr "Nội dung bài viết mục tiêu đã được thay thế bằng nội dung đã được phê duyệt."
 
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:224
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3480
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3501
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3482
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3503
 msgid "Classic compare screen"
 msgstr "Màn hình so sánh cổ điển"
 
@@ -4706,8 +4745,8 @@ msgstr "Phiên bản sửa đổi đã được phê duyệt và lên lịch xu�
 #: includes/visual-post-compare/visual-post-compare.php:482
 #: visual-compare_rvy.php:13
 #: visual-compare_rvy.php:14
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3613
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3634
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3615
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3636
 msgid "Compare Revisions"
 msgstr "So sánh Các Phiên bản"
 
@@ -4716,8 +4755,8 @@ msgid "You are not allowed to view this comparison."
 msgstr "Bạn không được phép xem so sánh này."
 
 #: includes/visual-post-compare/visual-post-compare.php:483
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3539
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3560
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3541
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3562
 msgid "Loading comparison…"
 msgstr "Đang tải so sánh…"
 
@@ -4730,7 +4769,7 @@ msgstr "%1$s truy vấn trong %2$s giây. %3$s MB đã sử dụng."
 msgid "Could not insert post into the database"
 msgstr "Không thể chèn bài viết vào cơ sở dữ liệu"
 
-#: revision-creation_rvy.php:516
+#: revision-creation_rvy.php:545
 msgid "Could not insert revision into the database"
 msgstr "Không thể chèn phiên bản sửa đổi vào cơ sở dữ liệu"
 
@@ -5705,9 +5744,9 @@ msgid "Link"
 msgstr "Liên kết"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2618
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3470
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3472
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2639
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3491
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3493
 msgid "Info"
 msgstr "Thông tin"
 
@@ -5826,76 +5865,76 @@ msgstr "Thay đổi Trường Tùy Chỉnh"
 msgid "%s: %d"
 msgstr "%s: %d"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3382
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3403
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3380
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3401
 msgid "Preview content"
 msgstr "Nội dung xem trước"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3387
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3408
 msgid "Field Changes"
 msgstr "Thay đổi trường"
 
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3391
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3393
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3395
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3412
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3414
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3416
 msgid "Show sidebar"
 msgstr "Hiển thị thanh bên"
 
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3391
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3393
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3395
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3412
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3414
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3416
 msgid "Collapse sidebar"
 msgstr "Thu gọn thanh bên"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3402
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3423
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3400
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3421
 msgid "Comparison preview"
 msgstr "Xem trước so sánh"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3430
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3451
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3431
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3452
 msgid "This title was changed"
 msgstr "Tiêu đề này đã được thay đổi"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3430
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3451
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3431
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3452
 msgid "Change Title"
 msgstr "Thay đổi tiêu đề"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3458
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3479
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3460
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3481
 msgid "Sidebar view"
 msgstr "Chế độ xem thanh bên"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3470
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3491
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3472
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3493
 msgid "Block"
 msgstr "Khối"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3534
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3555
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3536
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3557
 msgid "Unable to load this comparison."
 msgstr "Không thể tải so sánh này."
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3562
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3583
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3564
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3585
 msgid "Unable to reload this comparison."
 msgstr "Không thể tải lại so sánh này."
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3602
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3623
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3604
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3625
 msgid "Unable to approve this comparison."
 msgstr "Không thể phê duyệt so sánh này."
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3629
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3650
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3631
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3652
 msgid "Compare to current post"
 msgstr "So sánh với bài viết hiện tại"
 
@@ -5950,7 +5989,8 @@ msgctxt "verb"
 msgid "Preview"
 msgstr "Xem trước"
 
-#: admin/history_rvy.php:1356, fuzzy
+#: admin/history_rvy.php:1356
+#, fuzzy
 msgctxt "revision date short format"
 msgid "j M @ H:i"
 msgstr "j M @ H:i"

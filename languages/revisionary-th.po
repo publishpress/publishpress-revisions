@@ -2,31 +2,31 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: PublishPress Revisions Free 3.8.0-rc4\n"
+"Project-Id-Version: PublishPress Revisions Free 4.3.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-19T17:53:04+00:00\n"
+"POT-Creation-Date: 2026-12-10T22:37:56+00:00\n"
 "PO-Revision-Date: 2026-12-10 22:40+0000\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: revisionary\n"
 "Language: th\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: revisionary.php:5
+#: revisionary.php:3
 #. Plugin Name of the plugin
 msgid "PublishPress Revisions Free"
 msgstr "PublishPress Revisions Free"
 
-#: revisionary.php:7
+#: revisionary.php:4
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/revisionary/"
 msgstr "https://publishpress.com/revisionary/"
 
-#: revisionary.php:9
+#: revisionary.php:5
 #. Description of the plugin
 msgid ""
 "Maintain published content with teamwork and precision using the Revisions "
@@ -35,13 +35,13 @@ msgstr ""
 "รักษาเนื้อหาที่เผยแพร่ด้วยการทำงานเป็นทีมและความแม่นยำโดยใช้โมเดลการแก้ไขเพื"
 "่อส่ง, อนุมัติและกำหนดการเปลี่ยนแปลง."
 
-#: revisionary.php:11
+#: revisionary.php:6
 #: includes/Mcp/bootstrap.php:16
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: revisionary.php:13
+#: revisionary.php:7
 #. Author URI of the plugin
 msgid "https://publishpress.com"
 msgstr "https://publishpress.com"
@@ -95,15 +95,15 @@ msgstr "บันทึกการกำหนดเวลา"
 #: admin/action-scheduler_rvy.php:212
 #: admin/admin-posts_rvy.php:297
 #: admin/class-list-table-archive.php:477
-#: admin/post-edit-block-ui_rvy.php:174
+#: admin/post-edit-block-ui_rvy.php:175
 #: admin/post-edit_rvy.php:136
 #: rvy_init-functions.php:489
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3204
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3205
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3464
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3466
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3225
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3226
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3485
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3487
 msgid "Revision"
 msgstr "การแก้ไข"
 
@@ -120,7 +120,8 @@ msgstr "ตัวอย่าง"
 
 #: admin/action-scheduler_rvy.php:214
 #: admin/action-scheduler_rvy.php:436
-#: admin/action-scheduler_rvy.php:495, fuzzy
+#: admin/action-scheduler_rvy.php:495
+#, fuzzy
 msgid "Hook"
 msgstr "Hook"
 
@@ -162,13 +163,8 @@ msgstr "ดูตัวอย่าง"
 msgid ""
 "Note: %1$d Revision is scheduled for future publication with legacy "
 "triggering."
-msgid_plural ""
-msgstr[0] ""
-"Note: %1$d Revisions are scheduled for future publication with legacy "
-"triggering."
-msgstr[0] ""
-"Note: %1$d Revisions are scheduled for future publication with legacy "
-"triggering."
+msgid_plural "Note: %1$d Revisions are scheduled for future publication with legacy triggering."
+msgstr[0] "หมายเหตุ: มีการตั้งเวลาเผยแพร่การแก้ไข %1$d รายการในอนาคตโดยใช้กลไกทริกเกอร์แบบเดิม"
 
 #: admin/action-scheduler_rvy.php:322
 msgid "Migrate it to Action Scheduler for better reliability"
@@ -201,7 +197,8 @@ msgstr "กำหนดเวลา"
 msgid "Scheduler"
 msgstr "การกำหนดเวลา"
 
-#: admin/action-scheduler_rvy.php:429, fuzzy
+#: admin/action-scheduler_rvy.php:429
+#, fuzzy
 msgid "WP-Cron"
 msgstr "WP-Cron"
 
@@ -326,7 +323,7 @@ msgstr "การแก้ไขใหม่"
 msgid "Duplicate"
 msgstr "ซ้ำ"
 
-#: admin/admin-posts_rvy.php:367
+#: admin/admin-posts_rvy.php:364
 #: admin/class-list-table_rvy.php:1065
 #: admin/class-list-table_rvy.php:2338
 #: admin/edit-revision-classic-ui_rvy.php:215
@@ -538,7 +535,7 @@ msgstr "ผลการค้นหาสำหรับ \"%s\""
 #: admin/class-list-table-archive.php:437
 #: admin/class-list-table_rvy.php:1836
 #: admin/class-list-table_rvy.php:2364
-#: admin/post-edit-block-ui_rvy.php:128
+#: admin/post-edit-block-ui_rvy.php:129
 #: admin/post-edit_rvy.php:123
 #: admin/post-edit_rvy.php:129
 #: admin/RevisionEditSubmitMetabox.php:64
@@ -556,28 +553,34 @@ msgid "Post Type"
 msgstr "post type"
 
 #: admin/class-list-table-archive.php:479
-#: rvy_init-functions.php:490, fuzzy
+#: rvy_init-functions.php:490
+#, fuzzy
 msgid "Revised By"
 msgstr "Revised By"
 
 #: admin/class-list-table-archive.php:480
-#: rvy_init-functions.php:491, fuzzy
+#: rvy_init-functions.php:491
+#, fuzzy
 msgid "Revision Date"
 msgstr "Revision Date"
 
-#: admin/class-list-table-archive.php:481, fuzzy
+#: admin/class-list-table-archive.php:481
+#, fuzzy
 msgid "Action"
 msgstr "Action"
 
-#: admin/class-list-table-archive.php:482, fuzzy
+#: admin/class-list-table-archive.php:482
+#, fuzzy
 msgid "Approved By"
 msgstr "Approved By"
 
-#: admin/class-list-table-archive.php:483, fuzzy
+#: admin/class-list-table-archive.php:483
+#, fuzzy
 msgid "Published Date"
 msgstr "Published Date"
 
-#: admin/class-list-table-archive.php:484, fuzzy
+#: admin/class-list-table-archive.php:484
+#, fuzzy
 msgid "Published Author"
 msgstr "Published Author"
 
@@ -618,7 +621,8 @@ msgstr "%s ชั่วโมงที่แล้ว"
 #: admin/class-list-table-archive.php:655
 #: functions.php:663
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1449
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1470, fuzzy
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1470
+#, fuzzy
 msgid "Revision Publication"
 msgstr "Revision Publication"
 
@@ -923,12 +927,14 @@ msgstr "ทั้งหมด %s"
 msgid "Select bulk action"
 msgstr "เลือกการกระทำแบบกลุ่ม"
 
-#: admin/class-list-table_rvy.php:1743, fuzzy
+#: admin/class-list-table_rvy.php:1743
+#, fuzzy
 msgid "Bulk actions"
 msgstr "Bulk actions"
 
 #: admin/class-list-table_rvy.php:1764
-#: admin/revision-ui_rvy.php:414, fuzzy
+#: admin/revision-ui_rvy.php:414
+#, fuzzy
 msgid "Apply"
 msgstr "Apply"
 
@@ -938,7 +944,8 @@ msgstr "Apply"
 #: rvy_init-functions.php:301
 #: rvy_init-functions.php:357
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3213
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3234, fuzzy
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3234
+#, fuzzy
 msgid "Submit"
 msgstr "Submit"
 
@@ -956,74 +963,89 @@ msgstr "Submit"
 #: rvy_init-functions.php:360
 #: rvy_init-functions.php:361
 #: rvy_init-functions.php:377
-#: rvy_init-functions.php:378, fuzzy
+#: rvy_init-functions.php:378
+#, fuzzy
 msgid "Approve"
 msgstr "Approve"
 
 #: admin/class-list-table_rvy.php:1825
-#: front_rvy.php:788, fuzzy
+#: front_rvy.php:788
+#, fuzzy
 msgid "Decline"
 msgstr "Decline"
 
 #: admin/class-list-table_rvy.php:1829
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:438, fuzzy
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:438
+#, fuzzy
 msgid "Publish"
 msgstr "Publish"
 
 #: admin/class-list-table_rvy.php:1832
-#: admin/revision-ui_rvy.php:290, fuzzy
+#: admin/revision-ui_rvy.php:290
+#, fuzzy
 msgid "Unschedule"
 msgstr "Unschedule"
 
 #: admin/class-list-table_rvy.php:1836
 #: admin/class-list-table_rvy.php:2360
 #: admin/class-list-table_rvy.php:2364
-#: admin/post-edit-block-ui_rvy.php:128
+#: admin/post-edit-block-ui_rvy.php:129
 #: admin/post-edit_rvy.php:129
-#: admin/RevisionEditSubmitMetabox.php:64, fuzzy
+#: admin/RevisionEditSubmitMetabox.php:64
 #. translators: %s: post title
+#, fuzzy
 msgid "Discard Revision"
 msgstr "Discard Revision"
 
-#: admin/class-list-table_rvy.php:1857, fuzzy
+#: admin/class-list-table_rvy.php:1857
+#, fuzzy
 msgid "Filter by category"
 msgstr "Filter by category"
 
-#: admin/class-list-table_rvy.php:1874, fuzzy
+#: admin/class-list-table_rvy.php:1874
+#, fuzzy
 msgid "Filter by revision status"
 msgstr "Filter by revision status"
 
-#: admin/class-list-table_rvy.php:1876, fuzzy
+#: admin/class-list-table_rvy.php:1876
+#, fuzzy
 msgid "All Revision Statuses"
 msgstr "All Revision Statuses"
 
 #: admin/class-list-table_rvy.php:1895
 #: admin/duplicate-capabilities_rvy.php:44
-#: admin/duplicate-capabilities_rvy.php:45, fuzzy
+#: admin/duplicate-capabilities_rvy.php:45
+#, fuzzy
 msgid "Filter by post type"
 msgstr "Filter by post type"
 
-#: admin/class-list-table_rvy.php:2018, fuzzy
+#: admin/class-list-table_rvy.php:2018
+#, fuzzy
 msgid "Filter by published post"
 msgstr "Filter by published post"
 
-#: admin/class-list-table_rvy.php:2022, fuzzy
+#: admin/class-list-table_rvy.php:2022
+#, fuzzy
 msgid "All Posts"
 msgstr "All Posts"
 
-#: admin/class-list-table_rvy.php:2149, fuzzy
+#: admin/class-list-table_rvy.php:2149
+#, fuzzy
 msgid "Select All"
 msgstr "Select All"
 
-#: admin/class-list-table_rvy.php:2214, fuzzy
+#: admin/class-list-table_rvy.php:2214
+#, fuzzy
 msgid "(clear filter)"
 msgstr "(clear filter)"
 
-#: admin/class-list-table_rvy.php:2218, fuzzy
+#: admin/class-list-table_rvy.php:2218
+#, fuzzy
 msgid "Sort ascending."
 msgstr "Sort ascending."
 
-#: admin/class-list-table_rvy.php:2218, fuzzy
+#: admin/class-list-table_rvy.php:2218
+#, fuzzy
 msgid "Sort descending."
 msgstr "Sort descending."
 
@@ -1045,19 +1067,22 @@ msgstr "ไม่สามารถเผยแพร่ได้:"
 #: admin/class-list-table_rvy.php:2337
 #: admin/post-editor-workflow-ui_rvy.php:240
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3114
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3135, fuzzy
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3135
 #. translators: %s: post title
+#, fuzzy
 msgid "Edit Revision"
 msgstr "Edit Revision"
 
-#: admin/class-list-table_rvy.php:2361, fuzzy
+#: admin/class-list-table_rvy.php:2361
+#, fuzzy
 msgid "Discard"
 msgstr "Discard"
 
 #: admin/class-list-table_rvy.php:2403
 #: admin/post-editor-workflow-ui_rvy.php:69
 #: admin/post-editor-workflow-ui_rvy.php:121
-#: revision-workflow_rvy.php:184, fuzzy
+#: revision-workflow_rvy.php:184
+#, fuzzy
 msgid "Compare Changes"
 msgstr "Compare Changes"
 
@@ -1084,11 +1109,13 @@ msgstr "ทำซ้ำคนอื่น"
 msgid "This capability is %s"
 msgstr "ความสามารถนี้คือ %s"
 
-#: admin/edit-revision-block-ui_rvy.php:21, fuzzy
+#: admin/edit-revision-block-ui_rvy.php:21
+#, fuzzy
 msgid "Enable public preview"
 msgstr "Enable public preview"
 
-#: admin/edit-revision-classic-ui_rvy.php:124, fuzzy
+#: admin/edit-revision-classic-ui_rvy.php:124
+#, fuzzy
 msgid "Publish <b>on approval</b>"
 msgstr "Publish <b>on approval</b>"
 
@@ -1097,7 +1124,8 @@ msgstr "Publish <b>on approval</b>"
 msgid "Revision updated. %sView Preview%s"
 msgstr "Revision updated. %sView Preview%s"
 
-#: admin/edit-revision-classic-ui_rvy.php:156, fuzzy
+#: admin/edit-revision-classic-ui_rvy.php:156
+#, fuzzy
 msgid "Revision updated."
 msgstr "Revision updated."
 
@@ -1121,7 +1149,8 @@ msgid "Published on: %s"
 msgstr "Published on: %s"
 
 #: admin/edit-revision-classic-ui_rvy.php:187
-#: admin/edit-revision-classic-ui_rvy.php:201, fuzzy
+#: admin/edit-revision-classic-ui_rvy.php:201
+#, fuzzy
 msgid "Publish <b>immediately</b>"
 msgstr "Publish <b>immediately</b>"
 
@@ -1138,27 +1167,32 @@ msgstr "Schedule for: %s"
 msgid "Publish on: %s"
 msgstr "Publish on: %s"
 
-#: admin/edit-revision-classic-ui_rvy.php:219, fuzzy
+#: admin/edit-revision-classic-ui_rvy.php:219
 #. translators: Hidden accessibility text.
+#, fuzzy
 msgid "Edit date and time"
 msgstr "Edit date and time"
 
-#: admin/edit-revision-classic-ui_rvy.php:227, fuzzy
+#: admin/edit-revision-classic-ui_rvy.php:227
 #. translators: Hidden accessibility text.
+#, fuzzy
 msgid "Date and time"
 msgstr "Date and time"
 
 #: admin/history_rvy.php:101
-#: admin/history_rvy.php:104, fuzzy
+#: admin/history_rvy.php:104
+#, fuzzy
 msgid "Copy"
 msgstr "Copy"
 
 #: admin/history_rvy.php:101
-#: admin/history_rvy.php:104, fuzzy
+#: admin/history_rvy.php:104
+#, fuzzy
 msgid "Copy the above content to the clipboard."
 msgstr "Copy the above content to the clipboard."
 
-#: admin/history_rvy.php:111, fuzzy
+#: admin/history_rvy.php:111
+#, fuzzy
 msgid "Copied to clipboard."
 msgstr "Copied to clipboard."
 
@@ -1168,7 +1202,8 @@ msgstr "Copied to clipboard."
 msgid "Compare %s of \"%s\""
 msgstr "Compare %s of \"%s\""
 
-#: admin/history_rvy.php:326, fuzzy
+#: admin/history_rvy.php:326
+#, fuzzy
 msgid "Return to editor"
 msgstr "Return to editor"
 
@@ -1181,8 +1216,8 @@ msgstr "หัวข้อ"
 #: admin/history_rvy.php:580
 #: admin/options.php:90
 #: admin/restrict-editor-features.php:108
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3386
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3407
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3384
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3405
 msgid "Content"
 msgstr "เนื้อหา"
 
@@ -1237,8 +1272,8 @@ msgid "Beaver Builder Settings"
 msgstr "การตั้งค่า Beaver Builder"
 
 #: admin/history_rvy.php:1079
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3443
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3464
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3444
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3465
 msgid "No changes detected."
 msgstr "ไม่พบการเปลี่ยนแปลง"
 
@@ -1300,12 +1335,13 @@ msgstr "วันที่"
 msgid "Parent"
 msgstr "ผู้ปกครอง"
 
-#: admin/options.php:92, fuzzy
+#: admin/options.php:92
+#, fuzzy
 msgid "Slug"
 msgstr "Slug"
 
 #: admin/options.php:93
-#: admin/post-edit-block-ui_rvy.php:225
+#: admin/post-edit-block-ui_rvy.php:226
 #: admin/post-edit_rvy.php:382
 #: admin/restrict-editor-features.php:149
 #: admin/revision-ui_rvy.php:392
@@ -1837,7 +1873,8 @@ msgstr "ประเภทโพสต์นี้ไม่รองรับก
 msgid "PRO: Revisions Pro is required for this post type (opens in a new tab)"
 msgstr "PRO: Revisions Pro จำเป็นสำหรับประเภทโพสต์นี้ (เปิดในแท็บใหม่)"
 
-#: admin/options.php:816, fuzzy
+#: admin/options.php:816
+#, fuzzy
 msgid "PRO"
 msgstr "PRO"
 
@@ -2757,7 +2794,8 @@ msgid "Rank Math SEO may prevent Revision update on some sites."
 msgstr "Rank Math SEO อาจป้องกันการอัปเดตการแก้ไขในบางไซต์"
 
 #: admin/options.php:2633
-#: includes/CoreAdmin.php:207, fuzzy
+#: includes/CoreAdmin.php:207
+#, fuzzy
 msgid "WPML Translation Management"
 msgstr "WPML Translation Management"
 
@@ -2818,45 +2856,54 @@ msgid "Filter integrations by category"
 msgstr "กรองการรวมตามหมวดหมู่"
 
 #: admin/options.php:2719
-#: admin/options.php:3006, fuzzy
+#: admin/options.php:3006
+#, fuzzy
 msgid "Builder"
 msgstr "Builder"
 
 #: admin/options.php:2722
-#: admin/options.php:3007, fuzzy
+#: admin/options.php:3007
+#, fuzzy
 msgid "Blocks"
 msgstr "Blocks"
 
 #: admin/options.php:2725
-#: admin/options.php:3008, fuzzy
+#: admin/options.php:3008
+#, fuzzy
 msgid "Cache"
 msgstr "Cache"
 
-#: admin/options.php:2728, fuzzy
+#: admin/options.php:2728
+#, fuzzy
 msgid "E-Commerce"
 msgstr "E-Commerce"
 
 #: admin/options.php:2731
-#: admin/options.php:3010, fuzzy
+#: admin/options.php:3010
+#, fuzzy
 msgid "Fields"
 msgstr "Fields"
 
 #: admin/options.php:2734
-#: admin/options.php:3015, fuzzy
+#: admin/options.php:3015
+#, fuzzy
 msgid "Themes"
 msgstr "Themes"
 
-#: admin/options.php:2738, fuzzy
+#: admin/options.php:2738
+#, fuzzy
 msgid "Multilingual"
 msgstr "Multilingual"
 
 #: admin/options.php:2742
-#: admin/options.php:3013, fuzzy
+#: admin/options.php:3013
+#, fuzzy
 msgid "SEO"
 msgstr "SEO"
 
 #: admin/options.php:2745
-#: admin/options.php:3016, fuzzy
+#: admin/options.php:3016
+#, fuzzy
 msgid "Workflow"
 msgstr "Workflow"
 
@@ -2889,27 +2936,33 @@ msgstr ""
 "การตั้งค่าทั้งหมดในแบบฟอร์มนี้ (รวมถึงที่อยู่ในแท็บที่ไม่ได้เลือก) "
 "จะถูกรีเซ็ตเป็นค่าเริ่มต้น คุณแน่ใจหรือไม่?"
 
-#: admin/options.php:3009, fuzzy
+#: admin/options.php:3009
+#, fuzzy
 msgid "Commerce"
 msgstr "Commerce"
 
-#: admin/options.php:3011, fuzzy
+#: admin/options.php:3011
+#, fuzzy
 msgid "Form"
 msgstr "Form"
 
-#: admin/options.php:3012, fuzzy
+#: admin/options.php:3012
+#, fuzzy
 msgid "Multilang"
 msgstr "Multilang"
 
-#: admin/options.php:3014, fuzzy
+#: admin/options.php:3014
+#, fuzzy
 msgid "Slider"
 msgstr "Slider"
 
-#: admin/options.php:3031, fuzzy
+#: admin/options.php:3031
+#, fuzzy
 msgid "Pro"
 msgstr "Pro"
 
-#: admin/options.php:3035, fuzzy
+#: admin/options.php:3035
+#, fuzzy
 msgid "Active"
 msgstr "Active"
 
@@ -2970,16 +3023,16 @@ msgstr "ปลั๊กอินที่รองรับ"
 msgid "Color setting"
 msgstr "การตั้งค่าสี"
 
-#: admin/post-edit-block-ui_rvy.php:173
+#: admin/post-edit-block-ui_rvy.php:174
 msgid "Now"
 msgstr "ตอนนี้"
 
-#: admin/post-edit-block-ui_rvy.php:251
+#: admin/post-edit-block-ui_rvy.php:252
 #: admin/post-edit_rvy.php:407
 msgid "Author saved."
 msgstr "ผู้เขียนถูกบันทึกแล้ว."
 
-#: admin/post-edit-block-ui_rvy.php:256
+#: admin/post-edit-block-ui_rvy.php:257
 #: admin/post-edit_rvy.php:412
 msgid "The author could not be saved."
 msgstr "ไม่สามารถบันทึกผู้เขียนได้."
@@ -3673,11 +3726,13 @@ msgstr "ล้างแคชเมื่อเผยแพร่การแก
 msgid "Support immediate and scheduled publication"
 msgstr "สนับสนุนการเผยแพร่ทันทีและตามกำหนดการ"
 
-#: classes/PublishPress/IntegrationCards.php:367, fuzzy
+#: classes/PublishPress/IntegrationCards.php:367
+#, fuzzy
 msgid "Avada Builder"
 msgstr "Avada Builder"
 
-#: classes/PublishPress/IntegrationCards.php:368, fuzzy
+#: classes/PublishPress/IntegrationCards.php:368
+#, fuzzy
 msgid "WPBakery Page Builder"
 msgstr "WPBakery Page Builder"
 
@@ -3709,19 +3764,23 @@ msgstr "เปรียบเทียบการเปลี่ยนแปล
 msgid "Revision preview with builder styling"
 msgstr "ตัวอย่างการแก้ไขด้วยสไตล์ของผู้สร้าง"
 
-#: classes/PublishPress/IntegrationCards.php:369, fuzzy
+#: classes/PublishPress/IntegrationCards.php:369
+#, fuzzy
 msgid "SiteOrigin Page Builder"
 msgstr "SiteOrigin Page Builder"
 
-#: classes/PublishPress/IntegrationCards.php:370, fuzzy
+#: classes/PublishPress/IntegrationCards.php:370
+#, fuzzy
 msgid "SeedProd"
 msgstr "SeedProd"
 
-#: classes/PublishPress/IntegrationCards.php:371, fuzzy
+#: classes/PublishPress/IntegrationCards.php:371
+#, fuzzy
 msgid "Breakdance"
 msgstr "Breakdance"
 
-#: classes/PublishPress/IntegrationCards.php:372, fuzzy
+#: classes/PublishPress/IntegrationCards.php:372
+#, fuzzy
 msgid "Bricks"
 msgstr "Bricks"
 
@@ -3733,31 +3792,38 @@ msgstr "ส่งการแก้ไขไปยังบล็อก"
 msgid "Revision preview with block styling"
 msgstr "ตัวอย่างการแก้ไขด้วยสไตล์บล็อก"
 
-#: classes/PublishPress/IntegrationCards.php:385, fuzzy
+#: classes/PublishPress/IntegrationCards.php:385
+#, fuzzy
 msgid "Kadence Blocks"
 msgstr "Kadence Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:386, fuzzy
+#: classes/PublishPress/IntegrationCards.php:386
+#, fuzzy
 msgid "Spectra Legacy"
 msgstr "Spectra Legacy"
 
-#: classes/PublishPress/IntegrationCards.php:387, fuzzy
+#: classes/PublishPress/IntegrationCards.php:387
+#, fuzzy
 msgid "Otter Blocks"
 msgstr "Otter Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:388, fuzzy
+#: classes/PublishPress/IntegrationCards.php:388
+#, fuzzy
 msgid "Essential Blocks"
 msgstr "Essential Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:389, fuzzy
+#: classes/PublishPress/IntegrationCards.php:389
+#, fuzzy
 msgid "Stackable"
 msgstr "Stackable"
 
-#: classes/PublishPress/IntegrationCards.php:390, fuzzy
+#: classes/PublishPress/IntegrationCards.php:390
+#, fuzzy
 msgid "Ultimate Blocks"
 msgstr "Ultimate Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:391, fuzzy
+#: classes/PublishPress/IntegrationCards.php:391
+#, fuzzy
 msgid "PublishPress Blocks"
 msgstr "PublishPress Blocks"
 
@@ -3766,35 +3832,43 @@ msgstr "PublishPress Blocks"
 msgid "Integration with %s."
 msgstr "การรวมเข้ากับ %s."
 
-#: classes/PublishPress/IntegrationCards.php:432, fuzzy
+#: classes/PublishPress/IntegrationCards.php:432
+#, fuzzy
 msgid "LiteSpeed Cache"
 msgstr "LiteSpeed Cache"
 
-#: classes/PublishPress/IntegrationCards.php:433, fuzzy
+#: classes/PublishPress/IntegrationCards.php:433
+#, fuzzy
 msgid "WP Fastest Cache"
 msgstr "WP Fastest Cache"
 
-#: classes/PublishPress/IntegrationCards.php:434, fuzzy
+#: classes/PublishPress/IntegrationCards.php:434
+#, fuzzy
 msgid "WP Super Cache"
 msgstr "WP Super Cache"
 
-#: classes/PublishPress/IntegrationCards.php:435, fuzzy
+#: classes/PublishPress/IntegrationCards.php:435
+#, fuzzy
 msgid "WP-Optimize"
 msgstr "WP-Optimize"
 
-#: classes/PublishPress/IntegrationCards.php:436, fuzzy
+#: classes/PublishPress/IntegrationCards.php:436
+#, fuzzy
 msgid "W3 Total Cache"
 msgstr "W3 Total Cache"
 
-#: classes/PublishPress/IntegrationCards.php:437, fuzzy
+#: classes/PublishPress/IntegrationCards.php:437
+#, fuzzy
 msgid "Breeze"
 msgstr "Breeze"
 
-#: classes/PublishPress/IntegrationCards.php:438, fuzzy
+#: classes/PublishPress/IntegrationCards.php:438
+#, fuzzy
 msgid "SpeedyCache"
 msgstr "SpeedyCache"
 
-#: classes/PublishPress/IntegrationCards.php:463, fuzzy
+#: classes/PublishPress/IntegrationCards.php:463
+#, fuzzy
 msgid "PublishPress Cart"
 msgstr "PublishPress Cart"
 
@@ -3809,7 +3883,8 @@ msgid "Product revisions"
 msgstr "การแก้ไขผลิตภัณฑ์"
 
 #: classes/PublishPress/Revisionary.php:109
-#: includes/CoreAdmin.php:203, fuzzy
+#: includes/CoreAdmin.php:203
+#, fuzzy
 msgid "Advanced Custom Fields"
 msgstr "Advanced Custom Fields"
 
@@ -3817,7 +3892,8 @@ msgstr "Advanced Custom Fields"
 msgid "Compatibility with ACF custom fields."
 msgstr "ความเข้ากันได้กับฟิลด์แบบกำหนดเอง ACF."
 
-#: classes/PublishPress/Revisionary.php:124, fuzzy
+#: classes/PublishPress/Revisionary.php:124
+#, fuzzy
 msgid "ACF Extended"
 msgstr "ACF Extended"
 
@@ -3834,7 +3910,8 @@ msgid "Correct field display on Compare screen"
 msgstr "แสดงฟิลด์ที่ถูกต้องในหน้าจอเปรียบเทียบ"
 
 #: classes/PublishPress/Revisionary.php:138
-#: includes/CoreAdmin.php:202, fuzzy
+#: includes/CoreAdmin.php:202
+#, fuzzy
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
@@ -3842,7 +3919,8 @@ msgstr "Beaver Builder"
 msgid "Integration with Beaver Builder's front end editor."
 msgstr "การรวมกับตัวแก้ไขด้านหน้า Beaver Builder's."
 
-#: classes/PublishPress/Revisionary.php:154, fuzzy
+#: classes/PublishPress/Revisionary.php:154
+#, fuzzy
 msgid "Divi"
 msgstr "Divi"
 
@@ -3851,7 +3929,8 @@ msgid "Integration with Divi Builder and Divi Theme."
 msgstr "การรวมกับ Divi Builder และ Divi Theme."
 
 #: classes/PublishPress/Revisionary.php:170
-#: includes/CoreAdmin.php:200, fuzzy
+#: includes/CoreAdmin.php:200
+#, fuzzy
 msgid "Elementor"
 msgstr "Elementor"
 
@@ -3859,7 +3938,8 @@ msgstr "Elementor"
 msgid "Integration with Elementor's front end editor."
 msgstr "การรวมกับตัวแก้ไขด้านหน้า Elementor's."
 
-#: classes/PublishPress/Revisionary.php:186, fuzzy
+#: classes/PublishPress/Revisionary.php:186
+#, fuzzy
 msgid "Nitro Pack"
 msgstr "Nitro Pack"
 
@@ -3868,7 +3948,8 @@ msgid "Compatibility with Nitro Pack cache."
 msgstr "ความเข้ากันได้กับแคช Nitro Pack."
 
 #: classes/PublishPress/Revisionary.php:200
-#: includes/CoreAdmin.php:204, fuzzy
+#: includes/CoreAdmin.php:204
+#, fuzzy
 msgid "Pods"
 msgstr "Pods"
 
@@ -3876,7 +3957,8 @@ msgstr "Pods"
 msgid "Compatibility with Pods custom fields."
 msgstr "ความเข้ากันได้กับฟิลด์แบบกำหนดเอง Pods."
 
-#: classes/PublishPress/Revisionary.php:215, fuzzy
+#: classes/PublishPress/Revisionary.php:215
+#, fuzzy
 msgid "Polylang"
 msgstr "Polylang"
 
@@ -3892,7 +3974,8 @@ msgstr "การแก้ไขจะนำข้อมูล Polylang ไป�
 msgid "Translation retained on Revision approval"
 msgstr "การแปลถูกเก็บรักษาไว้เมื่อได้รับการอนุมัติการแก้ไข"
 
-#: classes/PublishPress/Revisionary.php:229, fuzzy
+#: classes/PublishPress/Revisionary.php:229
+#, fuzzy
 msgid "PublishPress Planner"
 msgstr "PublishPress Planner"
 
@@ -3918,7 +4001,8 @@ msgid "Compatible with Product Variations"
 msgstr "เข้ากันได้กับการเปลี่ยนแปลงผลิตภัณฑ์"
 
 #: classes/PublishPress/Revisionary.php:258
-#: includes/CoreAdmin.php:206, fuzzy
+#: includes/CoreAdmin.php:206
+#, fuzzy
 msgid "WPML"
 msgstr "WPML"
 
@@ -3934,11 +4018,13 @@ msgstr "การแก้ไขเฉพาะภาษาที่กำหน
 msgid "Translation Management integration"
 msgstr "การรวมการจัดการการแปล"
 
-#: classes/PublishPress/Revisionary.php:272, fuzzy
+#: classes/PublishPress/Revisionary.php:272
+#, fuzzy
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: classes/PublishPress/Revisionary.php:273, fuzzy
+#: classes/PublishPress/Revisionary.php:273
+#, fuzzy
 msgid "."
 msgstr "."
 
@@ -4126,7 +4212,7 @@ msgstr "ใช้การควบคุมการทำงานของก
 msgid "You are not allowed to publish this post type."
 msgstr "คุณไม่ได้รับอนุญาตให้เผยแพร่ประเภทโพสต์นี้."
 
-#: functions.php:1509
+#: functions.php:1453
 #: rvy_init-functions.php:492
 msgid "Post Author"
 msgstr "ผู้เขียนโพสต์"
@@ -4148,7 +4234,8 @@ msgstr ""
 "อัปเกรดเป็น PublishPress Revisions Pro "
 "สำหรับการรวมกับฟีเจอร์หลักของปลั๊กอินเหล่านี้:"
 
-#: includes/CoreAdmin.php:201, fuzzy
+#: includes/CoreAdmin.php:201
+#, fuzzy
 msgid "Divi Builder"
 msgstr "Divi Builder"
 
@@ -4561,8 +4648,8 @@ msgid "The target post content has been replaced with the approved content."
 msgstr "เนื้อหาของโพสต์เป้าหมายถูกแทนที่ด้วยเนื้อหาที่ได้รับการอนุมัติแล้ว."
 
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:224
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3480
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3501
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3482
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3503
 msgid "Classic compare screen"
 msgstr "หน้าจอเปรียบเทียบแบบคลาสสิก"
 
@@ -4638,8 +4725,8 @@ msgstr "การแก้ไขได้รับการอนุมัติ
 #: includes/visual-post-compare/visual-post-compare.php:482
 #: visual-compare_rvy.php:13
 #: visual-compare_rvy.php:14
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3613
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3634
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3615
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3636
 msgid "Compare Revisions"
 msgstr "เปรียบเทียบการปรับปรุง"
 
@@ -4648,8 +4735,8 @@ msgid "You are not allowed to view this comparison."
 msgstr "คุณไม่ได้รับอนุญาตให้ดูการเปรียบเทียบนี้."
 
 #: includes/visual-post-compare/visual-post-compare.php:483
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3539
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3560
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3541
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3562
 msgid "Loading comparison…"
 msgstr "กำลังโหลดการเปรียบเทียบ…"
 
@@ -4662,7 +4749,7 @@ msgstr "%1$s คำถามใน %2$s วินาที. %3$s MB ใช้ไ
 msgid "Could not insert post into the database"
 msgstr "ไม่สามารถแทรกโพสต์ลงในฐานข้อมูล"
 
-#: revision-creation_rvy.php:516
+#: revision-creation_rvy.php:545
 msgid "Could not insert revision into the database"
 msgstr "ไม่สามารถแทรกการแก้ไขลงในฐานข้อมูล"
 
@@ -5637,9 +5724,9 @@ msgid "Link"
 msgstr "ลิงก์"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2618
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3470
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3472
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2639
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3491
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3493
 msgid "Info"
 msgstr "ข้อมูล"
 
@@ -5664,7 +5751,8 @@ msgid "Revisions Pro displays cleanly formatted field changes for:"
 msgstr "Revisions Pro แสดงการเปลี่ยนแปลงฟิลด์ที่จัดรูปแบบอย่างชัดเจนสำหรับ:"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2665
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2686, fuzzy
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2686
+#, fuzzy
 msgid "Core WordPress fields"
 msgstr "Core WordPress fields"
 
@@ -5758,76 +5846,76 @@ msgstr "การเปลี่ยนแปลง Custom Field"
 msgid "%s: %d"
 msgstr "%s: %d"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3382
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3403
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3380
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3401
 msgid "Preview content"
 msgstr "ดูตัวอย่างเนื้อหา"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3387
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3408
 msgid "Field Changes"
 msgstr "การเปลี่ยนแปลงฟิลด์"
 
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3391
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3393
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3395
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3412
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3414
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3416
 msgid "Show sidebar"
 msgstr "แสดงแถบด้านข้าง"
 
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3391
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3393
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3395
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3412
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3414
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3416
 msgid "Collapse sidebar"
 msgstr "ยุบแถบด้านข้าง"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3402
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3423
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3400
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3421
 msgid "Comparison preview"
 msgstr "ดูตัวอย่างการเปรียบเทียบ"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3430
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3451
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3431
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3452
 msgid "This title was changed"
 msgstr "ชื่อเรื่องนี้ถูกเปลี่ยน"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3430
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3451
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3431
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3452
 msgid "Change Title"
 msgstr "เปลี่ยนชื่อเรื่อง"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3458
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3479
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3460
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3481
 msgid "Sidebar view"
 msgstr "มุมมองแถบด้านข้าง"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3470
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3491
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3472
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3493
 msgid "Block"
 msgstr "บล็อก"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3534
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3555
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3536
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3557
 msgid "Unable to load this comparison."
 msgstr "ไม่สามารถโหลดการเปรียบเทียบนี้ได้"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3562
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3583
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3564
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3585
 msgid "Unable to reload this comparison."
 msgstr "ไม่สามารถโหลดการเปรียบเทียบนี้อีกครั้งได้"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3602
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3623
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3604
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3625
 msgid "Unable to approve this comparison."
 msgstr "ไม่สามารถอนุมัติการเปรียบเทียบนี้ได้"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3629
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3650
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3631
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3652
 msgid "Compare to current post"
 msgstr "เปรียบเทียบกับโพสต์ปัจจุบัน"
 
@@ -5882,7 +5970,8 @@ msgctxt "verb"
 msgid "Preview"
 msgstr "ดูตัวอย่าง"
 
-#: admin/history_rvy.php:1356, fuzzy
+#: admin/history_rvy.php:1356
+#, fuzzy
 msgctxt "revision date short format"
 msgid "j M @ H:i"
 msgstr "j M @ H:i"

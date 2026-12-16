@@ -310,12 +310,12 @@ function rvy_render_scheduling_log() {
 
 		echo '<div class="notice notice-info"><p>';
 		
-		echo esc_html(_n(
+		echo esc_html(sprintf(_n(
 			'Note: %1$d Revision is scheduled for future publication with legacy triggering.',
 			'Note: %1$d Revisions are scheduled for future publication with legacy triggering.',
 			$legacy_count,
 			'revisionary'
-		));
+		), $legacy_count));
 
 		echo ' <a href="' . esc_url( $url ) . '">';
 		
