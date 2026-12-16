@@ -2,31 +2,31 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: PublishPress Revisions Free 4.3.7\n"
+"Project-Id-Version: PublishPress Revisions Free 3.8.0-rc4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T22:37:56+00:00\n"
-"PO-Revision-Date: 2026-12-10 22:40+0000\n"
+"POT-Creation-Date: 2026-12-16T17:39:07+00:00\n"
+"PO-Revision-Date: 2026-12-16 22:48+0000\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: revisionary\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Language: nl-NL\n"
 
-#: revisionary.php:3
+#: revisionary.php:5
 #. Plugin Name of the plugin
 msgid "PublishPress Revisions Free"
 msgstr "PublishPress Revisions Free"
 
-#: revisionary.php:4
+#: revisionary.php:7
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/revisionary/"
 msgstr "https://publishpress.com/revisionary/"
 
-#: revisionary.php:5
+#: revisionary.php:9
 #. Description of the plugin
 msgid ""
 "Maintain published content with teamwork and precision using the Revisions "
@@ -35,13 +35,13 @@ msgstr ""
 "Onderhoud gepubliceerde inhoud met teamwork en precisie met behulp van het "
 "revisies model om wijzigingen in te dienen, goed te keuren en te plannen."
 
-#: revisionary.php:6
+#: revisionary.php:11
 #: includes/Mcp/bootstrap.php:16
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: revisionary.php:7
+#: revisionary.php:13
 #. Author URI of the plugin
 msgid "https://publishpress.com"
 msgstr "https://publishpress.com"
@@ -84,7 +84,7 @@ msgstr "Migratie van Geplande Revisies voltooid."
 #: admin/action-scheduler_rvy.php:195
 #: admin/admin_rvy.php:284
 #: admin/revision-queue_rvy.php:172
-#: rvy_init-functions.php:382
+#: rvy_init-functions.php:416
 #: visual-compare_rvy.php:176
 msgid "Scheduled Revisions"
 msgstr "Geplande revisies"
@@ -98,7 +98,7 @@ msgstr "Planningslogboek"
 #: admin/class-list-table-archive.php:477
 #: admin/post-edit-block-ui_rvy.php:175
 #: admin/post-edit_rvy.php:136
-#: rvy_init-functions.php:489
+#: rvy_init-functions.php:523
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3204
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3205
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3466
@@ -110,7 +110,7 @@ msgstr "Revisie"
 
 #: admin/action-scheduler_rvy.php:213
 #: admin/class-list-table_rvy.php:2226
-#: admin/history_rvy.php:1445
+#: admin/history_rvy.php:1450
 #: admin/options.php:2443
 #: admin/post-editor-workflow-ui_rvy.php:76
 #: admin/post-editor-workflow-ui_rvy.php:118
@@ -197,7 +197,7 @@ msgstr "Gemiste planning"
 #: admin/action-scheduler_rvy.php:483
 #: admin/class-list-table_rvy.php:1691
 #: admin/revisions.php:72
-#: rvy_init-functions.php:383
+#: rvy_init-functions.php:417
 msgid "Scheduled"
 msgstr "Gepland"
 
@@ -205,8 +205,7 @@ msgstr "Gepland"
 msgid "Scheduler"
 msgstr "Planner"
 
-#: admin/action-scheduler_rvy.php:429
-#, fuzzy
+#: admin/action-scheduler_rvy.php:429, fuzzy
 msgid "WP-Cron"
 msgstr "WP-Cron"
 
@@ -305,12 +304,12 @@ msgstr ""
 "maken. Zie %sdocumentatie%s."
 
 #: admin/admin-posts_rvy.php:208
-#: rvy_init-functions.php:848
+#: rvy_init-functions.php:882
 msgid "The post already has a revision in process."
 msgstr "De post heeft al een revisie in behandeling."
 
 #: admin/admin-posts_rvy.php:213
-#: rvy_init-functions.php:834
+#: rvy_init-functions.php:868
 msgid "Revisions are disabled for posts in this term."
 msgstr "Revisies zijn uitgeschakeld voor berichten in deze term."
 
@@ -329,15 +328,15 @@ msgstr "Nieuwe Revisies"
 #: admin/admin-posts_rvy.php:357
 #: admin/class-list-table_rvy.php:2349
 #: admin/duplicate-capabilities_rvy.php:47
-#: rvy_init-functions.php:283
+#: rvy_init-functions.php:317
 msgid "Duplicate"
 msgstr "Duplicaat"
 
-#: admin/admin-posts_rvy.php:364
+#: admin/admin-posts_rvy.php:367
 #: admin/class-list-table_rvy.php:1065
 #: admin/class-list-table_rvy.php:2338
 #: admin/edit-revision-classic-ui_rvy.php:215
-#: admin/history_rvy.php:1487
+#: admin/history_rvy.php:1492
 #: admin/post-editor-workflow-ui_rvy.php:126
 #: admin/post-editor-workflow-ui_rvy.php:240
 #: admin/RevisionEditSubmitMetabox.php:198
@@ -469,8 +468,7 @@ msgstr "Documentatie"
 msgid "Contact the PublishPress team"
 msgstr "Neem contact op met het PublishPress-team"
 
-#: admin/admin_rvy.php:640
-#, fuzzy
+#: admin/admin_rvy.php:640, fuzzy
 msgid "Contact"
 msgstr "Contact"
 
@@ -492,8 +490,7 @@ msgstr "toon huidige gebruikers (%d)"
 msgid "show eligible users (%d)"
 msgstr "toon in aanmerking komende gebruikers (%d)"
 
-#: admin/agents_checklist_rvy.php:86
-#, fuzzy
+#: admin/agents_checklist_rvy.php:86, fuzzy
 msgid "filter:"
 msgstr "filter:"
 
@@ -569,12 +566,12 @@ msgid "Post Type"
 msgstr "Berichttype"
 
 #: admin/class-list-table-archive.php:479
-#: rvy_init-functions.php:490
+#: rvy_init-functions.php:524
 msgid "Revised By"
 msgstr "Herzien door"
 
 #: admin/class-list-table-archive.php:480
-#: rvy_init-functions.php:491
+#: rvy_init-functions.php:525
 msgid "Revision Date"
 msgstr "Revisiedatum"
 
@@ -663,8 +660,7 @@ msgstr "Bewerking van gepubliceerde Revisie"
 
 #: admin/class-list-table-archive.php:690
 #: functions.php:698
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:421
-#, fuzzy
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:421, fuzzy
 msgid "Autosave"
 msgstr "Autosave"
 
@@ -737,8 +733,7 @@ msgstr "Alle auteurs"
 #: admin/class-list-table-archive.php:1000
 #: admin/class-list-table-archive.php:1178
 #: admin/class-list-table_rvy.php:1080
-#: admin/class-list-table_rvy.php:2074
-#, fuzzy
+#: admin/class-list-table_rvy.php:2074, fuzzy
 msgid "Filter"
 msgstr "Filter"
 
@@ -837,15 +832,14 @@ msgstr "Sorry, je mag dit item niet verwijderen."
 
 #: admin/class-list-table_rvy.php:800
 #: admin/options.php:91
-#: admin/post-editor-workflow-ui_rvy.php:36
-#, fuzzy
+#: admin/post-editor-workflow-ui_rvy.php:36, fuzzy
 msgid "Status"
 msgstr "Status"
 
 #: admin/class-list-table_rvy.php:821
 #: front_rvy.php:746
 #: front_rvy.php:797
-#: rvy_init-functions.php:374
+#: rvy_init-functions.php:408
 msgid "Schedule"
 msgstr "Schema"
 
@@ -856,7 +850,7 @@ msgid "Scheduled publication: %s"
 msgstr "Geplande publicatie: %s"
 
 #: admin/class-list-table_rvy.php:905
-#: admin/history_rvy.php:1357
+#: admin/history_rvy.php:1362
 #, php-format
 msgid "%s ago"
 msgstr "%s geleden"
@@ -881,7 +875,7 @@ msgid "in %s"
 msgstr "in %s"
 
 #: admin/class-list-table_rvy.php:990
-#: admin/history_rvy.php:1124
+#: admin/history_rvy.php:1129
 msgid "No author"
 msgstr "Geen auteur"
 
@@ -948,30 +942,30 @@ msgid "Apply"
 msgstr "Toepassen"
 
 #: admin/class-list-table_rvy.php:1819
-#: admin/history_rvy.php:1518
+#: admin/history_rvy.php:1523
 #: front_rvy.php:749
-#: rvy_init-functions.php:301
-#: rvy_init-functions.php:357
+#: rvy_init-functions.php:335
+#: rvy_init-functions.php:391
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3213
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3234
 msgid "Submit"
 msgstr "Indienen"
 
 #: admin/class-list-table_rvy.php:1824
-#: admin/history_rvy.php:1443
+#: admin/history_rvy.php:1448
 #: front_rvy.php:746
 #: front_rvy.php:784
 #: front_rvy.php:818
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:441
-#: includes/visual-post-compare/visual-post-compare.php:390
-#: rvy_init-functions.php:287
-#: rvy_init-functions.php:305
-#: rvy_init-functions.php:343
-#: rvy_init-functions.php:344
-#: rvy_init-functions.php:360
-#: rvy_init-functions.php:361
+#: includes/visual-post-compare/visual-post-compare.php:380
+#: rvy_init-functions.php:321
+#: rvy_init-functions.php:339
 #: rvy_init-functions.php:377
 #: rvy_init-functions.php:378
+#: rvy_init-functions.php:394
+#: rvy_init-functions.php:395
+#: rvy_init-functions.php:411
+#: rvy_init-functions.php:412
 msgid "Approve"
 msgstr "Goedkeuren"
 
@@ -1187,13 +1181,13 @@ msgstr "Vergelijk %s van \"%s\""
 msgid "Return to editor"
 msgstr "Terug naar editor"
 
-#: admin/history_rvy.php:579
+#: admin/history_rvy.php:584
 #: admin/options.php:90
 #: admin/restrict-editor-features.php:102
 msgid "Title"
 msgstr "Titel"
 
-#: admin/history_rvy.php:580
+#: admin/history_rvy.php:585
 #: admin/options.php:90
 #: admin/restrict-editor-features.php:108
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3384
@@ -1201,101 +1195,101 @@ msgstr "Titel"
 msgid "Content"
 msgstr "Inhoud"
 
-#: admin/history_rvy.php:581
+#: admin/history_rvy.php:586
 #: admin/options.php:93
 #: admin/restrict-editor-features.php:161
 msgid "Excerpt"
 msgstr "Uittreksel"
 
-#: admin/history_rvy.php:729
-#: admin/history_rvy.php:732
+#: admin/history_rvy.php:734
+#: admin/history_rvy.php:737
 msgid "(no title)"
 msgstr "(geen titel)"
 
-#: admin/history_rvy.php:845
+#: admin/history_rvy.php:850
 #: admin/options.php:193
 msgid "Post Date"
 msgstr "Berichtdatum"
 
-#: admin/history_rvy.php:846
+#: admin/history_rvy.php:851
 msgid "Post Parent"
 msgstr "Hoofd van bericht"
 
-#: admin/history_rvy.php:847
+#: admin/history_rvy.php:852
 msgid "Menu Order"
 msgstr "Menuvolgorde"
 
-#: admin/history_rvy.php:848
+#: admin/history_rvy.php:853
 msgid "Comment Status"
 msgstr "Reactiestatus"
 
-#: admin/history_rvy.php:849
+#: admin/history_rvy.php:854
 msgid "Ping Status"
 msgstr "Ping status"
 
-#: admin/history_rvy.php:992
+#: admin/history_rvy.php:997
 msgid "Page Template"
 msgstr "Pagina template"
 
-#: admin/history_rvy.php:995
+#: admin/history_rvy.php:1000
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2664
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2685
 msgid "Featured Image"
 msgstr "Uitgelichte afbeelding"
 
-#: admin/history_rvy.php:999
+#: admin/history_rvy.php:1004
 msgid "Beaver Builder Data"
 msgstr "Beaver Builder gegevens"
 
-#: admin/history_rvy.php:1000
+#: admin/history_rvy.php:1005
 msgid "Beaver Builder Settings"
 msgstr "Beaver Builder instellingen"
 
-#: admin/history_rvy.php:1079
+#: admin/history_rvy.php:1084
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3444
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3465
 msgid "No changes detected."
 msgstr "Geen wijzigingen gedetecteerd."
 
-#: admin/history_rvy.php:1272
+#: admin/history_rvy.php:1277
 msgid "Scheduled for "
 msgstr "Gepland voor "
 
-#: admin/history_rvy.php:1277
+#: admin/history_rvy.php:1282
 msgid "Requested for "
 msgstr "Aangevraagd voor "
 
-#: admin/history_rvy.php:1282
+#: admin/history_rvy.php:1287
 msgid "Modified "
 msgstr "Gewijzigd "
 
-#: admin/history_rvy.php:1287
+#: admin/history_rvy.php:1292
 #, php-format
 msgid "%s%s ago"
 msgstr "%s%s geleden"
 
-#: admin/history_rvy.php:1287
+#: admin/history_rvy.php:1292
 #, php-format
 msgid "%s%s from now"
 msgstr "Over %s%s"
 
-#: admin/history_rvy.php:1443
+#: admin/history_rvy.php:1448
 msgid "Preview / Approve"
 msgstr "Voorbeeld/goedkeuren"
 
-#: admin/history_rvy.php:1487
+#: admin/history_rvy.php:1492
 msgid "Edit revision"
 msgstr "Bewerk revisie"
 
-#: admin/history_rvy.php:1585
+#: admin/history_rvy.php:1590
 msgid "Preview / Restore"
 msgstr "Voorbeeld/terugzetten"
 
-#: admin/history_rvy.php:1592
+#: admin/history_rvy.php:1597
 msgid "Manage"
 msgstr "Beheren"
 
-#: admin/history_rvy.php:1593
+#: admin/history_rvy.php:1598
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1429
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1450
 msgid "List"
@@ -1315,8 +1309,7 @@ msgstr "Datum"
 msgid "Parent"
 msgstr "Ouder"
 
-#: admin/options.php:92
-#, fuzzy
+#: admin/options.php:92, fuzzy
 msgid "Slug"
 msgstr "Slug"
 
@@ -1343,8 +1336,7 @@ msgid "Categories"
 msgstr "Categorieën"
 
 #: admin/options.php:95
-#: admin/restrict-editor-features.php:136
-#, fuzzy
+#: admin/restrict-editor-features.php:136, fuzzy
 msgid "Tags"
 msgstr "Tags"
 
@@ -1870,8 +1862,7 @@ msgstr "Dit posttype ondersteunt geen verdere revisies."
 msgid "PRO: Revisions Pro is required for this post type (opens in a new tab)"
 msgstr "PRO: Revisions Pro is vereist voor dit posttype (open in een nieuw tabblad)"
 
-#: admin/options.php:816
-#, fuzzy
+#: admin/options.php:816, fuzzy
 msgid "PRO"
 msgstr "PRO"
 
@@ -2024,8 +2015,7 @@ msgstr "Leer Meer"
 msgid "Revision statuses settings preview"
 msgstr "Voorbeeld van revisiestatusinstellingen"
 
-#: admin/options.php:1219
-#, fuzzy
+#: admin/options.php:1219, fuzzy
 msgid "Pro Plugin"
 msgstr "Pro Plugin"
 
@@ -2117,8 +2107,9 @@ msgid "Management"
 msgstr "Beheer"
 
 #: admin/options.php:1404
+#, fuzzy
 msgid "Disable"
-msgstr "Uitschakelen"
+msgstr "Tabel"
 
 #: admin/options.php:1462
 msgid "Duplicate Post capabilities"
@@ -2643,8 +2634,7 @@ msgstr "Verwijder"
 
 #: admin/options.php:2305
 #: admin/options.php:2380
-#: admin/options.php:2381
-#, fuzzy
+#: admin/options.php:2381, fuzzy
 msgid "Reset"
 msgstr "Reset"
 
@@ -2921,13 +2911,11 @@ msgid "Blocks"
 msgstr "Blokken"
 
 #: admin/options.php:2725
-#: admin/options.php:3008
-#, fuzzy
+#: admin/options.php:3008, fuzzy
 msgid "Cache"
 msgstr "Cache"
 
-#: admin/options.php:2728
-#, fuzzy
+#: admin/options.php:2728, fuzzy
 msgid "E-Commerce"
 msgstr "E-Commerce"
 
@@ -2946,14 +2934,12 @@ msgid "Multilingual"
 msgstr "Meertalig"
 
 #: admin/options.php:2742
-#: admin/options.php:3013
-#, fuzzy
+#: admin/options.php:3013, fuzzy
 msgid "SEO"
 msgstr "SEO"
 
 #: admin/options.php:2745
-#: admin/options.php:3016
-#, fuzzy
+#: admin/options.php:3016, fuzzy
 msgid "Workflow"
 msgstr "Workflow"
 
@@ -2987,8 +2973,7 @@ msgstr ""
 "Alle instellingen in dit formulier (inclusief die op niet-geselecteerde "
 "tabs) worden teruggezet naar de standaardinstellingen. Weet je het zeker?"
 
-#: admin/options.php:3009
-#, fuzzy
+#: admin/options.php:3009, fuzzy
 msgid "Commerce"
 msgstr "Commerce"
 
@@ -3000,13 +2985,11 @@ msgstr "Formulier"
 msgid "Multilang"
 msgstr "Meertalig"
 
-#: admin/options.php:3014
-#, fuzzy
+#: admin/options.php:3014, fuzzy
 msgid "Slider"
 msgstr "Slider"
 
-#: admin/options.php:3031
-#, fuzzy
+#: admin/options.php:3031, fuzzy
 msgid "Pro"
 msgstr "Pro"
 
@@ -3147,10 +3130,10 @@ msgid "Approve and Publish"
 msgstr "Goedkeuren en Publiceren"
 
 #: admin/post-editor-workflow-ui_rvy.php:140
-#: rvy_init-functions.php:302
-#: rvy_init-functions.php:321
-#: rvy_init-functions.php:358
-#: rvy_init-functions.php:375
+#: rvy_init-functions.php:336
+#: rvy_init-functions.php:355
+#: rvy_init-functions.php:392
+#: rvy_init-functions.php:409
 msgid "Update in progress..."
 msgstr "Bijwerken in uitvoering..."
 
@@ -3163,13 +3146,13 @@ msgid "Decline Revision"
 msgstr "Revisie Afwijzen"
 
 #: admin/post-editor-workflow-ui_rvy.php:180
-#: rvy_init-functions.php:291
-#: rvy_init-functions.php:309
-#: rvy_init-functions.php:327
-#: rvy_init-functions.php:347
-#: rvy_init-functions.php:364
+#: rvy_init-functions.php:325
+#: rvy_init-functions.php:343
+#: rvy_init-functions.php:361
 #: rvy_init-functions.php:381
-#: rvy_init-functions.php:494
+#: rvy_init-functions.php:398
+#: rvy_init-functions.php:415
+#: rvy_init-functions.php:528
 msgid "Update Revision"
 msgstr "Update revisie"
 
@@ -3183,8 +3166,7 @@ msgid "Error Creating Revision"
 msgstr "Fout bij maken revisie"
 
 #: admin/post-editor-workflow-ui_rvy.php:255
-#: admin/post-editor-workflow-ui_rvy.php:275
-#, fuzzy
+#: admin/post-editor-workflow-ui_rvy.php:275, fuzzy
 msgid "Update"
 msgstr "Update"
 
@@ -3245,8 +3227,7 @@ msgstr "Opgeslagen revisie bekijken"
 msgid "Status & visibility"
 msgstr "Status & zichtbaarheid"
 
-#: admin/restrict-editor-features.php:126
-#, fuzzy
+#: admin/restrict-editor-features.php:126, fuzzy
 msgid "Permalink"
 msgstr "Permalink"
 
@@ -3458,8 +3439,8 @@ msgstr[1] "%s revisies niet gepland."
 #, php-format
 msgid "%s revision published."
 msgid_plural "%s revisions published."
-msgstr[0] "%s revisie gepubliceerd."
-msgstr[1] "%s revisies gepubliceerd."
+msgstr[0] " (Bericht Auteur: %s)"
+msgstr[1] ""
 
 #: admin/revision-queue_rvy.php:165
 #, php-format
@@ -3593,8 +3574,7 @@ msgstr "Verplaats naar prullenbak"
 msgid "Preview revision in progress"
 msgstr "Voorbeeld van revisie in uitvoering"
 
-#: admin/RevisionEditSubmitMetabox.php:149
-#, fuzzy
+#: admin/RevisionEditSubmitMetabox.php:149, fuzzy
 msgid "Status:"
 msgstr "Status:"
 
@@ -3668,7 +3648,7 @@ msgstr "De revisie is opgeslagen, maar de workflowstatus kon niet worden gewijzi
 
 #: builder-schema_rvy.php:7
 #: revision-creation_rvy.php:311
-#: rvy_init-functions.php:813
+#: rvy_init-functions.php:847
 msgid ""
 "Page Builder integration requires Revisions Pro to be set to standard "
 "storage schema."
@@ -3797,13 +3777,11 @@ msgstr "Cache wissen bij publicatie van revisie"
 msgid "Support immediate and scheduled publication"
 msgstr "Ondersteun onmiddellijke en geplande publicatie"
 
-#: classes/PublishPress/IntegrationCards.php:367
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:367, fuzzy
 msgid "Avada Builder"
 msgstr "Avada Builder"
 
-#: classes/PublishPress/IntegrationCards.php:368
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:368, fuzzy
 msgid "WPBakery Page Builder"
 msgstr "WPBakery Page Builder"
 
@@ -3835,23 +3813,19 @@ msgstr "Visueel vergelijken van wijzigingen"
 msgid "Revision preview with builder styling"
 msgstr "Revisievoorbeeld met builder-styling"
 
-#: classes/PublishPress/IntegrationCards.php:369
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:369, fuzzy
 msgid "SiteOrigin Page Builder"
 msgstr "SiteOrigin Page Builder"
 
-#: classes/PublishPress/IntegrationCards.php:370
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:370, fuzzy
 msgid "SeedProd"
 msgstr "SeedProd"
 
-#: classes/PublishPress/IntegrationCards.php:371
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:371, fuzzy
 msgid "Breakdance"
 msgstr "Breakdance"
 
-#: classes/PublishPress/IntegrationCards.php:372
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:372, fuzzy
 msgid "Bricks"
 msgstr "Bricks"
 
@@ -3863,38 +3837,31 @@ msgstr "Dien revisies in bij blokken"
 msgid "Revision preview with block styling"
 msgstr "Revisievoorbeeld met blok-styling"
 
-#: classes/PublishPress/IntegrationCards.php:385
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:385, fuzzy
 msgid "Kadence Blocks"
 msgstr "Kadence Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:386
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:386, fuzzy
 msgid "Spectra Legacy"
 msgstr "Spectra Legacy"
 
-#: classes/PublishPress/IntegrationCards.php:387
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:387, fuzzy
 msgid "Otter Blocks"
 msgstr "Otter Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:388
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:388, fuzzy
 msgid "Essential Blocks"
 msgstr "Essential Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:389
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:389, fuzzy
 msgid "Stackable"
 msgstr "Stackable"
 
-#: classes/PublishPress/IntegrationCards.php:390
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:390, fuzzy
 msgid "Ultimate Blocks"
 msgstr "Ultimate Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:391
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:391, fuzzy
 msgid "PublishPress Blocks"
 msgstr "PublishPress Blocks"
 
@@ -3903,43 +3870,35 @@ msgstr "PublishPress Blocks"
 msgid "Integration with %s."
 msgstr "Integratie met %s."
 
-#: classes/PublishPress/IntegrationCards.php:432
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:432, fuzzy
 msgid "LiteSpeed Cache"
 msgstr "LiteSpeed Cache"
 
-#: classes/PublishPress/IntegrationCards.php:433
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:433, fuzzy
 msgid "WP Fastest Cache"
 msgstr "WP Fastest Cache"
 
-#: classes/PublishPress/IntegrationCards.php:434
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:434, fuzzy
 msgid "WP Super Cache"
 msgstr "WP Super Cache"
 
-#: classes/PublishPress/IntegrationCards.php:435
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:435, fuzzy
 msgid "WP-Optimize"
 msgstr "WP-Optimize"
 
-#: classes/PublishPress/IntegrationCards.php:436
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:436, fuzzy
 msgid "W3 Total Cache"
 msgstr "W3 Total Cache"
 
-#: classes/PublishPress/IntegrationCards.php:437
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:437, fuzzy
 msgid "Breeze"
 msgstr "Breeze"
 
-#: classes/PublishPress/IntegrationCards.php:438
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:438, fuzzy
 msgid "SpeedyCache"
 msgstr "SpeedyCache"
 
-#: classes/PublishPress/IntegrationCards.php:463
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:463, fuzzy
 msgid "PublishPress Cart"
 msgstr "PublishPress Cart"
 
@@ -3962,8 +3921,7 @@ msgstr "Geavanceerde aangepaste velden"
 msgid "Compatibility with ACF custom fields."
 msgstr "Compatibiliteit met ACF aangepaste velden."
 
-#: classes/PublishPress/Revisionary.php:124
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:124, fuzzy
 msgid "ACF Extended"
 msgstr "ACF Extended"
 
@@ -3980,8 +3938,7 @@ msgid "Correct field display on Compare screen"
 msgstr "Correcte veldweergave op het vergelijkingsscherm"
 
 #: classes/PublishPress/Revisionary.php:138
-#: includes/CoreAdmin.php:202
-#, fuzzy
+#: includes/CoreAdmin.php:202, fuzzy
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
@@ -3989,8 +3946,7 @@ msgstr "Beaver Builder"
 msgid "Integration with Beaver Builder's front end editor."
 msgstr "Integratie met de front-end editor van Beaver Builder."
 
-#: classes/PublishPress/Revisionary.php:154
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:154, fuzzy
 msgid "Divi"
 msgstr "Divi"
 
@@ -3999,8 +3955,7 @@ msgid "Integration with Divi Builder and Divi Theme."
 msgstr "Integratie met Divi Builder en Divi Theme."
 
 #: classes/PublishPress/Revisionary.php:170
-#: includes/CoreAdmin.php:200
-#, fuzzy
+#: includes/CoreAdmin.php:200, fuzzy
 msgid "Elementor"
 msgstr "Elementor"
 
@@ -4008,8 +3963,7 @@ msgstr "Elementor"
 msgid "Integration with Elementor's front end editor."
 msgstr "Integratie met de front-end editor van Elementor."
 
-#: classes/PublishPress/Revisionary.php:186
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:186, fuzzy
 msgid "Nitro Pack"
 msgstr "Nitro Pack"
 
@@ -4018,8 +3972,7 @@ msgid "Compatibility with Nitro Pack cache."
 msgstr "Compatibiliteit met Nitro Pack cache."
 
 #: classes/PublishPress/Revisionary.php:200
-#: includes/CoreAdmin.php:204
-#, fuzzy
+#: includes/CoreAdmin.php:204, fuzzy
 msgid "Pods"
 msgstr "Pods"
 
@@ -4027,8 +3980,7 @@ msgstr "Pods"
 msgid "Compatibility with Pods custom fields."
 msgstr "Compatibiliteit met Pods aangepaste velden."
 
-#: classes/PublishPress/Revisionary.php:215
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:215, fuzzy
 msgid "Polylang"
 msgstr "Polylang"
 
@@ -4044,8 +3996,7 @@ msgstr "Revisies dragen Polylang-gegevens over"
 msgid "Translation retained on Revision approval"
 msgstr "Vertaling behouden bij goedkeuring van revisie"
 
-#: classes/PublishPress/Revisionary.php:229
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:229, fuzzy
 msgid "PublishPress Planner"
 msgstr "PublishPress Planner"
 
@@ -4071,8 +4022,7 @@ msgid "Compatible with Product Variations"
 msgstr "Compatibel met Productvariaties"
 
 #: classes/PublishPress/Revisionary.php:258
-#: includes/CoreAdmin.php:206
-#, fuzzy
+#: includes/CoreAdmin.php:206, fuzzy
 msgid "WPML"
 msgstr "WPML"
 
@@ -4088,13 +4038,11 @@ msgstr "Taal specifieke revisies"
 msgid "Translation Management integration"
 msgstr "Integratie van Vertaalbeheer"
 
-#: classes/PublishPress/Revisionary.php:272
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:272, fuzzy
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: classes/PublishPress/Revisionary.php:273
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:273, fuzzy
 msgid "."
 msgstr "."
 
@@ -4213,7 +4161,7 @@ msgid "Revision status: %s"
 msgstr "Revisiestatus: %s"
 
 #: front_rvy.php:854
-#: rvy_init-functions.php:464
+#: rvy_init-functions.php:498
 msgid "Publish Now"
 msgstr "Nu publiceer"
 
@@ -4284,8 +4232,8 @@ msgstr "Gebruik de workflowcontroles voor Revisies om de revisiestatus te wijzig
 msgid "You are not allowed to publish this post type."
 msgstr "U bent niet gemachtigd om dit post type te publiceren."
 
-#: functions.php:1453
-#: rvy_init-functions.php:492
+#: functions.php:1510
+#: rvy_init-functions.php:526
 msgid "Post Author"
 msgstr "Bericht auteur"
 
@@ -4306,8 +4254,7 @@ msgstr ""
 "Upgrade naar PublishPress Revisions Pro voor integratie met belangrijke "
 "functies van deze plugins:"
 
-#: includes/CoreAdmin.php:201
-#, fuzzy
+#: includes/CoreAdmin.php:201, fuzzy
 msgid "Divi Builder"
 msgstr "Divi Builder"
 
@@ -4647,7 +4594,7 @@ msgid "Modified: "
 msgstr "Gewijzigd: "
 
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:208
-#: includes/visual-post-compare/visual-post-compare.php:202
+#: includes/visual-post-compare/visual-post-compare.php:192
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3135
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3156
 msgid "Post Date: "
@@ -4753,7 +4700,7 @@ msgstr "U bent niet toegestaan om de revisies te bekijken."
 
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:86
 #: includes/visual-post-compare/visual-post-compare.php:61
-#: includes/visual-post-compare/visual-post-compare.php:325
+#: includes/visual-post-compare/visual-post-compare.php:315
 msgid "You are not allowed to view the revision."
 msgstr "U bent niet toegestaan om de revisie te bekijken."
 
@@ -4761,7 +4708,7 @@ msgstr "U bent niet toegestaan om de revisie te bekijken."
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:112
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:179
 #: includes/visual-post-compare/visual-post-compare.php:51
-#: includes/visual-post-compare/visual-post-compare.php:306
+#: includes/visual-post-compare/visual-post-compare.php:296
 msgid "Invalid revision ID."
 msgstr "Ongeldig revisie-ID."
 
@@ -4778,12 +4725,12 @@ msgstr "De revisie kon niet worden goedgekeurd."
 msgid "The revision has been approved and scheduled for publication."
 msgstr "De revisie is goedgekeurd en gepland voor publicatie."
 
-#: includes/visual-post-compare/visual-post-compare.php:319
-#: includes/visual-post-compare/visual-post-compare.php:325
-#: includes/visual-post-compare/visual-post-compare.php:330
-#: includes/visual-post-compare/visual-post-compare.php:338
-#: includes/visual-post-compare/visual-post-compare.php:383
-#: includes/visual-post-compare/visual-post-compare.php:482
+#: includes/visual-post-compare/visual-post-compare.php:309
+#: includes/visual-post-compare/visual-post-compare.php:315
+#: includes/visual-post-compare/visual-post-compare.php:320
+#: includes/visual-post-compare/visual-post-compare.php:328
+#: includes/visual-post-compare/visual-post-compare.php:373
+#: includes/visual-post-compare/visual-post-compare.php:472
 #: visual-compare_rvy.php:13
 #: visual-compare_rvy.php:14
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3615
@@ -4791,11 +4738,11 @@ msgstr "De revisie is goedgekeurd en gepland voor publicatie."
 msgid "Compare Revisions"
 msgstr "Vergelijk Revisies"
 
-#: includes/visual-post-compare/visual-post-compare.php:330
+#: includes/visual-post-compare/visual-post-compare.php:320
 msgid "You are not allowed to view this comparison."
 msgstr "U bent niet toegestaan om deze vergelijking te bekijken."
 
-#: includes/visual-post-compare/visual-post-compare.php:483
+#: includes/visual-post-compare/visual-post-compare.php:473
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3541
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3562
 msgid "Loading comparison…"
@@ -4872,256 +4819,255 @@ msgstr "U bent niet toegestaan deze post te herzien."
 msgid "You are not allowed to change the author of this revision."
 msgstr "Je mag de auteur van deze revisie niet wijzigen."
 
-#: rvy_init-functions.php:281
-#: rvy_init-functions.php:293
+#: rvy_init-functions.php:315
+#: rvy_init-functions.php:327
 msgid "Working Copy"
 msgstr "Werkkopie"
 
-#: rvy_init-functions.php:282
+#: rvy_init-functions.php:316
 msgid "Create Working Copy"
 msgstr "Werkkopie maken"
 
-#: rvy_init-functions.php:284
+#: rvy_init-functions.php:318
 msgid "Creating Working Copy..."
 msgstr "Werkkopie aan het maken..."
 
-#: rvy_init-functions.php:285
+#: rvy_init-functions.php:319
 msgid "Working Copy ready"
 msgstr "Werkkopie gereed"
 
-#: rvy_init-functions.php:286
-#: rvy_init-functions.php:304
+#: rvy_init-functions.php:320
+#: rvy_init-functions.php:338
 msgid "Approve Changes"
 msgstr "Wijzigingen goedkeuren"
 
-#: rvy_init-functions.php:288
-#: rvy_init-functions.php:306
+#: rvy_init-functions.php:322
+#: rvy_init-functions.php:340
 msgid "Approving Changes..."
 msgstr "Wijzigingen goedkeuren..."
 
-#: rvy_init-functions.php:289
-#: rvy_init-functions.php:307
-#: rvy_init-functions.php:325
+#: rvy_init-functions.php:323
+#: rvy_init-functions.php:341
+#: rvy_init-functions.php:359
 msgid "Publish Changes"
 msgstr "Wijzigingen publiceren"
 
-#: rvy_init-functions.php:290
-#: rvy_init-functions.php:308
-#: rvy_init-functions.php:326
-#: rvy_init-functions.php:346
-#: rvy_init-functions.php:363
+#: rvy_init-functions.php:324
+#: rvy_init-functions.php:342
+#: rvy_init-functions.php:360
 #: rvy_init-functions.php:380
+#: rvy_init-functions.php:397
+#: rvy_init-functions.php:414
 msgid "Save Revision"
 msgstr "Revisie opslaan"
 
-#: rvy_init-functions.php:292
+#: rvy_init-functions.php:326
 msgid "Working Copies"
 msgstr "Werkkopieën"
 
-#: rvy_init-functions.php:294
+#: rvy_init-functions.php:328
 #, php-format
 msgid "Working Copies <span class=\"count\">(%d)</span>"
 msgid_plural "Working Copies <span class=\"count\">(%d)</span>"
 msgstr[0] "Werkversies <span class=\"count\">(%d)</span>"
 msgstr[1] "Werkversies <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:299
-#: rvy_init-functions.php:311
+#: rvy_init-functions.php:333
+#: rvy_init-functions.php:345
 msgid "Change Request"
 msgstr "Wijzigingsverzoek"
 
-#: rvy_init-functions.php:300
+#: rvy_init-functions.php:334
 msgid "Submit Change Request"
 msgstr "Wijzigingsverzoek indienen"
 
-#: rvy_init-functions.php:303
+#: rvy_init-functions.php:337
 msgid "Changes Submitted"
 msgstr "Wijzigingen ingediend"
 
-#: rvy_init-functions.php:310
+#: rvy_init-functions.php:344
 msgid "Change Requests"
 msgstr "Wijziging aanvraag"
 
-#: rvy_init-functions.php:312
+#: rvy_init-functions.php:346
 #, php-format
 msgid "Change Requests <span class=\"count\">(%d)</span>"
 msgid_plural "Change Requests <span class=\"count\">(%d)</span>"
 msgstr[0] "Wijzigingsverzoeken <span class=\"count\">(%d)</span>"
 msgstr[1] "Wijzigingsverzoeken <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:313
+#: rvy_init-functions.php:347
 msgid "Enable Change Requests"
 msgstr "Wijzigingsverzoeken inschakelen"
 
-#: rvy_init-functions.php:318
-#: rvy_init-functions.php:329
+#: rvy_init-functions.php:352
+#: rvy_init-functions.php:363
 msgid "Scheduled Change"
 msgstr "Geplande wijziging"
 
-#: rvy_init-functions.php:319
-#: rvy_init-functions.php:320
-#: rvy_init-functions.php:323
-#: rvy_init-functions.php:324
+#: rvy_init-functions.php:353
+#: rvy_init-functions.php:354
+#: rvy_init-functions.php:357
+#: rvy_init-functions.php:358
 msgid "Schedule Changes"
 msgstr "Wijzigingen plannen"
 
-#: rvy_init-functions.php:322
+#: rvy_init-functions.php:356
 msgid "Changes are Scheduled."
 msgstr "Wijzigingen zijn gepland."
 
-#: rvy_init-functions.php:328
+#: rvy_init-functions.php:362
 msgid "Scheduled Changes"
 msgstr "Geplande wijzigingen"
 
-#: rvy_init-functions.php:330
+#: rvy_init-functions.php:364
 #, php-format
 msgid "Scheduled <span class=\"count\">(%d)</span>"
 msgid_plural "Scheduled <span class=\"count\">(%d)</span>"
 msgstr[0] "Gepland <span class=\"count\">(%d)</span>"
 msgstr[1] "Gepland <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:338
+#: rvy_init-functions.php:372
 msgid "Unsubmitted Revision"
 msgstr "Niet ingediende revisie"
 
-#: rvy_init-functions.php:339
-#: rvy_init-functions.php:340
+#: rvy_init-functions.php:373
+#: rvy_init-functions.php:374
 msgid "Create Revision"
 msgstr "Herziening Aanmaken"
 
-#: rvy_init-functions.php:341
+#: rvy_init-functions.php:375
 msgid "Creating Revision..."
 msgstr "Revisie aanmaken..."
 
-#: rvy_init-functions.php:342
+#: rvy_init-functions.php:376
 msgid "The Revision is ready to edit."
 msgstr "De revisie is gereed om te bewerken."
 
-#: rvy_init-functions.php:342
+#: rvy_init-functions.php:376
 msgid "Revision ready to edit."
 msgstr "Revisie klaar om te bewerken."
 
-#: rvy_init-functions.php:343
-#: rvy_init-functions.php:345
-#: rvy_init-functions.php:360
-#: rvy_init-functions.php:362
 #: rvy_init-functions.php:377
 #: rvy_init-functions.php:379
+#: rvy_init-functions.php:394
+#: rvy_init-functions.php:396
+#: rvy_init-functions.php:411
+#: rvy_init-functions.php:413
 msgid "Publish Revision"
 msgstr "Revisie publiceren"
 
-#: rvy_init-functions.php:348
+#: rvy_init-functions.php:382
 msgid "Unsubmitted Revisions"
 msgstr "Niet ingediende revisies"
 
-#: rvy_init-functions.php:349
+#: rvy_init-functions.php:383
 msgid "Not Submitted"
 msgstr "Niet ingediend"
 
-#: rvy_init-functions.php:350
+#: rvy_init-functions.php:384
 #, php-format
 msgid "Not Submitted <span class=\"count\">(%s)</span>"
 msgid_plural "Not Submitted <span class=\"count\">(%s)</span>"
 msgstr[0] "Niet Ingediend <span class=\"count\">(%s)</span>"
 msgstr[1] "Niet Ingediend <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:355
+#: rvy_init-functions.php:389
 msgid "Submitted Revision"
 msgstr "Ingediende revisie"
 
-#: rvy_init-functions.php:356
-#: rvy_init-functions.php:497
+#: rvy_init-functions.php:390
+#: rvy_init-functions.php:531
 msgid "Submit Revision"
 msgstr "Revisie indienen"
 
-#: rvy_init-functions.php:359
+#: rvy_init-functions.php:393
 msgid "The Revision is Submitted"
 msgstr "De revisie is ingediend"
 
-#: rvy_init-functions.php:359
+#: rvy_init-functions.php:393
 msgid "Revision Submitted"
 msgstr "Revisie Ingediend"
 
-#: rvy_init-functions.php:365
+#: rvy_init-functions.php:399
 #: visual-compare_rvy.php:161
 msgid "Submitted Revisions"
 msgstr "Ingediende revisies"
 
-#: rvy_init-functions.php:366
+#: rvy_init-functions.php:400
 msgid "Submitted"
 msgstr "Ingediend"
 
-#: rvy_init-functions.php:367
+#: rvy_init-functions.php:401
 #, php-format
 msgid "Submitted <span class=\"count\">(%s)</span>"
 msgid_plural "Submitted <span class=\"count\">(%s)</span>"
 msgstr[0] "Ingediend <span class=\"count\">(%s)</span>"
 msgstr[1] "Ingediend <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:372
+#: rvy_init-functions.php:406
 msgid "Scheduled Revision"
 msgstr "Geplande revisie"
 
-#: rvy_init-functions.php:373
+#: rvy_init-functions.php:407
 msgid "Schedule Revision"
 msgstr "Revisie inplannen"
 
-#: rvy_init-functions.php:376
+#: rvy_init-functions.php:410
 msgid "The Revision is Scheduled"
 msgstr "De revisie is gepland"
 
-#: rvy_init-functions.php:376
+#: rvy_init-functions.php:410
 msgid "Revision Scheduled"
 msgstr "Revisie gepland"
 
-#: rvy_init-functions.php:384
+#: rvy_init-functions.php:418
 #, php-format
 msgid "Scheduled <span class=\"count\">(%s)</span>"
 msgid_plural "Scheduled <span class=\"count\">(%s)</span>"
 msgstr[0] "Gepland <span class=\"count\">(%s)</span>"
 msgstr[1] "Gepland <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:484
+#: rvy_init-functions.php:518
 #, php-format
 msgid "%sMy Copies & Changes%s(%s)"
 msgid_plural "%sMy Copies & Changes%s(%s)"
 msgstr[0] "%sMijn Kopieën & Wijzigingen%s(%s)"
 msgstr[1] "%sMijn Kopieën & Wijzigingen%s(%s)"
 
-#: rvy_init-functions.php:485
+#: rvy_init-functions.php:519
 #, php-format
 msgid "%sMy Revisions%s(%s)"
 msgid_plural "%sMy Revisions%s(%s)"
 msgstr[0] "%sMijn Revisies%s(%s)"
 msgstr[1] "%sMijn Revisies%s(%s)"
 
-#: rvy_init-functions.php:487
+#: rvy_init-functions.php:521
 #, php-format
 msgid "%sRevisions to My Posts%s(%s)</span>"
 msgid_plural "%sRevisions to My Posts%s(%s)"
 msgstr[0] "%sRevisies van Mijn Berichten%s(%s)</span>"
 msgstr[1] "%sRevisies van Mijn Berichten%s(%s)"
 
-#: rvy_init-functions.php:493
+#: rvy_init-functions.php:527
 msgid "Published Post"
 msgstr "Gepubliceerd bericht"
 
-#: rvy_init-functions.php:498
+#: rvy_init-functions.php:532
 msgid "Submit Changes"
 msgstr "Wijzigingen indienen"
 
-#: rvy_init-functions.php:730
-#, fuzzy
+#: rvy_init-functions.php:764, fuzzy
 msgid "Revisor"
 msgstr "Revisor"
 
-#: rvy_init-functions.php:827
+#: rvy_init-functions.php:861
 msgid "Only published synced patterns support new revisions."
 msgstr ""
 "Alleen gepubliceerde gesynchroniseerde patronen ondersteunen nieuwe "
 "revisies."
 
-#: rvy_init-functions.php:861
+#: rvy_init-functions.php:895
 msgid ""
 "The unfiltered_html capability is required to create a revision of this "
 "post."
@@ -5129,7 +5075,7 @@ msgstr ""
 "De unfiltered_html-mogelijkheid is vereist om een revisie van dit bericht "
 "te maken."
 
-#: rvy_init-functions.php:1458
+#: rvy_init-functions.php:1492
 msgid "Revision Workflow"
 msgstr "Revisie workflow"
 
@@ -5549,8 +5495,7 @@ msgid "change"
 msgstr "verander"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1287
-#: includes/visual-post-compare/visual-post-compare-standalone.js:1287
-#, fuzzy
+#: includes/visual-post-compare/visual-post-compare-standalone.js:1287, fuzzy
 msgid "link"
 msgstr "link"
 
@@ -5804,16 +5749,14 @@ msgid "Image"
 msgstr "Afbeelding"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2602
-#: includes/visual-post-compare/visual-post-compare-standalone.js:2623
-#, fuzzy
+#: includes/visual-post-compare/visual-post-compare-standalone.js:2623, fuzzy
 msgid "Link"
 msgstr "Link"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2618
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3472
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2639
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3493
-#, fuzzy
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3493, fuzzy
 msgid "Info"
 msgstr "Info"
 
@@ -6025,8 +5968,7 @@ msgctxt "revisions"
 msgid "Compare"
 msgstr "Vergelijken"
 
-#: admin/class-list-table-archive.php:1130
-#, fuzzy
+#: admin/class-list-table-archive.php:1130, fuzzy
 msgctxt "revisions"
 msgid "Diff"
 msgstr "Diff"
@@ -6049,7 +5991,7 @@ msgstr "Afwijzen"
 #: admin/class-list-table-archive.php:1146
 #: admin/class-list-table_rvy.php:1098
 #: admin/class-list-table_rvy.php:2389
-#: admin/history_rvy.php:1586
+#: admin/history_rvy.php:1591
 #: admin/post-edit_rvy.php:191
 #: admin/revision-ui_rvy.php:280
 #: admin/revision-ui_rvy.php:322
@@ -6057,8 +5999,7 @@ msgctxt "verb"
 msgid "Preview"
 msgstr "Voorbeeld"
 
-#: admin/history_rvy.php:1356
-#, fuzzy
+#: admin/history_rvy.php:1361, fuzzy
 msgctxt "revision date short format"
 msgid "j M @ H:i"
 msgstr "j M @ H:i"
@@ -6112,8 +6053,7 @@ msgctxt "post revision"
 msgid "%1$s by %2$s"
 msgstr "%1$s door %2$s"
 
-#: rvy_init-functions.php:742
-#, fuzzy
+#: rvy_init-functions.php:776, fuzzy
 msgctxt "User role"
 msgid "Revisor"
 msgstr "Revisor"

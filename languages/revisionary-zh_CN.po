@@ -2,44 +2,44 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: PublishPress Revisions Free 4.3.7\n"
+"Project-Id-Version: PublishPress Revisions Free 3.8.0-rc4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T22:37:56+00:00\n"
-"PO-Revision-Date: 2026-12-10 22:40+0000\n"
+"POT-Creation-Date: 2026-11-19T17:53:04+00:00\n"
+"PO-Revision-Date: 2026-12-16 22:49+0000\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: revisionary\n"
 "Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: revisionary.php:3
+#: revisionary.php:5
 #. Plugin Name of the plugin
 msgid "PublishPress Revisions Free"
 msgstr "PublishPress Revisions Free"
 
-#: revisionary.php:4
+#: revisionary.php:7
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/revisionary/"
 msgstr "https://publishpress.com/revisionary/"
 
-#: revisionary.php:5
+#: revisionary.php:9
 #. Description of the plugin
 msgid ""
 "Maintain published content with teamwork and precision using the Revisions "
 "model to submit, approve and schedule changes."
 msgstr "使用修订模型与团队合作和精准维护发布的内容，以提交、批准和安排更改。"
 
-#: revisionary.php:6
+#: revisionary.php:11
 #: includes/Mcp/bootstrap.php:16
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: revisionary.php:7
+#: revisionary.php:13
 #. Author URI of the plugin
 msgid "https://publishpress.com"
 msgstr "https://publishpress.com"
@@ -81,7 +81,7 @@ msgstr "已完成已安排修订迁移。"
 #: admin/action-scheduler_rvy.php:195
 #: admin/admin_rvy.php:284
 #: admin/revision-queue_rvy.php:172
-#: rvy_init-functions.php:382
+#: rvy_init-functions.php:416
 #: visual-compare_rvy.php:176
 msgid "Scheduled Revisions"
 msgstr "计划的修订"
@@ -95,7 +95,7 @@ msgstr "调度日志"
 #: admin/class-list-table-archive.php:477
 #: admin/post-edit-block-ui_rvy.php:175
 #: admin/post-edit_rvy.php:136
-#: rvy_init-functions.php:489
+#: rvy_init-functions.php:523
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3204
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3205
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3466
@@ -107,7 +107,7 @@ msgstr "修订"
 
 #: admin/action-scheduler_rvy.php:213
 #: admin/class-list-table_rvy.php:2226
-#: admin/history_rvy.php:1445
+#: admin/history_rvy.php:1450
 #: admin/options.php:2443
 #: admin/post-editor-workflow-ui_rvy.php:76
 #: admin/post-editor-workflow-ui_rvy.php:118
@@ -160,8 +160,13 @@ msgstr "查看预览"
 msgid ""
 "Note: %1$d Revision is scheduled for future publication with legacy "
 "triggering."
-msgid_plural "Note: %1$d Revisions are scheduled for future publication with legacy triggering."
-msgstr[0] "注意：有 %1$d 个修订版本已使用旧版触发机制安排在未来发布。"
+msgid_plural ""
+msgstr[0] ""
+"Note: %1$d Revisions are scheduled for future publication with legacy "
+"triggering."
+msgstr[0] ""
+"Note: %1$d Revisions are scheduled for future publication with legacy "
+"triggering."
 
 #: admin/action-scheduler_rvy.php:322
 msgid "Migrate it to Action Scheduler for better reliability"
@@ -184,7 +189,7 @@ msgstr "错过的安排"
 #: admin/action-scheduler_rvy.php:483
 #: admin/class-list-table_rvy.php:1691
 #: admin/revisions.php:72
-#: rvy_init-functions.php:383
+#: rvy_init-functions.php:417
 msgid "Scheduled"
 msgstr "已安排"
 
@@ -192,8 +197,7 @@ msgstr "已安排"
 msgid "Scheduler"
 msgstr "调度程序"
 
-#: admin/action-scheduler_rvy.php:429
-#, fuzzy
+#: admin/action-scheduler_rvy.php:429, fuzzy
 msgid "WP-Cron"
 msgstr "WP-Cron"
 
@@ -288,12 +292,12 @@ msgid ""
 msgstr "需要 unfiltered_html 权限才能创建此帖子的修订。请参阅 %s文档%s。"
 
 #: admin/admin-posts_rvy.php:208
-#: rvy_init-functions.php:848
+#: rvy_init-functions.php:882
 msgid "The post already has a revision in process."
 msgstr "该帖子已经有一个正在进行的修订。"
 
 #: admin/admin-posts_rvy.php:213
-#: rvy_init-functions.php:834
+#: rvy_init-functions.php:868
 msgid "Revisions are disabled for posts in this term."
 msgstr "此术语中的帖子已禁用修订。"
 
@@ -312,15 +316,15 @@ msgstr "新修订"
 #: admin/admin-posts_rvy.php:357
 #: admin/class-list-table_rvy.php:2349
 #: admin/duplicate-capabilities_rvy.php:47
-#: rvy_init-functions.php:283
+#: rvy_init-functions.php:317
 msgid "Duplicate"
 msgstr "重复"
 
-#: admin/admin-posts_rvy.php:364
+#: admin/admin-posts_rvy.php:367
 #: admin/class-list-table_rvy.php:1065
 #: admin/class-list-table_rvy.php:2338
 #: admin/edit-revision-classic-ui_rvy.php:215
-#: admin/history_rvy.php:1487
+#: admin/history_rvy.php:1492
 #: admin/post-editor-workflow-ui_rvy.php:126
 #: admin/post-editor-workflow-ui_rvy.php:240
 #: admin/RevisionEditSubmitMetabox.php:198
@@ -546,12 +550,12 @@ msgid "Post Type"
 msgstr "Post Type"
 
 #: admin/class-list-table-archive.php:479
-#: rvy_init-functions.php:490
+#: rvy_init-functions.php:524
 msgid "Revised By"
 msgstr "修订人"
 
 #: admin/class-list-table-archive.php:480
-#: rvy_init-functions.php:491
+#: rvy_init-functions.php:525
 msgid "Revision Date"
 msgstr "修订日期"
 
@@ -818,7 +822,7 @@ msgstr "状态"
 #: admin/class-list-table_rvy.php:821
 #: front_rvy.php:746
 #: front_rvy.php:797
-#: rvy_init-functions.php:374
+#: rvy_init-functions.php:408
 msgid "Schedule"
 msgstr "时间表"
 
@@ -829,7 +833,7 @@ msgid "Scheduled publication: %s"
 msgstr "计划发布： %s"
 
 #: admin/class-list-table_rvy.php:905
-#: admin/history_rvy.php:1357
+#: admin/history_rvy.php:1362
 #, php-format
 msgid "%s ago"
 msgstr "%s 前"
@@ -854,7 +858,7 @@ msgid "in %s"
 msgstr "在 %s 中"
 
 #: admin/class-list-table_rvy.php:990
-#: admin/history_rvy.php:1124
+#: admin/history_rvy.php:1129
 msgid "No author"
 msgstr "无作者"
 
@@ -921,30 +925,30 @@ msgid "Apply"
 msgstr "应用"
 
 #: admin/class-list-table_rvy.php:1819
-#: admin/history_rvy.php:1518
+#: admin/history_rvy.php:1523
 #: front_rvy.php:749
-#: rvy_init-functions.php:301
-#: rvy_init-functions.php:357
+#: rvy_init-functions.php:335
+#: rvy_init-functions.php:391
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3213
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3234
 msgid "Submit"
 msgstr "提交"
 
 #: admin/class-list-table_rvy.php:1824
-#: admin/history_rvy.php:1443
+#: admin/history_rvy.php:1448
 #: front_rvy.php:746
 #: front_rvy.php:784
 #: front_rvy.php:818
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:441
-#: includes/visual-post-compare/visual-post-compare.php:390
-#: rvy_init-functions.php:287
-#: rvy_init-functions.php:305
-#: rvy_init-functions.php:343
-#: rvy_init-functions.php:344
-#: rvy_init-functions.php:360
-#: rvy_init-functions.php:361
+#: includes/visual-post-compare/visual-post-compare.php:380
+#: rvy_init-functions.php:321
+#: rvy_init-functions.php:339
 #: rvy_init-functions.php:377
 #: rvy_init-functions.php:378
+#: rvy_init-functions.php:394
+#: rvy_init-functions.php:395
+#: rvy_init-functions.php:411
+#: rvy_init-functions.php:412
 msgid "Approve"
 msgstr "批准"
 
@@ -1160,13 +1164,13 @@ msgstr "比较 %s 的 \"%s\""
 msgid "Return to editor"
 msgstr "返回编辑器"
 
-#: admin/history_rvy.php:579
+#: admin/history_rvy.php:584
 #: admin/options.php:90
 #: admin/restrict-editor-features.php:102
 msgid "Title"
 msgstr "标题"
 
-#: admin/history_rvy.php:580
+#: admin/history_rvy.php:585
 #: admin/options.php:90
 #: admin/restrict-editor-features.php:108
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3384
@@ -1174,101 +1178,101 @@ msgstr "标题"
 msgid "Content"
 msgstr "内容"
 
-#: admin/history_rvy.php:581
+#: admin/history_rvy.php:586
 #: admin/options.php:93
 #: admin/restrict-editor-features.php:161
 msgid "Excerpt"
 msgstr "摘要"
 
-#: admin/history_rvy.php:729
-#: admin/history_rvy.php:732
+#: admin/history_rvy.php:734
+#: admin/history_rvy.php:737
 msgid "(no title)"
 msgstr "(无标题)"
 
-#: admin/history_rvy.php:845
+#: admin/history_rvy.php:850
 #: admin/options.php:193
 msgid "Post Date"
 msgstr "发布日期"
 
-#: admin/history_rvy.php:846
+#: admin/history_rvy.php:851
 msgid "Post Parent"
 msgstr "父帖子"
 
-#: admin/history_rvy.php:847
+#: admin/history_rvy.php:852
 msgid "Menu Order"
 msgstr "菜单顺序"
 
-#: admin/history_rvy.php:848
+#: admin/history_rvy.php:853
 msgid "Comment Status"
 msgstr "评论状态"
 
-#: admin/history_rvy.php:849
+#: admin/history_rvy.php:854
 msgid "Ping Status"
 msgstr "Ping 状态"
 
-#: admin/history_rvy.php:992
+#: admin/history_rvy.php:997
 msgid "Page Template"
 msgstr "页面模板"
 
-#: admin/history_rvy.php:995
+#: admin/history_rvy.php:1000
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2664
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2685
 msgid "Featured Image"
 msgstr "特色图片"
 
-#: admin/history_rvy.php:999
+#: admin/history_rvy.php:1004
 msgid "Beaver Builder Data"
 msgstr "Beaver Builder 数据"
 
-#: admin/history_rvy.php:1000
+#: admin/history_rvy.php:1005
 msgid "Beaver Builder Settings"
 msgstr "Beaver Builder 设置"
 
-#: admin/history_rvy.php:1079
+#: admin/history_rvy.php:1084
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3444
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3465
 msgid "No changes detected."
 msgstr "未检测到更改。"
 
-#: admin/history_rvy.php:1272
+#: admin/history_rvy.php:1277
 msgid "Scheduled for "
 msgstr "定于 "
 
-#: admin/history_rvy.php:1277
+#: admin/history_rvy.php:1282
 msgid "Requested for "
 msgstr "请求于 "
 
-#: admin/history_rvy.php:1282
+#: admin/history_rvy.php:1287
 msgid "Modified "
 msgstr "修改于 "
 
-#: admin/history_rvy.php:1287
+#: admin/history_rvy.php:1292
 #, php-format
 msgid "%s%s ago"
 msgstr "%s%s 前"
 
-#: admin/history_rvy.php:1287
+#: admin/history_rvy.php:1292
 #, php-format
 msgid "%s%s from now"
 msgstr "%s%s 后"
 
-#: admin/history_rvy.php:1443
+#: admin/history_rvy.php:1448
 msgid "Preview / Approve"
 msgstr "预览 / 通过"
 
-#: admin/history_rvy.php:1487
+#: admin/history_rvy.php:1492
 msgid "Edit revision"
 msgstr "编辑修订"
 
-#: admin/history_rvy.php:1585
+#: admin/history_rvy.php:1590
 msgid "Preview / Restore"
 msgstr "预览 / 恢复"
 
-#: admin/history_rvy.php:1592
+#: admin/history_rvy.php:1597
 msgid "Manage"
 msgstr "管理"
 
-#: admin/history_rvy.php:1593
+#: admin/history_rvy.php:1598
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1429
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1450
 msgid "List"
@@ -2740,8 +2744,7 @@ msgid "Multilingual"
 msgstr "多语言"
 
 #: admin/options.php:2742
-#: admin/options.php:3013
-#, fuzzy
+#: admin/options.php:3013, fuzzy
 msgid "SEO"
 msgstr "SEO"
 
@@ -2791,8 +2794,7 @@ msgstr "多语言"
 msgid "Slider"
 msgstr "滑块"
 
-#: admin/options.php:3031
-#, fuzzy
+#: admin/options.php:3031, fuzzy
 msgid "Pro"
 msgstr "Pro"
 
@@ -2928,10 +2930,10 @@ msgid "Approve and Publish"
 msgstr "批准并发布"
 
 #: admin/post-editor-workflow-ui_rvy.php:140
-#: rvy_init-functions.php:302
-#: rvy_init-functions.php:321
-#: rvy_init-functions.php:358
-#: rvy_init-functions.php:375
+#: rvy_init-functions.php:336
+#: rvy_init-functions.php:355
+#: rvy_init-functions.php:392
+#: rvy_init-functions.php:409
 msgid "Update in progress..."
 msgstr "更新进行中..."
 
@@ -2944,13 +2946,13 @@ msgid "Decline Revision"
 msgstr "拒绝修订"
 
 #: admin/post-editor-workflow-ui_rvy.php:180
-#: rvy_init-functions.php:291
-#: rvy_init-functions.php:309
-#: rvy_init-functions.php:327
-#: rvy_init-functions.php:347
-#: rvy_init-functions.php:364
+#: rvy_init-functions.php:325
+#: rvy_init-functions.php:343
+#: rvy_init-functions.php:361
 #: rvy_init-functions.php:381
-#: rvy_init-functions.php:494
+#: rvy_init-functions.php:398
+#: rvy_init-functions.php:415
+#: rvy_init-functions.php:528
 msgid "Update Revision"
 msgstr "更新修订"
 
@@ -3416,7 +3418,7 @@ msgstr "修订已保存，但其工作流状态无法更改。"
 
 #: builder-schema_rvy.php:7
 #: revision-creation_rvy.php:311
-#: rvy_init-functions.php:813
+#: rvy_init-functions.php:847
 msgid ""
 "Page Builder integration requires Revisions Pro to be set to standard "
 "storage schema."
@@ -3543,13 +3545,11 @@ msgstr "在修订发布时清除缓存"
 msgid "Support immediate and scheduled publication"
 msgstr "支持即时和定时发布"
 
-#: classes/PublishPress/IntegrationCards.php:367
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:367, fuzzy
 msgid "Avada Builder"
 msgstr "Avada Builder"
 
-#: classes/PublishPress/IntegrationCards.php:368
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:368, fuzzy
 msgid "WPBakery Page Builder"
 msgstr "WPBakery Page Builder"
 
@@ -3581,23 +3581,19 @@ msgstr "可视化比较更改"
 msgid "Revision preview with builder styling"
 msgstr "带有构建器样式的修订预览"
 
-#: classes/PublishPress/IntegrationCards.php:369
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:369, fuzzy
 msgid "SiteOrigin Page Builder"
 msgstr "SiteOrigin Page Builder"
 
-#: classes/PublishPress/IntegrationCards.php:370
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:370, fuzzy
 msgid "SeedProd"
 msgstr "SeedProd"
 
-#: classes/PublishPress/IntegrationCards.php:371
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:371, fuzzy
 msgid "Breakdance"
 msgstr "Breakdance"
 
-#: classes/PublishPress/IntegrationCards.php:372
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:372, fuzzy
 msgid "Bricks"
 msgstr "Bricks"
 
@@ -3609,38 +3605,31 @@ msgstr "提交修订到区块"
 msgid "Revision preview with block styling"
 msgstr "带有区块样式的修订预览"
 
-#: classes/PublishPress/IntegrationCards.php:385
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:385, fuzzy
 msgid "Kadence Blocks"
 msgstr "Kadence Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:386
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:386, fuzzy
 msgid "Spectra Legacy"
 msgstr "Spectra Legacy"
 
-#: classes/PublishPress/IntegrationCards.php:387
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:387, fuzzy
 msgid "Otter Blocks"
 msgstr "Otter Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:388
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:388, fuzzy
 msgid "Essential Blocks"
 msgstr "Essential Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:389
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:389, fuzzy
 msgid "Stackable"
 msgstr "Stackable"
 
-#: classes/PublishPress/IntegrationCards.php:390
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:390, fuzzy
 msgid "Ultimate Blocks"
 msgstr "Ultimate Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:391
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:391, fuzzy
 msgid "PublishPress Blocks"
 msgstr "PublishPress Blocks"
 
@@ -3649,43 +3638,35 @@ msgstr "PublishPress Blocks"
 msgid "Integration with %s."
 msgstr "与 %s 集成。"
 
-#: classes/PublishPress/IntegrationCards.php:432
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:432, fuzzy
 msgid "LiteSpeed Cache"
 msgstr "LiteSpeed Cache"
 
-#: classes/PublishPress/IntegrationCards.php:433
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:433, fuzzy
 msgid "WP Fastest Cache"
 msgstr "WP Fastest Cache"
 
-#: classes/PublishPress/IntegrationCards.php:434
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:434, fuzzy
 msgid "WP Super Cache"
 msgstr "WP Super Cache"
 
-#: classes/PublishPress/IntegrationCards.php:435
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:435, fuzzy
 msgid "WP-Optimize"
 msgstr "WP-Optimize"
 
-#: classes/PublishPress/IntegrationCards.php:436
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:436, fuzzy
 msgid "W3 Total Cache"
 msgstr "W3 Total Cache"
 
-#: classes/PublishPress/IntegrationCards.php:437
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:437, fuzzy
 msgid "Breeze"
 msgstr "Breeze"
 
-#: classes/PublishPress/IntegrationCards.php:438
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:438, fuzzy
 msgid "SpeedyCache"
 msgstr "SpeedyCache"
 
-#: classes/PublishPress/IntegrationCards.php:463
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:463, fuzzy
 msgid "PublishPress Cart"
 msgstr "PublishPress Cart"
 
@@ -3700,8 +3681,7 @@ msgid "Product revisions"
 msgstr "产品修订"
 
 #: classes/PublishPress/Revisionary.php:109
-#: includes/CoreAdmin.php:203
-#, fuzzy
+#: includes/CoreAdmin.php:203, fuzzy
 msgid "Advanced Custom Fields"
 msgstr "Advanced Custom Fields"
 
@@ -3709,8 +3689,7 @@ msgstr "Advanced Custom Fields"
 msgid "Compatibility with ACF custom fields."
 msgstr "与ACF自定义字段兼容。"
 
-#: classes/PublishPress/Revisionary.php:124
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:124, fuzzy
 msgid "ACF Extended"
 msgstr "ACF Extended"
 
@@ -3727,8 +3706,7 @@ msgid "Correct field display on Compare screen"
 msgstr "在比较屏幕上正确显示字段"
 
 #: classes/PublishPress/Revisionary.php:138
-#: includes/CoreAdmin.php:202
-#, fuzzy
+#: includes/CoreAdmin.php:202, fuzzy
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
@@ -3736,8 +3714,7 @@ msgstr "Beaver Builder"
 msgid "Integration with Beaver Builder's front end editor."
 msgstr "与Beaver Builder的前端编辑器集成。"
 
-#: classes/PublishPress/Revisionary.php:154
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:154, fuzzy
 msgid "Divi"
 msgstr "Divi"
 
@@ -3746,8 +3723,7 @@ msgid "Integration with Divi Builder and Divi Theme."
 msgstr "与Divi Builder和Divi主题集成。"
 
 #: classes/PublishPress/Revisionary.php:170
-#: includes/CoreAdmin.php:200
-#, fuzzy
+#: includes/CoreAdmin.php:200, fuzzy
 msgid "Elementor"
 msgstr "Elementor"
 
@@ -3755,8 +3731,7 @@ msgstr "Elementor"
 msgid "Integration with Elementor's front end editor."
 msgstr "与Elementor的前端编辑器集成。"
 
-#: classes/PublishPress/Revisionary.php:186
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:186, fuzzy
 msgid "Nitro Pack"
 msgstr "Nitro Pack"
 
@@ -3765,8 +3740,7 @@ msgid "Compatibility with Nitro Pack cache."
 msgstr "与Nitro Pack缓存兼容。"
 
 #: classes/PublishPress/Revisionary.php:200
-#: includes/CoreAdmin.php:204
-#, fuzzy
+#: includes/CoreAdmin.php:204, fuzzy
 msgid "Pods"
 msgstr "Pods"
 
@@ -3774,8 +3748,7 @@ msgstr "Pods"
 msgid "Compatibility with Pods custom fields."
 msgstr "与Pods自定义字段兼容。"
 
-#: classes/PublishPress/Revisionary.php:215
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:215, fuzzy
 msgid "Polylang"
 msgstr "Polylang"
 
@@ -3791,8 +3764,7 @@ msgstr "修订携带Polylang数据"
 msgid "Translation retained on Revision approval"
 msgstr "修订批准时保留翻译"
 
-#: classes/PublishPress/Revisionary.php:229
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:229, fuzzy
 msgid "PublishPress Planner"
 msgstr "PublishPress Planner"
 
@@ -3818,8 +3790,7 @@ msgid "Compatible with Product Variations"
 msgstr "与产品变体兼容"
 
 #: classes/PublishPress/Revisionary.php:258
-#: includes/CoreAdmin.php:206
-#, fuzzy
+#: includes/CoreAdmin.php:206, fuzzy
 msgid "WPML"
 msgstr "WPML"
 
@@ -3835,13 +3806,11 @@ msgstr "特定语言的修订"
 msgid "Translation Management integration"
 msgstr "翻译管理集成"
 
-#: classes/PublishPress/Revisionary.php:272
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:272, fuzzy
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: classes/PublishPress/Revisionary.php:273
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:273, fuzzy
 msgid "."
 msgstr "."
 
@@ -3957,7 +3926,7 @@ msgid "Revision status: %s"
 msgstr "修订状态：%s"
 
 #: front_rvy.php:854
-#: rvy_init-functions.php:464
+#: rvy_init-functions.php:498
 msgid "Publish Now"
 msgstr "立即发布"
 
@@ -4026,8 +3995,8 @@ msgstr "使用修订工作流控制来更改修订状态。"
 msgid "You are not allowed to publish this post type."
 msgstr "您不允许发布此帖子类型。"
 
-#: functions.php:1453
-#: rvy_init-functions.php:492
+#: functions.php:1510
+#: rvy_init-functions.php:526
 msgid "Post Author"
 msgstr "文章作者"
 
@@ -4044,8 +4013,7 @@ msgid ""
 "these plugins:"
 msgstr "升级到PublishPress Revisions Pro，以便与这些插件的关键功能集成："
 
-#: includes/CoreAdmin.php:201
-#, fuzzy
+#: includes/CoreAdmin.php:201, fuzzy
 msgid "Divi Builder"
 msgstr "Divi Builder"
 
@@ -4351,7 +4319,7 @@ msgid "Modified: "
 msgstr "修改日期："
 
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:208
-#: includes/visual-post-compare/visual-post-compare.php:202
+#: includes/visual-post-compare/visual-post-compare.php:192
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3135
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3156
 msgid "Post Date: "
@@ -4457,7 +4425,7 @@ msgstr "您没有权限查看修订。"
 
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:86
 #: includes/visual-post-compare/visual-post-compare.php:61
-#: includes/visual-post-compare/visual-post-compare.php:325
+#: includes/visual-post-compare/visual-post-compare.php:315
 msgid "You are not allowed to view the revision."
 msgstr "您没有权限查看该修订。"
 
@@ -4465,7 +4433,7 @@ msgstr "您没有权限查看该修订。"
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:112
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:179
 #: includes/visual-post-compare/visual-post-compare.php:51
-#: includes/visual-post-compare/visual-post-compare.php:306
+#: includes/visual-post-compare/visual-post-compare.php:296
 msgid "Invalid revision ID."
 msgstr "无效的修订 ID。"
 
@@ -4482,12 +4450,12 @@ msgstr "该修订无法被批准。"
 msgid "The revision has been approved and scheduled for publication."
 msgstr "该修订已被批准并安排发布。"
 
-#: includes/visual-post-compare/visual-post-compare.php:319
-#: includes/visual-post-compare/visual-post-compare.php:325
-#: includes/visual-post-compare/visual-post-compare.php:330
-#: includes/visual-post-compare/visual-post-compare.php:338
-#: includes/visual-post-compare/visual-post-compare.php:383
-#: includes/visual-post-compare/visual-post-compare.php:482
+#: includes/visual-post-compare/visual-post-compare.php:309
+#: includes/visual-post-compare/visual-post-compare.php:315
+#: includes/visual-post-compare/visual-post-compare.php:320
+#: includes/visual-post-compare/visual-post-compare.php:328
+#: includes/visual-post-compare/visual-post-compare.php:373
+#: includes/visual-post-compare/visual-post-compare.php:472
 #: visual-compare_rvy.php:13
 #: visual-compare_rvy.php:14
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3615
@@ -4495,11 +4463,11 @@ msgstr "该修订已被批准并安排发布。"
 msgid "Compare Revisions"
 msgstr "比较版本"
 
-#: includes/visual-post-compare/visual-post-compare.php:330
+#: includes/visual-post-compare/visual-post-compare.php:320
 msgid "You are not allowed to view this comparison."
 msgstr "您没有权限查看此比较。"
 
-#: includes/visual-post-compare/visual-post-compare.php:483
+#: includes/visual-post-compare/visual-post-compare.php:473
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3541
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3562
 msgid "Loading comparison…"
@@ -4574,250 +4542,250 @@ msgstr "您不允许修订此帖子。"
 msgid "You are not allowed to change the author of this revision."
 msgstr "您没有权限更改此修订的作者。"
 
-#: rvy_init-functions.php:281
-#: rvy_init-functions.php:293
+#: rvy_init-functions.php:315
+#: rvy_init-functions.php:327
 msgid "Working Copy"
 msgstr "工作副本"
 
-#: rvy_init-functions.php:282
+#: rvy_init-functions.php:316
 msgid "Create Working Copy"
 msgstr "创建工作副本"
 
-#: rvy_init-functions.php:284
+#: rvy_init-functions.php:318
 msgid "Creating Working Copy..."
 msgstr "正在创建工作副本..."
 
-#: rvy_init-functions.php:285
+#: rvy_init-functions.php:319
 msgid "Working Copy ready"
 msgstr "工作副本已准备好"
 
-#: rvy_init-functions.php:286
-#: rvy_init-functions.php:304
+#: rvy_init-functions.php:320
+#: rvy_init-functions.php:338
 msgid "Approve Changes"
 msgstr "批准更改"
 
-#: rvy_init-functions.php:288
-#: rvy_init-functions.php:306
+#: rvy_init-functions.php:322
+#: rvy_init-functions.php:340
 msgid "Approving Changes..."
 msgstr "正在批准更改..."
 
-#: rvy_init-functions.php:289
-#: rvy_init-functions.php:307
-#: rvy_init-functions.php:325
+#: rvy_init-functions.php:323
+#: rvy_init-functions.php:341
+#: rvy_init-functions.php:359
 msgid "Publish Changes"
 msgstr "发布更改"
 
-#: rvy_init-functions.php:290
-#: rvy_init-functions.php:308
-#: rvy_init-functions.php:326
-#: rvy_init-functions.php:346
-#: rvy_init-functions.php:363
+#: rvy_init-functions.php:324
+#: rvy_init-functions.php:342
+#: rvy_init-functions.php:360
 #: rvy_init-functions.php:380
+#: rvy_init-functions.php:397
+#: rvy_init-functions.php:414
 msgid "Save Revision"
 msgstr "保存修订"
 
-#: rvy_init-functions.php:292
+#: rvy_init-functions.php:326
 msgid "Working Copies"
 msgstr "工作副本"
 
-#: rvy_init-functions.php:294
+#: rvy_init-functions.php:328
 #, php-format
 msgid "Working Copies <span class=\"count\">(%d)</span>"
 msgid_plural "Working Copies <span class=\"count\">(%d)</span>"
 msgstr[0] "工作副本 <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:299
-#: rvy_init-functions.php:311
+#: rvy_init-functions.php:333
+#: rvy_init-functions.php:345
 msgid "Change Request"
 msgstr "变更请求"
 
-#: rvy_init-functions.php:300
+#: rvy_init-functions.php:334
 msgid "Submit Change Request"
 msgstr "提交变更请求"
 
-#: rvy_init-functions.php:303
+#: rvy_init-functions.php:337
 msgid "Changes Submitted"
 msgstr "更改已提交"
 
-#: rvy_init-functions.php:310
+#: rvy_init-functions.php:344
 msgid "Change Requests"
 msgstr "变更请求"
 
-#: rvy_init-functions.php:312
+#: rvy_init-functions.php:346
 #, php-format
 msgid "Change Requests <span class=\"count\">(%d)</span>"
 msgid_plural "Change Requests <span class=\"count\">(%d)</span>"
 msgstr[0] "变更请求 <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:313
+#: rvy_init-functions.php:347
 msgid "Enable Change Requests"
 msgstr "启用变更请求"
 
-#: rvy_init-functions.php:318
-#: rvy_init-functions.php:329
+#: rvy_init-functions.php:352
+#: rvy_init-functions.php:363
 msgid "Scheduled Change"
 msgstr "计划变更"
 
-#: rvy_init-functions.php:319
-#: rvy_init-functions.php:320
-#: rvy_init-functions.php:323
-#: rvy_init-functions.php:324
+#: rvy_init-functions.php:353
+#: rvy_init-functions.php:354
+#: rvy_init-functions.php:357
+#: rvy_init-functions.php:358
 msgid "Schedule Changes"
 msgstr "调度更改"
 
-#: rvy_init-functions.php:322
+#: rvy_init-functions.php:356
 msgid "Changes are Scheduled."
 msgstr "更改已调度。"
 
-#: rvy_init-functions.php:328
+#: rvy_init-functions.php:362
 msgid "Scheduled Changes"
 msgstr "已计划的更改"
 
-#: rvy_init-functions.php:330
+#: rvy_init-functions.php:364
 #, php-format
 msgid "Scheduled <span class=\"count\">(%d)</span>"
 msgid_plural "Scheduled <span class=\"count\">(%d)</span>"
 msgstr[0] "已计划 <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:338
+#: rvy_init-functions.php:372
 msgid "Unsubmitted Revision"
 msgstr "未提交的修订"
 
-#: rvy_init-functions.php:339
-#: rvy_init-functions.php:340
+#: rvy_init-functions.php:373
+#: rvy_init-functions.php:374
 msgid "Create Revision"
 msgstr "创建修订"
 
-#: rvy_init-functions.php:341
+#: rvy_init-functions.php:375
 msgid "Creating Revision..."
 msgstr "正在创建修订..."
 
-#: rvy_init-functions.php:342
+#: rvy_init-functions.php:376
 msgid "The Revision is ready to edit."
 msgstr "修订已准备好编辑。"
 
-#: rvy_init-functions.php:342
+#: rvy_init-functions.php:376
 msgid "Revision ready to edit."
 msgstr "修订准备编辑。"
 
-#: rvy_init-functions.php:343
-#: rvy_init-functions.php:345
-#: rvy_init-functions.php:360
-#: rvy_init-functions.php:362
 #: rvy_init-functions.php:377
 #: rvy_init-functions.php:379
+#: rvy_init-functions.php:394
+#: rvy_init-functions.php:396
+#: rvy_init-functions.php:411
+#: rvy_init-functions.php:413
 msgid "Publish Revision"
 msgstr "发布修订"
 
-#: rvy_init-functions.php:348
+#: rvy_init-functions.php:382
 msgid "Unsubmitted Revisions"
 msgstr "未提交的修订"
 
-#: rvy_init-functions.php:349
+#: rvy_init-functions.php:383
 msgid "Not Submitted"
 msgstr "未提交"
 
-#: rvy_init-functions.php:350
+#: rvy_init-functions.php:384
 #, php-format
 msgid "Not Submitted <span class=\"count\">(%s)</span>"
 msgid_plural "Not Submitted <span class=\"count\">(%s)</span>"
 msgstr[0] "未提交 <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:355
+#: rvy_init-functions.php:389
 msgid "Submitted Revision"
 msgstr "已提交的修订"
 
-#: rvy_init-functions.php:356
-#: rvy_init-functions.php:497
+#: rvy_init-functions.php:390
+#: rvy_init-functions.php:531
 msgid "Submit Revision"
 msgstr "提交修订"
 
-#: rvy_init-functions.php:359
+#: rvy_init-functions.php:393
 msgid "The Revision is Submitted"
 msgstr "修订已提交"
 
-#: rvy_init-functions.php:359
+#: rvy_init-functions.php:393
 msgid "Revision Submitted"
 msgstr "修订已提交"
 
-#: rvy_init-functions.php:365
+#: rvy_init-functions.php:399
 #: visual-compare_rvy.php:161
 msgid "Submitted Revisions"
 msgstr "提交的修订"
 
-#: rvy_init-functions.php:366
+#: rvy_init-functions.php:400
 msgid "Submitted"
 msgstr "已提交"
 
-#: rvy_init-functions.php:367
+#: rvy_init-functions.php:401
 #, php-format
 msgid "Submitted <span class=\"count\">(%s)</span>"
 msgid_plural "Submitted <span class=\"count\">(%s)</span>"
 msgstr[0] "已提交 <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:372
+#: rvy_init-functions.php:406
 msgid "Scheduled Revision"
 msgstr "计划修订"
 
-#: rvy_init-functions.php:373
+#: rvy_init-functions.php:407
 msgid "Schedule Revision"
 msgstr "调度修订"
 
-#: rvy_init-functions.php:376
+#: rvy_init-functions.php:410
 msgid "The Revision is Scheduled"
 msgstr "修订已调度"
 
-#: rvy_init-functions.php:376
+#: rvy_init-functions.php:410
 msgid "Revision Scheduled"
 msgstr "修订已调度"
 
-#: rvy_init-functions.php:384
+#: rvy_init-functions.php:418
 #, php-format
 msgid "Scheduled <span class=\"count\">(%s)</span>"
 msgid_plural "Scheduled <span class=\"count\">(%s)</span>"
 msgstr[0] "已调度 <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:484
+#: rvy_init-functions.php:518
 #, php-format
 msgid "%sMy Copies & Changes%s(%s)"
 msgid_plural "%sMy Copies & Changes%s(%s)"
 msgstr[0] "%s我的副本和更改%s(%s)"
 
-#: rvy_init-functions.php:485
+#: rvy_init-functions.php:519
 #, php-format
 msgid "%sMy Revisions%s(%s)"
 msgid_plural "%sMy Revisions%s(%s)"
 msgstr[0] "%s我的修订%s(%s)"
 
-#: rvy_init-functions.php:487
+#: rvy_init-functions.php:521
 #, php-format
 msgid "%sRevisions to My Posts%s(%s)</span>"
 msgid_plural "%sRevisions to My Posts%s(%s)"
 msgstr[0] "%s对我的文章的修订%s(%s)</span>"
 
-#: rvy_init-functions.php:493
+#: rvy_init-functions.php:527
 msgid "Published Post"
 msgstr "已发布的文章"
 
-#: rvy_init-functions.php:498
+#: rvy_init-functions.php:532
 msgid "Submit Changes"
 msgstr "提交更改"
 
-#: rvy_init-functions.php:730
+#: rvy_init-functions.php:764
 msgid "Revisor"
 msgstr "修订者"
 
-#: rvy_init-functions.php:827
+#: rvy_init-functions.php:861
 msgid "Only published synced patterns support new revisions."
 msgstr "只有已发布的同步模式支持新修订。"
 
-#: rvy_init-functions.php:861
+#: rvy_init-functions.php:895
 msgid ""
 "The unfiltered_html capability is required to create a revision of this "
 "post."
 msgstr "需要 unfiltered_html 权限才能创建此文章的修订。"
 
-#: rvy_init-functions.php:1458
+#: rvy_init-functions.php:1492
 msgid "Revision Workflow"
 msgstr "修订工作流"
 
@@ -5720,7 +5688,7 @@ msgstr "拒绝"
 #: admin/class-list-table-archive.php:1146
 #: admin/class-list-table_rvy.php:1098
 #: admin/class-list-table_rvy.php:2389
-#: admin/history_rvy.php:1586
+#: admin/history_rvy.php:1591
 #: admin/post-edit_rvy.php:191
 #: admin/revision-ui_rvy.php:280
 #: admin/revision-ui_rvy.php:322
@@ -5728,8 +5696,7 @@ msgctxt "verb"
 msgid "Preview"
 msgstr "预览"
 
-#: admin/history_rvy.php:1356
-#, fuzzy
+#: admin/history_rvy.php:1361, fuzzy
 msgctxt "revision date short format"
 msgid "j M @ H:i"
 msgstr "j M @ H:i"
@@ -5783,7 +5750,7 @@ msgctxt "post revision"
 msgid "%1$s by %2$s"
 msgstr "%1$s 由 %2$s"
 
-#: rvy_init-functions.php:742
+#: rvy_init-functions.php:776
 msgctxt "User role"
 msgid "Revisor"
 msgstr "修订者"

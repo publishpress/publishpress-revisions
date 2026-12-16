@@ -2,44 +2,43 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: PublishPress Revisions Free 4.3.7\n"
+"Project-Id-Version: PublishPress Revisions Free 3.8.1-rc\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T22:37:56+00:00\n"
-"PO-Revision-Date: 2026-12-10 22:40+0000\n"
+"POT-Creation-Date: 2026-10-29T04:26:37+00:00\n"
+"PO-Revision-Date: 2026-12-16 22:48+0000\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: revisionary\n"
 "Language: ja\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 
-#: revisionary.php:3
+#: revisionary.php:5
 #. Plugin Name of the plugin
 msgid "PublishPress Revisions Free"
 msgstr "PublishPress Revisions Free"
 
-#: revisionary.php:4
+#: revisionary.php:7
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/revisionary/"
 msgstr "https://publishpress.com/revisionary/"
 
-#: revisionary.php:5
+#: revisionary.php:9
 #. Description of the plugin
 msgid ""
 "Maintain published content with teamwork and precision using the Revisions "
 "model to submit, approve and schedule changes."
 msgstr "リビジョンモデルを使用し、変更の投稿、承認、スケジュール管理を行い、チームワークと正確性をもって公開コンテンツを維持します。"
 
-#: revisionary.php:6
+#: revisionary.php:11
 #: includes/Mcp/bootstrap.php:16
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: revisionary.php:7
+#: revisionary.php:13
 #. Author URI of the plugin
 msgid "https://publishpress.com"
 msgstr "https://publishpress.com"
@@ -81,7 +80,7 @@ msgstr "スケジュール済みリビジョンの移行が完了しました。
 #: admin/action-scheduler_rvy.php:195
 #: admin/admin_rvy.php:284
 #: admin/revision-queue_rvy.php:172
-#: rvy_init-functions.php:382
+#: rvy_init-functions.php:416
 #: visual-compare_rvy.php:176
 msgid "Scheduled Revisions"
 msgstr "予約リビジョン"
@@ -95,7 +94,7 @@ msgstr "スケジューリングログ"
 #: admin/class-list-table-archive.php:477
 #: admin/post-edit-block-ui_rvy.php:175
 #: admin/post-edit_rvy.php:136
-#: rvy_init-functions.php:489
+#: rvy_init-functions.php:523
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3204
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3205
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3466
@@ -107,7 +106,7 @@ msgstr "投稿リビジョン"
 
 #: admin/action-scheduler_rvy.php:213
 #: admin/class-list-table_rvy.php:2226
-#: admin/history_rvy.php:1445
+#: admin/history_rvy.php:1450
 #: admin/options.php:2443
 #: admin/post-editor-workflow-ui_rvy.php:76
 #: admin/post-editor-workflow-ui_rvy.php:118
@@ -160,8 +159,13 @@ msgstr "プレビューを表示"
 msgid ""
 "Note: %1$d Revision is scheduled for future publication with legacy "
 "triggering."
-msgid_plural "Note: %1$d Revisions are scheduled for future publication with legacy triggering."
-msgstr[0] "注意: %1$d 件のリビジョンが従来のトリガーによる将来の公開に向けて予約されています。"
+msgid_plural ""
+msgstr[0] ""
+"Note: %1$d Revisions are scheduled for future publication with legacy "
+"triggering."
+msgstr[0] ""
+"Note: %1$d Revisions are scheduled for future publication with legacy "
+"triggering."
 
 #: admin/action-scheduler_rvy.php:322
 msgid "Migrate it to Action Scheduler for better reliability"
@@ -184,7 +188,7 @@ msgstr "スケジュールを逃しました"
 #: admin/action-scheduler_rvy.php:483
 #: admin/class-list-table_rvy.php:1691
 #: admin/revisions.php:72
-#: rvy_init-functions.php:383
+#: rvy_init-functions.php:417
 msgid "Scheduled"
 msgstr "予約済"
 
@@ -192,8 +196,7 @@ msgstr "予約済"
 msgid "Scheduler"
 msgstr "スケジューラー"
 
-#: admin/action-scheduler_rvy.php:429
-#, fuzzy
+#: admin/action-scheduler_rvy.php:429, fuzzy
 msgid "WP-Cron"
 msgstr "WP-Cron"
 
@@ -288,12 +291,12 @@ msgid ""
 msgstr "この投稿のリビジョンを作成するには、unfiltered_html 権限が必要です。%sドキュメント%sを参照してください。"
 
 #: admin/admin-posts_rvy.php:208
-#: rvy_init-functions.php:848
+#: rvy_init-functions.php:882
 msgid "The post already has a revision in process."
 msgstr "投稿にはすでに改訂中です。"
 
 #: admin/admin-posts_rvy.php:213
-#: rvy_init-functions.php:834
+#: rvy_init-functions.php:868
 msgid "Revisions are disabled for posts in this term."
 msgstr "この用語の投稿では改訂が無効になっています。"
 
@@ -312,15 +315,15 @@ msgstr "新しいリビジョン"
 #: admin/admin-posts_rvy.php:357
 #: admin/class-list-table_rvy.php:2349
 #: admin/duplicate-capabilities_rvy.php:47
-#: rvy_init-functions.php:283
+#: rvy_init-functions.php:317
 msgid "Duplicate"
 msgstr "重複"
 
-#: admin/admin-posts_rvy.php:364
+#: admin/admin-posts_rvy.php:367
 #: admin/class-list-table_rvy.php:1065
 #: admin/class-list-table_rvy.php:2338
 #: admin/edit-revision-classic-ui_rvy.php:215
-#: admin/history_rvy.php:1487
+#: admin/history_rvy.php:1492
 #: admin/post-editor-workflow-ui_rvy.php:126
 #: admin/post-editor-workflow-ui_rvy.php:240
 #: admin/RevisionEditSubmitMetabox.php:198
@@ -350,8 +353,7 @@ msgstr "マルチサイトネットワークのデフォルト"
 #: admin/admin_rvy.php:405
 #: admin/history_rvy.php:298
 #: admin/history_rvy.php:310
-#: front-notice.php:61
-#, fuzzy
+#: front-notice.php:61, fuzzy
 msgid "Revisions"
 msgstr "Revisions"
 
@@ -547,12 +549,12 @@ msgid "Post Type"
 msgstr "投稿タイプ"
 
 #: admin/class-list-table-archive.php:479
-#: rvy_init-functions.php:490
+#: rvy_init-functions.php:524
 msgid "Revised By"
 msgstr "改訂者"
 
 #: admin/class-list-table-archive.php:480
-#: rvy_init-functions.php:491
+#: rvy_init-functions.php:525
 msgid "Revision Date"
 msgstr "改訂日"
 
@@ -818,7 +820,7 @@ msgstr "ステータス"
 #: admin/class-list-table_rvy.php:821
 #: front_rvy.php:746
 #: front_rvy.php:797
-#: rvy_init-functions.php:374
+#: rvy_init-functions.php:408
 msgid "Schedule"
 msgstr "予約"
 
@@ -829,7 +831,7 @@ msgid "Scheduled publication: %s"
 msgstr "予約公開: %s"
 
 #: admin/class-list-table_rvy.php:905
-#: admin/history_rvy.php:1357
+#: admin/history_rvy.php:1362
 #, php-format
 msgid "%s ago"
 msgstr "%s前"
@@ -854,7 +856,7 @@ msgid "in %s"
 msgstr "%sで"
 
 #: admin/class-list-table_rvy.php:990
-#: admin/history_rvy.php:1124
+#: admin/history_rvy.php:1129
 msgid "No author"
 msgstr "投稿者なし"
 
@@ -921,30 +923,30 @@ msgid "Apply"
 msgstr "適用"
 
 #: admin/class-list-table_rvy.php:1819
-#: admin/history_rvy.php:1518
+#: admin/history_rvy.php:1523
 #: front_rvy.php:749
-#: rvy_init-functions.php:301
-#: rvy_init-functions.php:357
+#: rvy_init-functions.php:335
+#: rvy_init-functions.php:391
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3213
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3234
 msgid "Submit"
 msgstr "投稿"
 
 #: admin/class-list-table_rvy.php:1824
-#: admin/history_rvy.php:1443
+#: admin/history_rvy.php:1448
 #: front_rvy.php:746
 #: front_rvy.php:784
 #: front_rvy.php:818
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:441
-#: includes/visual-post-compare/visual-post-compare.php:390
-#: rvy_init-functions.php:287
-#: rvy_init-functions.php:305
-#: rvy_init-functions.php:343
-#: rvy_init-functions.php:344
-#: rvy_init-functions.php:360
-#: rvy_init-functions.php:361
+#: includes/visual-post-compare/visual-post-compare.php:380
+#: rvy_init-functions.php:321
+#: rvy_init-functions.php:339
 #: rvy_init-functions.php:377
 #: rvy_init-functions.php:378
+#: rvy_init-functions.php:394
+#: rvy_init-functions.php:395
+#: rvy_init-functions.php:411
+#: rvy_init-functions.php:412
 msgid "Approve"
 msgstr "承認"
 
@@ -1160,13 +1162,13 @@ msgstr "「%s」の%sを比較する"
 msgid "Return to editor"
 msgstr "編集者に戻る"
 
-#: admin/history_rvy.php:579
+#: admin/history_rvy.php:584
 #: admin/options.php:90
 #: admin/restrict-editor-features.php:102
 msgid "Title"
 msgstr "タイトル"
 
-#: admin/history_rvy.php:580
+#: admin/history_rvy.php:585
 #: admin/options.php:90
 #: admin/restrict-editor-features.php:108
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3384
@@ -1174,101 +1176,101 @@ msgstr "タイトル"
 msgid "Content"
 msgstr "コンテンツ"
 
-#: admin/history_rvy.php:581
+#: admin/history_rvy.php:586
 #: admin/options.php:93
 #: admin/restrict-editor-features.php:161
 msgid "Excerpt"
 msgstr "抜粋"
 
-#: admin/history_rvy.php:729
-#: admin/history_rvy.php:732
+#: admin/history_rvy.php:734
+#: admin/history_rvy.php:737
 msgid "(no title)"
 msgstr "(タイトルなし)"
 
-#: admin/history_rvy.php:845
+#: admin/history_rvy.php:850
 #: admin/options.php:193
 msgid "Post Date"
 msgstr "投稿日時"
 
-#: admin/history_rvy.php:846
+#: admin/history_rvy.php:851
 msgid "Post Parent"
 msgstr "親ページ"
 
-#: admin/history_rvy.php:847
+#: admin/history_rvy.php:852
 msgid "Menu Order"
 msgstr "メニュー順"
 
-#: admin/history_rvy.php:848
+#: admin/history_rvy.php:853
 msgid "Comment Status"
 msgstr "コメントステータス"
 
-#: admin/history_rvy.php:849
+#: admin/history_rvy.php:854
 msgid "Ping Status"
 msgstr "Ping ステータス"
 
-#: admin/history_rvy.php:992
+#: admin/history_rvy.php:997
 msgid "Page Template"
 msgstr "固定ページテンプレート"
 
-#: admin/history_rvy.php:995
+#: admin/history_rvy.php:1000
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2664
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2685
 msgid "Featured Image"
 msgstr "アイキャッチ画像"
 
-#: admin/history_rvy.php:999
+#: admin/history_rvy.php:1004
 msgid "Beaver Builder Data"
 msgstr "Beaver Builder データ"
 
-#: admin/history_rvy.php:1000
+#: admin/history_rvy.php:1005
 msgid "Beaver Builder Settings"
 msgstr "Beaver Builder 設定"
 
-#: admin/history_rvy.php:1079
+#: admin/history_rvy.php:1084
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3444
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3465
 msgid "No changes detected."
 msgstr "変更は検出されませんでした。"
 
-#: admin/history_rvy.php:1272
+#: admin/history_rvy.php:1277
 msgid "Scheduled for "
 msgstr "公開予約済み:"
 
-#: admin/history_rvy.php:1277
+#: admin/history_rvy.php:1282
 msgid "Requested for "
 msgstr "リクエスト済み: "
 
-#: admin/history_rvy.php:1282
+#: admin/history_rvy.php:1287
 msgid "Modified "
 msgstr "変更 "
 
-#: admin/history_rvy.php:1287
+#: admin/history_rvy.php:1292
 #, php-format
 msgid "%s%s ago"
 msgstr "%s%s前"
 
-#: admin/history_rvy.php:1287
+#: admin/history_rvy.php:1292
 #, php-format
 msgid "%s%s from now"
 msgstr "今から%s%s後"
 
-#: admin/history_rvy.php:1443
+#: admin/history_rvy.php:1448
 msgid "Preview / Approve"
 msgstr "プレビュー / 承認"
 
-#: admin/history_rvy.php:1487
+#: admin/history_rvy.php:1492
 msgid "Edit revision"
 msgstr "リビジョンを編集"
 
-#: admin/history_rvy.php:1585
+#: admin/history_rvy.php:1590
 msgid "Preview / Restore"
 msgstr "プレビュー / 復元"
 
-#: admin/history_rvy.php:1592
+#: admin/history_rvy.php:1597
 msgid "Manage"
 msgstr "管理"
 
-#: admin/history_rvy.php:1593
+#: admin/history_rvy.php:1598
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1429
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1450
 msgid "List"
@@ -1819,8 +1821,7 @@ msgstr "この投稿タイプは過去のリビジョンをサポートしてい
 msgid "PRO: Revisions Pro is required for this post type (opens in a new tab)"
 msgstr "PRO: この投稿タイプにはRevisions Proが必要です（新しいタブで開きます）"
 
-#: admin/options.php:816
-#, fuzzy
+#: admin/options.php:816, fuzzy
 msgid "PRO"
 msgstr "PRO"
 
@@ -2670,8 +2671,7 @@ msgid "Rank Math SEO may prevent Revision update on some sites."
 msgstr "Rank Math SEOは、一部のサイトでリビジョンの更新を防ぐ可能性があります。"
 
 #: admin/options.php:2633
-#: includes/CoreAdmin.php:207
-#, fuzzy
+#: includes/CoreAdmin.php:207, fuzzy
 msgid "WPML Translation Management"
 msgstr "WPML Translation Management"
 
@@ -2760,8 +2760,7 @@ msgid "Multilingual"
 msgstr "多言語"
 
 #: admin/options.php:2742
-#: admin/options.php:3013
-#, fuzzy
+#: admin/options.php:3013, fuzzy
 msgid "SEO"
 msgstr "SEO"
 
@@ -2811,8 +2810,7 @@ msgstr "マルチラン"
 msgid "Slider"
 msgstr "スライダー"
 
-#: admin/options.php:3031
-#, fuzzy
+#: admin/options.php:3031, fuzzy
 msgid "Pro"
 msgstr "Pro"
 
@@ -2948,10 +2946,10 @@ msgid "Approve and Publish"
 msgstr "承認して公開"
 
 #: admin/post-editor-workflow-ui_rvy.php:140
-#: rvy_init-functions.php:302
-#: rvy_init-functions.php:321
-#: rvy_init-functions.php:358
-#: rvy_init-functions.php:375
+#: rvy_init-functions.php:336
+#: rvy_init-functions.php:355
+#: rvy_init-functions.php:392
+#: rvy_init-functions.php:409
 msgid "Update in progress..."
 msgstr "更新中..."
 
@@ -2964,13 +2962,13 @@ msgid "Decline Revision"
 msgstr "改訂を却下"
 
 #: admin/post-editor-workflow-ui_rvy.php:180
-#: rvy_init-functions.php:291
-#: rvy_init-functions.php:309
-#: rvy_init-functions.php:327
-#: rvy_init-functions.php:347
-#: rvy_init-functions.php:364
+#: rvy_init-functions.php:325
+#: rvy_init-functions.php:343
+#: rvy_init-functions.php:361
 #: rvy_init-functions.php:381
-#: rvy_init-functions.php:494
+#: rvy_init-functions.php:398
+#: rvy_init-functions.php:415
+#: rvy_init-functions.php:528
 msgid "Update Revision"
 msgstr "リビジョンを更新"
 
@@ -3436,7 +3434,7 @@ msgstr "改訂は保存されましたが、そのワークフローステータ
 
 #: builder-schema_rvy.php:7
 #: revision-creation_rvy.php:311
-#: rvy_init-functions.php:813
+#: rvy_init-functions.php:847
 msgid ""
 "Page Builder integration requires Revisions Pro to be set to standard "
 "storage schema."
@@ -3563,13 +3561,11 @@ msgstr "リビジョンの公開時にキャッシュをクリアする"
 msgid "Support immediate and scheduled publication"
 msgstr "即時およびスケジュールされた公開をサポートする"
 
-#: classes/PublishPress/IntegrationCards.php:367
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:367, fuzzy
 msgid "Avada Builder"
 msgstr "Avada Builder"
 
-#: classes/PublishPress/IntegrationCards.php:368
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:368, fuzzy
 msgid "WPBakery Page Builder"
 msgstr "WPBakery Page Builder"
 
@@ -3601,23 +3597,19 @@ msgstr "変更を視覚的に比較する"
 msgid "Revision preview with builder styling"
 msgstr "ビルダーのスタイリングでリビジョンプレビュー"
 
-#: classes/PublishPress/IntegrationCards.php:369
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:369, fuzzy
 msgid "SiteOrigin Page Builder"
 msgstr "SiteOrigin Page Builder"
 
-#: classes/PublishPress/IntegrationCards.php:370
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:370, fuzzy
 msgid "SeedProd"
 msgstr "SeedProd"
 
-#: classes/PublishPress/IntegrationCards.php:371
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:371, fuzzy
 msgid "Breakdance"
 msgstr "Breakdance"
 
-#: classes/PublishPress/IntegrationCards.php:372
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:372, fuzzy
 msgid "Bricks"
 msgstr "Bricks"
 
@@ -3629,38 +3621,31 @@ msgstr "ブロックにリビジョンを提出する"
 msgid "Revision preview with block styling"
 msgstr "ブロックスタイリングでのリビジョンプレビュー"
 
-#: classes/PublishPress/IntegrationCards.php:385
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:385, fuzzy
 msgid "Kadence Blocks"
 msgstr "Kadence Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:386
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:386, fuzzy
 msgid "Spectra Legacy"
 msgstr "Spectra Legacy"
 
-#: classes/PublishPress/IntegrationCards.php:387
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:387, fuzzy
 msgid "Otter Blocks"
 msgstr "Otter Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:388
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:388, fuzzy
 msgid "Essential Blocks"
 msgstr "Essential Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:389
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:389, fuzzy
 msgid "Stackable"
 msgstr "Stackable"
 
-#: classes/PublishPress/IntegrationCards.php:390
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:390, fuzzy
 msgid "Ultimate Blocks"
 msgstr "Ultimate Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:391
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:391, fuzzy
 msgid "PublishPress Blocks"
 msgstr "PublishPress Blocks"
 
@@ -3669,43 +3654,35 @@ msgstr "PublishPress Blocks"
 msgid "Integration with %s."
 msgstr "%s との統合。"
 
-#: classes/PublishPress/IntegrationCards.php:432
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:432, fuzzy
 msgid "LiteSpeed Cache"
 msgstr "LiteSpeed Cache"
 
-#: classes/PublishPress/IntegrationCards.php:433
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:433, fuzzy
 msgid "WP Fastest Cache"
 msgstr "WP Fastest Cache"
 
-#: classes/PublishPress/IntegrationCards.php:434
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:434, fuzzy
 msgid "WP Super Cache"
 msgstr "WP Super Cache"
 
-#: classes/PublishPress/IntegrationCards.php:435
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:435, fuzzy
 msgid "WP-Optimize"
 msgstr "WP-Optimize"
 
-#: classes/PublishPress/IntegrationCards.php:436
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:436, fuzzy
 msgid "W3 Total Cache"
 msgstr "W3 Total Cache"
 
-#: classes/PublishPress/IntegrationCards.php:437
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:437, fuzzy
 msgid "Breeze"
 msgstr "Breeze"
 
-#: classes/PublishPress/IntegrationCards.php:438
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:438, fuzzy
 msgid "SpeedyCache"
 msgstr "SpeedyCache"
 
-#: classes/PublishPress/IntegrationCards.php:463
-#, fuzzy
+#: classes/PublishPress/IntegrationCards.php:463, fuzzy
 msgid "PublishPress Cart"
 msgstr "PublishPress Cart"
 
@@ -3720,8 +3697,7 @@ msgid "Product revisions"
 msgstr "製品リビジョン"
 
 #: classes/PublishPress/Revisionary.php:109
-#: includes/CoreAdmin.php:203
-#, fuzzy
+#: includes/CoreAdmin.php:203, fuzzy
 msgid "Advanced Custom Fields"
 msgstr "Advanced Custom Fields"
 
@@ -3729,8 +3705,7 @@ msgstr "Advanced Custom Fields"
 msgid "Compatibility with ACF custom fields."
 msgstr "ACFカスタムフィールドとの互換性。"
 
-#: classes/PublishPress/Revisionary.php:124
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:124, fuzzy
 msgid "ACF Extended"
 msgstr "ACF Extended"
 
@@ -3747,8 +3722,7 @@ msgid "Correct field display on Compare screen"
 msgstr "比較画面でのフィールド表示の修正"
 
 #: classes/PublishPress/Revisionary.php:138
-#: includes/CoreAdmin.php:202
-#, fuzzy
+#: includes/CoreAdmin.php:202, fuzzy
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
@@ -3756,8 +3730,7 @@ msgstr "Beaver Builder"
 msgid "Integration with Beaver Builder's front end editor."
 msgstr "Beaver Builderのフロントエンドエディタとの統合。"
 
-#: classes/PublishPress/Revisionary.php:154
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:154, fuzzy
 msgid "Divi"
 msgstr "Divi"
 
@@ -3766,8 +3739,7 @@ msgid "Integration with Divi Builder and Divi Theme."
 msgstr "Divi BuilderおよびDivi Themeとの統合。"
 
 #: classes/PublishPress/Revisionary.php:170
-#: includes/CoreAdmin.php:200
-#, fuzzy
+#: includes/CoreAdmin.php:200, fuzzy
 msgid "Elementor"
 msgstr "Elementor"
 
@@ -3775,8 +3747,7 @@ msgstr "Elementor"
 msgid "Integration with Elementor's front end editor."
 msgstr "Elementorのフロントエンドエディタとの統合。"
 
-#: classes/PublishPress/Revisionary.php:186
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:186, fuzzy
 msgid "Nitro Pack"
 msgstr "Nitro Pack"
 
@@ -3785,8 +3756,7 @@ msgid "Compatibility with Nitro Pack cache."
 msgstr "Nitro Packキャッシュとの互換性。"
 
 #: classes/PublishPress/Revisionary.php:200
-#: includes/CoreAdmin.php:204
-#, fuzzy
+#: includes/CoreAdmin.php:204, fuzzy
 msgid "Pods"
 msgstr "Pods"
 
@@ -3794,8 +3764,7 @@ msgstr "Pods"
 msgid "Compatibility with Pods custom fields."
 msgstr "Podsカスタムフィールドとの互換性。"
 
-#: classes/PublishPress/Revisionary.php:215
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:215, fuzzy
 msgid "Polylang"
 msgstr "Polylang"
 
@@ -3811,8 +3780,7 @@ msgstr "リビジョンはPolylangデータを引き継ぎます"
 msgid "Translation retained on Revision approval"
 msgstr "リビジョン承認時に翻訳が保持されます"
 
-#: classes/PublishPress/Revisionary.php:229
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:229, fuzzy
 msgid "PublishPress Planner"
 msgstr "PublishPress Planner"
 
@@ -3838,8 +3806,7 @@ msgid "Compatible with Product Variations"
 msgstr "商品バリエーションとの互換性"
 
 #: classes/PublishPress/Revisionary.php:258
-#: includes/CoreAdmin.php:206
-#, fuzzy
+#: includes/CoreAdmin.php:206, fuzzy
 msgid "WPML"
 msgstr "WPML"
 
@@ -3855,8 +3822,7 @@ msgstr "言語特有のリビジョン"
 msgid "Translation Management integration"
 msgstr "翻訳管理統合"
 
-#: classes/PublishPress/Revisionary.php:272
-#, fuzzy
+#: classes/PublishPress/Revisionary.php:272, fuzzy
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
@@ -3979,7 +3945,7 @@ msgid "Revision status: %s"
 msgstr "リビジョンステータス：%s"
 
 #: front_rvy.php:854
-#: rvy_init-functions.php:464
+#: rvy_init-functions.php:498
 msgid "Publish Now"
 msgstr "今すぐ公開"
 
@@ -4048,8 +4014,8 @@ msgstr "リビジョンのワークフローコントロールを使用して、
 msgid "You are not allowed to publish this post type."
 msgstr "この投稿タイプを公開することは許可されていません。"
 
-#: functions.php:1453
-#: rvy_init-functions.php:492
+#: functions.php:1510
+#: rvy_init-functions.php:526
 msgid "Post Author"
 msgstr "投稿者"
 
@@ -4068,8 +4034,7 @@ msgid ""
 "these plugins:"
 msgstr "これらのプラグインの主要機能と統合するには、PublishPress Revisions Pro にアップグレードしてください:"
 
-#: includes/CoreAdmin.php:201
-#, fuzzy
+#: includes/CoreAdmin.php:201, fuzzy
 msgid "Divi Builder"
 msgstr "Divi Builder"
 
@@ -4376,7 +4341,7 @@ msgid "Modified: "
 msgstr "変更日時："
 
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:208
-#: includes/visual-post-compare/visual-post-compare.php:202
+#: includes/visual-post-compare/visual-post-compare.php:192
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3135
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3156
 msgid "Post Date: "
@@ -4482,7 +4447,7 @@ msgstr "リビジョンを表示することは許可されていません。"
 
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:86
 #: includes/visual-post-compare/visual-post-compare.php:61
-#: includes/visual-post-compare/visual-post-compare.php:325
+#: includes/visual-post-compare/visual-post-compare.php:315
 msgid "You are not allowed to view the revision."
 msgstr "リビジョンを表示することは許可されていません。"
 
@@ -4490,7 +4455,7 @@ msgstr "リビジョンを表示することは許可されていません。"
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:112
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:179
 #: includes/visual-post-compare/visual-post-compare.php:51
-#: includes/visual-post-compare/visual-post-compare.php:306
+#: includes/visual-post-compare/visual-post-compare.php:296
 msgid "Invalid revision ID."
 msgstr "無効なリビジョンIDです。"
 
@@ -4507,12 +4472,12 @@ msgstr "リビジョンを承認できませんでした。"
 msgid "The revision has been approved and scheduled for publication."
 msgstr "リビジョンは承認され、公開のためにスケジュールされました。"
 
-#: includes/visual-post-compare/visual-post-compare.php:319
-#: includes/visual-post-compare/visual-post-compare.php:325
-#: includes/visual-post-compare/visual-post-compare.php:330
-#: includes/visual-post-compare/visual-post-compare.php:338
-#: includes/visual-post-compare/visual-post-compare.php:383
-#: includes/visual-post-compare/visual-post-compare.php:482
+#: includes/visual-post-compare/visual-post-compare.php:309
+#: includes/visual-post-compare/visual-post-compare.php:315
+#: includes/visual-post-compare/visual-post-compare.php:320
+#: includes/visual-post-compare/visual-post-compare.php:328
+#: includes/visual-post-compare/visual-post-compare.php:373
+#: includes/visual-post-compare/visual-post-compare.php:472
 #: visual-compare_rvy.php:13
 #: visual-compare_rvy.php:14
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3615
@@ -4520,11 +4485,11 @@ msgstr "リビジョンは承認され、公開のためにスケジュールさ
 msgid "Compare Revisions"
 msgstr "リビジョンを比較"
 
-#: includes/visual-post-compare/visual-post-compare.php:330
+#: includes/visual-post-compare/visual-post-compare.php:320
 msgid "You are not allowed to view this comparison."
 msgstr "この比較を表示することは許可されていません。"
 
-#: includes/visual-post-compare/visual-post-compare.php:483
+#: includes/visual-post-compare/visual-post-compare.php:473
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3541
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3562
 msgid "Loading comparison…"
@@ -4599,250 +4564,250 @@ msgstr "この投稿を修正することは許可されていません。"
 msgid "You are not allowed to change the author of this revision."
 msgstr "このリビジョンの著者を変更することは許可されていません。"
 
-#: rvy_init-functions.php:281
-#: rvy_init-functions.php:293
+#: rvy_init-functions.php:315
+#: rvy_init-functions.php:327
 msgid "Working Copy"
 msgstr "作業コピー"
 
-#: rvy_init-functions.php:282
+#: rvy_init-functions.php:316
 msgid "Create Working Copy"
 msgstr "作業コピーの作成"
 
-#: rvy_init-functions.php:284
+#: rvy_init-functions.php:318
 msgid "Creating Working Copy..."
 msgstr "作業コピーを作成しています ..."
 
-#: rvy_init-functions.php:285
+#: rvy_init-functions.php:319
 msgid "Working Copy ready"
 msgstr "作業コピー準備完了"
 
-#: rvy_init-functions.php:286
-#: rvy_init-functions.php:304
+#: rvy_init-functions.php:320
+#: rvy_init-functions.php:338
 msgid "Approve Changes"
 msgstr "変更を承認する"
 
-#: rvy_init-functions.php:288
-#: rvy_init-functions.php:306
+#: rvy_init-functions.php:322
+#: rvy_init-functions.php:340
 msgid "Approving Changes..."
 msgstr "変更を承認しています ..."
 
-#: rvy_init-functions.php:289
-#: rvy_init-functions.php:307
-#: rvy_init-functions.php:325
+#: rvy_init-functions.php:323
+#: rvy_init-functions.php:341
+#: rvy_init-functions.php:359
 msgid "Publish Changes"
 msgstr "変更を公開"
 
-#: rvy_init-functions.php:290
-#: rvy_init-functions.php:308
-#: rvy_init-functions.php:326
-#: rvy_init-functions.php:346
-#: rvy_init-functions.php:363
+#: rvy_init-functions.php:324
+#: rvy_init-functions.php:342
+#: rvy_init-functions.php:360
 #: rvy_init-functions.php:380
+#: rvy_init-functions.php:397
+#: rvy_init-functions.php:414
 msgid "Save Revision"
 msgstr "リビジョンを保存"
 
-#: rvy_init-functions.php:292
+#: rvy_init-functions.php:326
 msgid "Working Copies"
 msgstr "作業コピー"
 
-#: rvy_init-functions.php:294
+#: rvy_init-functions.php:328
 #, php-format
 msgid "Working Copies <span class=\"count\">(%d)</span>"
 msgid_plural "Working Copies <span class=\"count\">(%d)</span>"
 msgstr[0] "作業コピー <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:299
-#: rvy_init-functions.php:311
+#: rvy_init-functions.php:333
+#: rvy_init-functions.php:345
 msgid "Change Request"
 msgstr "変更要求"
 
-#: rvy_init-functions.php:300
+#: rvy_init-functions.php:334
 msgid "Submit Change Request"
 msgstr "変更リクエストの送信"
 
-#: rvy_init-functions.php:303
+#: rvy_init-functions.php:337
 msgid "Changes Submitted"
 msgstr "変更の投稿"
 
-#: rvy_init-functions.php:310
+#: rvy_init-functions.php:344
 msgid "Change Requests"
 msgstr "変更要求"
 
-#: rvy_init-functions.php:312
+#: rvy_init-functions.php:346
 #, php-format
 msgid "Change Requests <span class=\"count\">(%d)</span>"
 msgid_plural "Change Requests <span class=\"count\">(%d)</span>"
 msgstr[0] "変更リクエスト <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:313
+#: rvy_init-functions.php:347
 msgid "Enable Change Requests"
 msgstr "変更要求の有効化"
 
-#: rvy_init-functions.php:318
-#: rvy_init-functions.php:329
+#: rvy_init-functions.php:352
+#: rvy_init-functions.php:363
 msgid "Scheduled Change"
 msgstr "予約変更"
 
-#: rvy_init-functions.php:319
-#: rvy_init-functions.php:320
-#: rvy_init-functions.php:323
-#: rvy_init-functions.php:324
+#: rvy_init-functions.php:353
+#: rvy_init-functions.php:354
+#: rvy_init-functions.php:357
+#: rvy_init-functions.php:358
 msgid "Schedule Changes"
 msgstr "予約変更"
 
-#: rvy_init-functions.php:322
+#: rvy_init-functions.php:356
 msgid "Changes are Scheduled."
 msgstr "変更を予定しています。"
 
-#: rvy_init-functions.php:328
+#: rvy_init-functions.php:362
 msgid "Scheduled Changes"
 msgstr "予約変更"
 
-#: rvy_init-functions.php:330
+#: rvy_init-functions.php:364
 #, php-format
 msgid "Scheduled <span class=\"count\">(%d)</span>"
 msgid_plural "Scheduled <span class=\"count\">(%d)</span>"
 msgstr[0] "スケジュールされた <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:338
+#: rvy_init-functions.php:372
 msgid "Unsubmitted Revision"
 msgstr "未投稿リビジョン"
 
-#: rvy_init-functions.php:339
-#: rvy_init-functions.php:340
+#: rvy_init-functions.php:373
+#: rvy_init-functions.php:374
 msgid "Create Revision"
 msgstr "改訂を作成"
 
-#: rvy_init-functions.php:341
+#: rvy_init-functions.php:375
 msgid "Creating Revision..."
 msgstr "リビジョンを作成しています ..."
 
-#: rvy_init-functions.php:342
+#: rvy_init-functions.php:376
 msgid "The Revision is ready to edit."
 msgstr "リビジョンを編集する準備ができました。"
 
-#: rvy_init-functions.php:342
+#: rvy_init-functions.php:376
 msgid "Revision ready to edit."
 msgstr "リビジョンを編集する準備ができました。"
 
-#: rvy_init-functions.php:343
-#: rvy_init-functions.php:345
-#: rvy_init-functions.php:360
-#: rvy_init-functions.php:362
 #: rvy_init-functions.php:377
 #: rvy_init-functions.php:379
+#: rvy_init-functions.php:394
+#: rvy_init-functions.php:396
+#: rvy_init-functions.php:411
+#: rvy_init-functions.php:413
 msgid "Publish Revision"
 msgstr "リビジョンを公開"
 
-#: rvy_init-functions.php:348
+#: rvy_init-functions.php:382
 msgid "Unsubmitted Revisions"
 msgstr "未投稿リビジョン"
 
-#: rvy_init-functions.php:349
+#: rvy_init-functions.php:383
 msgid "Not Submitted"
 msgstr "未投稿"
 
-#: rvy_init-functions.php:350
+#: rvy_init-functions.php:384
 #, php-format
 msgid "Not Submitted <span class=\"count\">(%s)</span>"
 msgid_plural "Not Submitted <span class=\"count\">(%s)</span>"
 msgstr[0] "未提出 <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:355
+#: rvy_init-functions.php:389
 msgid "Submitted Revision"
 msgstr "投稿したリビジョン"
 
-#: rvy_init-functions.php:356
-#: rvy_init-functions.php:497
+#: rvy_init-functions.php:390
+#: rvy_init-functions.php:531
 msgid "Submit Revision"
 msgstr "リビジョンの投稿"
 
-#: rvy_init-functions.php:359
+#: rvy_init-functions.php:393
 msgid "The Revision is Submitted"
 msgstr "リビジョンを投稿"
 
-#: rvy_init-functions.php:359
+#: rvy_init-functions.php:393
 msgid "Revision Submitted"
 msgstr "リビジョン投稿"
 
-#: rvy_init-functions.php:365
+#: rvy_init-functions.php:399
 #: visual-compare_rvy.php:161
 msgid "Submitted Revisions"
 msgstr "投稿したリビジョン"
 
-#: rvy_init-functions.php:366
+#: rvy_init-functions.php:400
 msgid "Submitted"
 msgstr "投稿済"
 
-#: rvy_init-functions.php:367
+#: rvy_init-functions.php:401
 #, php-format
 msgid "Submitted <span class=\"count\">(%s)</span>"
 msgid_plural "Submitted <span class=\"count\">(%s)</span>"
 msgstr[0] "提出済み <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:372
+#: rvy_init-functions.php:406
 msgid "Scheduled Revision"
 msgstr "予約リビジョン"
 
-#: rvy_init-functions.php:373
+#: rvy_init-functions.php:407
 msgid "Schedule Revision"
 msgstr "予約リビジョン"
 
-#: rvy_init-functions.php:376
+#: rvy_init-functions.php:410
 msgid "The Revision is Scheduled"
 msgstr "リビジョンを予約"
 
-#: rvy_init-functions.php:376
+#: rvy_init-functions.php:410
 msgid "Revision Scheduled"
 msgstr "予約リビジョン"
 
-#: rvy_init-functions.php:384
+#: rvy_init-functions.php:418
 #, php-format
 msgid "Scheduled <span class=\"count\">(%s)</span>"
 msgid_plural "Scheduled <span class=\"count\">(%s)</span>"
 msgstr[0] "スケジュールされた <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:484
+#: rvy_init-functions.php:518
 #, php-format
 msgid "%sMy Copies & Changes%s(%s)"
 msgid_plural "%sMy Copies & Changes%s(%s)"
 msgstr[0] "%s私のコピーと変更%s(%s)"
 
-#: rvy_init-functions.php:485
+#: rvy_init-functions.php:519
 #, php-format
 msgid "%sMy Revisions%s(%s)"
 msgid_plural "%sMy Revisions%s(%s)"
 msgstr[0] "%s私の改訂%s(%s)"
 
-#: rvy_init-functions.php:487
+#: rvy_init-functions.php:521
 #, php-format
 msgid "%sRevisions to My Posts%s(%s)</span>"
 msgid_plural "%sRevisions to My Posts%s(%s)"
 msgstr[0] "%s私の投稿への改訂%s(%s)</span>"
 
-#: rvy_init-functions.php:493
+#: rvy_init-functions.php:527
 msgid "Published Post"
 msgstr "公開済みの投稿"
 
-#: rvy_init-functions.php:498
+#: rvy_init-functions.php:532
 msgid "Submit Changes"
 msgstr "変更の投稿"
 
-#: rvy_init-functions.php:730
+#: rvy_init-functions.php:764
 msgid "Revisor"
 msgstr "校訂者"
 
-#: rvy_init-functions.php:827
+#: rvy_init-functions.php:861
 msgid "Only published synced patterns support new revisions."
 msgstr "公開された同期パターンのみが新しい改訂をサポートします。"
 
-#: rvy_init-functions.php:861
+#: rvy_init-functions.php:895
 msgid ""
 "The unfiltered_html capability is required to create a revision of this "
 "post."
 msgstr "この投稿のリビジョンを作成するには、unfiltered_html 権限が必要です。"
 
-#: rvy_init-functions.php:1458
+#: rvy_init-functions.php:1492
 msgid "Revision Workflow"
 msgstr "リビジョンワークフロー"
 
@@ -5710,8 +5675,7 @@ msgstr "現在の投稿と比較"
 msgid "Open %1$s (%2$d)"
 msgstr "%1$s を開く (%2$d)"
 
-#: admin/admin_rvy.php:336
-#, fuzzy
+#: admin/admin_rvy.php:336, fuzzy
 msgctxt "groups per page (screen options)"
 msgid "Revisions"
 msgstr "Revisions"
@@ -5748,7 +5712,7 @@ msgstr "拒否"
 #: admin/class-list-table-archive.php:1146
 #: admin/class-list-table_rvy.php:1098
 #: admin/class-list-table_rvy.php:2389
-#: admin/history_rvy.php:1586
+#: admin/history_rvy.php:1591
 #: admin/post-edit_rvy.php:191
 #: admin/revision-ui_rvy.php:280
 #: admin/revision-ui_rvy.php:322
@@ -5756,7 +5720,7 @@ msgctxt "verb"
 msgid "Preview"
 msgstr "プレビュー"
 
-#: admin/history_rvy.php:1356
+#: admin/history_rvy.php:1361
 msgctxt "revision date short format"
 msgid "j M @ H:i"
 msgstr "n月j日 @ H:i"
@@ -5810,7 +5774,7 @@ msgctxt "post revision"
 msgid "%1$s by %2$s"
 msgstr "投稿日: %1$s 投稿者: %2$s"
 
-#: rvy_init-functions.php:742
+#: rvy_init-functions.php:776
 msgctxt "User role"
 msgid "Revisor"
 msgstr "校訂者"
