@@ -3392,9 +3392,7 @@
 			el(
 				'div',
 				{ className: sidebarCollapsed ? 'visual-post-compare-revision__body is-sidebar-collapsed' : 'visual-post-compare-revision__body' },
-				diffResult.error
-					? el(Notice, { status: 'error', isDismissible: false }, diffResult.error.message)
-					: el(
+				el(
 						'div',
 						{ className: 'visual-post-compare-revision__canvas-shell' },
 						el('div', {
@@ -3421,7 +3419,10 @@
 						el(
 							'div',
 							{ className: 'visual-post-compare-revision__canvas', ref: canvasRef, tabIndex: 0, role: 'region', 'aria-label': __('Comparison preview', 'revisionary') },
-							activeCanvasTab === 'fields' ? fieldsSection : [
+							activeCanvasTab === 'fields' ? fieldsSection : (
+                                diffResult.error
+                                    ? el(Notice, { status: 'error', isDismissible: false }, diffResult.error.message)
+                                    : [
 							...editorStyleElements,
 						el('style', null, REVISION_DIFF_STYLES + (classicDiff ? classicDiff.styles : '')),
 							el('div', {
@@ -3468,8 +3469,9 @@
 							wp.hooks.applyFilters('visual_post_compare.render_content', el('div', previewProps), comparison, { displayedPost, comparisonBase, isCurrentReference, lacksPreviousRevision })
 						),
 							]
+							)
 						),
-						activeCanvasTab === 'content' ? wp.hooks.applyFilters('visual_post_compare.render_markers', diffMarkerNav, comparison) : null
+						activeCanvasTab === 'content' && !diffResult.error ? wp.hooks.applyFilters('visual_post_compare.render_markers', diffMarkerNav, comparison) : null
 					),
 				el(
 					'aside',
