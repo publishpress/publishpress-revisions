@@ -1,11 +1,11 @@
 <?php
 // Run with: php tests/security/editor-preview.php
-define('ABSPATH', __DIR__);
+define('ABSPATH', __DIR__); // phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone regression harness or test helper does not use a normal WordPress bootstrap.
 $root = dirname(__DIR__, 2);
 require $root . '/revisionary_main.php';
 function check($value, $message) { if (!$value) throw new RuntimeException($message); }
 function load_function($path, $name) {
-    $tokens = token_get_all(file_get_contents($path));
+    $tokens = token_get_all(file_get_contents($path)); // phpcs:ignore WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown -- Read local repository PHP source for the standalone regression test.
     for ($i = 0; $i < count($tokens); $i++) {
         if (!is_array($tokens[$i]) || $tokens[$i][0] !== T_FUNCTION) continue;
         $j = $i + 1;
@@ -16,7 +16,7 @@ function load_function($path, $name) {
             $token = $tokens[$i]; $code .= is_array($token) ? $token[1] : $token;
             if ($token === '{') { $depth++; $started = true; }
             if ($token === '}') $depth--;
-            if ($started && !$depth) { eval($code); return; }
+            if ($started && !$depth) { eval($code); return; } // phpcs:ignore Squiz.PHP.Eval.Discouraged -- Load code extracted from local repository source for the isolated regression harness.
         }
     }
     throw new RuntimeException('Missing function ' . $name);
@@ -67,7 +67,7 @@ _rvy_rest_prepare($response, $revision, new Request('edit'));
 check(!isset($response->data['link']), 'Do not add fields excluded from response');
 $handler = new Revisionary(); $_SERVER['REQUEST_METHOD'] = 'GET';
 foreach (['page_id', 'p', 'preview_id'] as $key) {
-    $_GET = [$key => '271311']; $_REQUEST = $_GET; $queried_ids = [];
+    $_GET = [$key => '271311']; $_REQUEST = $_GET; $queried_ids = []; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Inject synthetic request data for the isolated regression test.
     check($handler->fltIsPreview(false), 'Recognize revision ID from ' . $key);
     check($queried_ids === [271311], 'Look up exact revision ID rather than boolean true');
 }
@@ -75,7 +75,7 @@ foreach ([[], ['page_id' => '0'], ['page_id' => '-1'], ['page_id' => '271311junk
     $_GET = $params; $_REQUEST = $params;
     check(!$handler->fltIsPreview(false), 'Reject missing, malformed and ordinary published targets');
 }
-$_GET = ['page_id' => '271311']; $_REQUEST = $_GET;
+$_GET = ['page_id' => '271311']; $_REQUEST = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Inject synthetic request data for the isolated regression test.
 $logged_in = false; check(!$handler->fltIsPreview(false), 'No guest fallback');
 $logged_in = true; $_SERVER['REQUEST_METHOD'] = 'POST'; check(!$handler->fltIsPreview(false), 'No write-request fallback');
 $_SERVER['REQUEST_METHOD'] = 'GET'; $admin = true; check(!$handler->fltIsPreview(false), 'No admin fallback');
