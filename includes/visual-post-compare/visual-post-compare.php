@@ -99,10 +99,10 @@ final class Visual_Post_Compare {
 	}
 
 	/**
-	 * Checks comparison access; an editable workflow revision can unlock only its parent.
+	 * Checks comparison access and enforces the source post password.
 	 *
 	 * @param int|WP_Post $post Post object or ID.
-	 * @param int|WP_Post|null $workflow_revision Workflow comparison context.
+	 * @param int|WP_Post|null $workflow_revision Retained for compatibility with existing integrations.
 	 * @return bool
 	 */
 	public static function can_access_comparison_post( $post, $workflow_revision = null ) {
@@ -120,17 +120,7 @@ final class Visual_Post_Compare {
 			return false;
 		}
 
-		$workflow_revision = $workflow_revision instanceof \WP_Post
-			? $workflow_revision : ( $workflow_revision ? get_post( absint( $workflow_revision ) ) : null );
-		if ( $workflow_revision && ! wp_is_post_revision( $workflow_revision )
-			&& rvy_in_revision_workflow( $workflow_revision )
-			&& (int) rvy_post_id( $workflow_revision ) === (int) $post->ID
-			&& rvy_can_view_workflow_revision( $workflow_revision )
-			&& current_user_can( 'edit_post', $workflow_revision->ID ) ) {
-			return true;
-		}
-
-		return ! post_password_required( $post );
+		return rvy_revision_parent_password_allows_read( $post->ID );
 	}
 
 	/**
