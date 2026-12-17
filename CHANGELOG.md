@@ -1,5 +1,14 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+[4.4.1] - 16 Dec 2026
+
+- Fixed : Restore the revision preview menu icon and retain the "More revision actions" label for screen readers. #2793
+- Fixed : For Visual Compare, load Classic Editor comparison support when the published post uses blocks. #2794
+- Fixed : Planner Content Board integration was not applied due to incorrect version comparison. #2792
+- Security : Apply the source post password check to Visual Compare, including builder comparison frames.
+- Security : Require password access or source post edit permission when reading protected posts and their revisions.
+- Security : Strengthen permission checks for legacy revision history and diff requests.
+
 [4.4.0] - 10 Dec 2026
 
 - Added : A retention setting for Past Revisions, with daily cleanup and a Process Now action. #2742

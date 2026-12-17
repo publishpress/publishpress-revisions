@@ -1,15 +1,15 @@
 <?php
-namespace PublishPress_Statuses { class Revisions {} }
+namespace PublishPress_Statuses { class Revisions {} } // phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone regression harness or test helper does not use a normal WordPress bootstrap.
 namespace {
 define('ABSPATH', __DIR__);
 $fixture = sys_get_temp_dir() . '/rvy-statuses-' . uniqid();
-mkdir($fixture . '/admin', 0777, true);
-file_put_contents($fixture . '/admin/revision-action_rvy.php', '<?php');
+mkdir($fixture . '/admin', 0777, true); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.directory_mkdir -- Create a disposable local test fixture under the system temporary directory.
+file_put_contents($fixture . '/admin/revision-action_rvy.php', '<?php'); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents -- Create a disposable local test fixture under the system temporary directory.
 define('REVISIONARY_FILE', $fixture . '/revisionary.php');
 register_shutdown_function(static function () use ($fixture) {
-    unlink($fixture . '/admin/revision-action_rvy.php');
-    rmdir($fixture . '/admin');
-    rmdir($fixture);
+    unlink($fixture . '/admin/revision-action_rvy.php'); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_unlink -- Clean up the disposable local test fixture.
+    rmdir($fixture . '/admin'); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.directory_rmdir -- Clean up the disposable local test fixture.
+    rmdir($fixture); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.directory_rmdir -- Clean up the disposable local test fixture.
 });
 
 class WP_Error {
@@ -93,7 +93,7 @@ function reset_case() {
     $GLOBALS['administrator'] = $GLOBALS['compat'] = $GLOBALS['submit_failure'] = false;
     $GLOBALS['target'] = 'pending-revision';
     $GLOBALS['submissions'] = $GLOBALS['cap_checks'] = [];
-    $GLOBALS['posts'] = [
+    $GLOBALS['posts'] = [ // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Standalone test fixture or WordPress shim, not a production global assignment.
         1057 => (object) ['ID' => 1057, 'post_type' => 'page', 'post_status' => 'draft', 'post_mime_type' => 'draft-revision', 'post_content' => 'Old', 'post_parent' => 0],
         100 => (object) ['ID' => 100, 'post_type' => 'page', 'post_status' => 'publish', 'post_mime_type' => '', 'post_content' => 'Live'],
     ];
@@ -131,7 +131,7 @@ foreach (['edit_post', 'set_revision_pending-revision'] as $denied) {
     check(!$submissions, 'Denied request has no transition');
 }
 reset_case(); $request = new TestRequest(); Bridge::prepare(null, handler(), $request);
-$error = new WP_Error('rest_invalid_meta');
+$error = new WP_Error('rest_invalid_meta'); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Standalone test fixture or WordPress shim, not a production global assignment.
 check(finish($request, $error) === $error && !$submissions, 'Failed metadata save does not submit');
 check(finish($request) instanceof WP_REST_Response && !$submissions, 'Failed request context cleared');
 reset_case(); $request = new TestRequest(); Bridge::prepare(null, handler(), $request);
@@ -158,5 +158,5 @@ reset_case(); $statuses->workflow_by_sequence = true; $request = new TestRequest
 check($progression_args['default_by_sequence'] === true, 'Max respects enforced workflow sequence'); finish($request);
 reset_case(); $administrator = true; $caps['set_revision_pending-revision'] = false; $request = new TestRequest(); Bridge::prepare(null, handler(), $request);
 check(finish($request) instanceof WP_REST_Response, 'Administrator submits without guard exception');
-echo "PASS: {$assertions} assertions\n";
+echo "PASS: {$assertions} assertions\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain-text test diagnostics, not HTML output.
 }

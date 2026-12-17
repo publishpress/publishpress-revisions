@@ -1304,7 +1304,7 @@ function rvy_can_view_workflow_revision($revision) {
     return !rvy_get_option('revisor_hide_others_revisions');
 }
 
-/** Require the parent password for revision reads unless the user can edit the parent. */
+/** Require the source post password unless the user can edit the source post. */
 function rvy_revision_parent_password_allows_read($parent_id) {
     $parent = $parent_id ? get_post($parent_id) : null;
     return $parent && (empty($parent->post_password)
@@ -1312,7 +1312,7 @@ function rvy_revision_parent_password_allows_read($parent_id) {
         || !post_password_required($parent));
 }
 
-/** Reading a revision may use its existing edit permission; source posts keep normal read checks. */
+/** Require password access and check read permissions for source posts and revisions. */
 function rvy_can_read_post($post_id) {
     $post = get_post($post_id);
     if (!$post) { return false; }
@@ -1320,8 +1320,9 @@ function rvy_can_read_post($post_id) {
     $workflow = rvy_in_revision_workflow($post);
     $is_revision = 'revision' === $post->post_type || $workflow;
     $parent_id = $is_revision ? rvy_post_id($post->ID) : 0;
-    if ($is_revision && (!rvy_revision_parent_password_allows_read($parent_id)
-        || (int) $parent_id === (int) $post->ID)) {
+    $source_id = $is_revision ? $parent_id : $post->ID;
+    if (($is_revision && (int) $parent_id === (int) $post->ID)
+        || !rvy_revision_parent_password_allows_read($source_id)) {
         return false;
     }
 

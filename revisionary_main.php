@@ -365,7 +365,7 @@ class Revisionary
 
 		add_filter( 'wp_insert_post_data', array($this, 'flt_regulate_revision_status'), 100, 2 );
 
-		add_filter('wp_insert_post_data', [$this, 'fltRemoveInvalidPostDataKeys'], 999, 2);
+		add_filter('wp_insert_post_data', [$this, 'fltRemoveInvalidPostDataKeys'], 999, 3);
 
 		// REST logging
 		add_filter( 'rest_pre_dispatch', array( $this, 'rest_pre_dispatch' ), 10, 3 );
@@ -1742,8 +1742,18 @@ class Revisionary
 		return $wp_blogcaps;			
 	}
 
-	function fltRemoveInvalidPostDataKeys($data, $postarr) {
+	function fltRemoveInvalidPostDataKeys($data, $postarr, $original_args = []) {
 		unset($data['filter']);
+
+        // Keep the storage status and workflow tag together for this specific insert.
+        if (empty($postarr['ID']) && class_exists(\PublishPress\Revisions\RevisionCreation::class, false)) {
+            $expected = \PublishPress\Revisions\RevisionCreation::getWorkflowInsertStatus($original_args);
+            if (null !== $expected) {
+                $data['post_status'] = $expected['post_status'];
+                $data['post_mime_type'] = $expected['post_mime_type'];
+                return $data;
+            }
+        }
 
         // Copy/import/API updates can retain revision MIME data without base metadata.
         // Enforce the live-post invariant after status regulation and editor filters.

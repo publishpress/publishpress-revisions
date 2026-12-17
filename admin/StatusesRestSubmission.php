@@ -211,6 +211,10 @@ final class StatusesRestSubmission
             revisionary_refresh_revision_flags($parent_id);
         }
 
+        if ('pending-revision' !== $target) {
+            do_action('revisionary_revision_status_changed', $post, $target, $context['source']);
+        }
+
         // Return the stored workflow state to Gutenberg, including Statuses'
         // additional REST field.
         return $context['controller']->prepare_item_for_response($post, $request);

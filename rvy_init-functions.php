@@ -244,8 +244,42 @@ function rvy_ajax_handler() {
 	}
 																						// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
 	if (defined('DOING_AJAX') && DOING_AJAX && isset($_REQUEST['action']) && ('get-revision-diffs' == $_REQUEST['action'])) {
-		require_once( dirname(__FILE__).'/admin/history_rvy.php' );
-		new RevisionaryHistory();
+		$can_access_revision_diff = current_user_can('edit_posts');
+
+		if (!$can_access_revision_diff) {
+			$history_post_ids = [];
+
+			foreach (['post_id', 'revision', 'from', 'to'] as $request_key) {
+				if (isset($_REQUEST[$request_key]) && is_scalar($_REQUEST[$request_key])) {
+					$history_post_ids[] = absint($_REQUEST[$request_key]);
+				}
+			}
+
+			if (!empty($_REQUEST['compare'])) {
+				foreach ((array) $_REQUEST['compare'] as $compare_pair) {	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+					if (is_string($compare_pair) && preg_match('/(?:^|:)(\d+)$/', wp_unslash($compare_pair), $matches)) {
+						$history_post_ids[] = absint($matches[1]);
+					}
+				}
+			}
+
+			foreach (array_unique($history_post_ids) as $history_post_id) {
+				if ($history_post_id && current_user_can('edit_post', $history_post_id)) {
+					$can_access_revision_diff = true;
+					break;
+				}
+			}
+
+			if (!$can_access_revision_diff) {
+				$can_access_revision_diff = current_user_can('preview_others_revisions')
+					|| current_user_can('list_others_revisions');
+			}
+		}
+
+		if ($can_access_revision_diff) {
+			require_once( dirname(__FILE__).'/admin/history_rvy.php' );
+			new RevisionaryHistory();
+		}
 	}
 }
 
@@ -1826,6 +1860,15 @@ function rvy_preview_url($revision, $args = []) {
 		} else {
 			$id_arg = 'p';
 		}
+	}
+
+	// A CPT permalink filter may leave a custom rewrite tag unresolved.
+	// Fall back to a usable ID URL rather than emitting a broken pretty link.
+	if (!in_array($post_type, ['post', 'page', 'attachment'], true)
+		&& preg_match('/%(?:25[A-Za-z_][A-Za-z0-9_-]*%25|(?![0-9A-Fa-f]{2}%)[A-Za-z_][A-Za-z0-9_-]*%)/', (string) wp_parse_url($preview_url, PHP_URL_PATH))) {
+		$preview_url = add_query_arg($preview_arg, true, home_url('/'));
+		$id_arg = 'p';
+		unset($home_id_arg);
 	}
 
 	if (strpos($preview_url, "{$id_arg}=")) {

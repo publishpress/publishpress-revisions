@@ -9,8 +9,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T05:24:46+00:00\n"
-"PO-Revision-Date: 2026-12-10 22:40+0000\n"
+"POT-Creation-Date: 2026-12-16T17:39:07+00:00\n"
+"PO-Revision-Date: 2026-12-16 22:48+0000\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: revisionary\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -85,7 +85,7 @@ msgstr "Η μετανάστευση Προγραμματισμένης Αναθ�
 #: admin/action-scheduler_rvy.php:195
 #: admin/admin_rvy.php:284
 #: admin/revision-queue_rvy.php:172
-#: rvy_init-functions.php:382
+#: rvy_init-functions.php:416
 #: visual-compare_rvy.php:176
 msgid "Scheduled Revisions"
 msgstr "Προγραμματισμένες Αναθεωρήσεις"
@@ -97,21 +97,21 @@ msgstr "Ημερολόγιο Προγραμματισμού"
 #: admin/action-scheduler_rvy.php:212
 #: admin/admin-posts_rvy.php:297
 #: admin/class-list-table-archive.php:477
-#: admin/post-edit-block-ui_rvy.php:174
+#: admin/post-edit-block-ui_rvy.php:175
 #: admin/post-edit_rvy.php:136
-#: rvy_init-functions.php:489
+#: rvy_init-functions.php:523
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3204
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3205
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3464
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3466
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3225
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3226
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3485
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3487
 msgid "Revision"
 msgstr "Αναθεώρηση"
 
 #: admin/action-scheduler_rvy.php:213
 #: admin/class-list-table_rvy.php:2226
-#: admin/history_rvy.php:1445
+#: admin/history_rvy.php:1450
 #: admin/options.php:2443
 #: admin/post-editor-workflow-ui_rvy.php:76
 #: admin/post-editor-workflow-ui_rvy.php:118
@@ -122,7 +122,7 @@ msgstr "Προεπισκόπηση"
 
 #: admin/action-scheduler_rvy.php:214
 #: admin/action-scheduler_rvy.php:436
-#: admin/action-scheduler_rvy.php:495, fuzzy
+#: admin/action-scheduler_rvy.php:495
 msgid "Hook"
 msgstr "Hook"
 
@@ -198,7 +198,7 @@ msgstr "Χάθηκε το πρόγραμμα"
 #: admin/action-scheduler_rvy.php:483
 #: admin/class-list-table_rvy.php:1691
 #: admin/revisions.php:72
-#: rvy_init-functions.php:383
+#: rvy_init-functions.php:417
 msgid "Scheduled"
 msgstr "Προγραμματισμένο"
 
@@ -206,7 +206,7 @@ msgstr "Προγραμματισμένο"
 msgid "Scheduler"
 msgstr "Προγραμματιστής"
 
-#: admin/action-scheduler_rvy.php:429, fuzzy
+#: admin/action-scheduler_rvy.php:429
 msgid "WP-Cron"
 msgstr "WP-Cron"
 
@@ -305,12 +305,12 @@ msgstr ""
 "αυτού του άρθρου. Δείτε τη %sτεκμηρίωση%s."
 
 #: admin/admin-posts_rvy.php:208
-#: rvy_init-functions.php:848
+#: rvy_init-functions.php:882
 msgid "The post already has a revision in process."
 msgstr "Το άρθρο έχει ήδη μια αναθεώρηση σε διαδικασία."
 
 #: admin/admin-posts_rvy.php:213
-#: rvy_init-functions.php:834
+#: rvy_init-functions.php:868
 msgid "Revisions are disabled for posts in this term."
 msgstr "Οι αναθεωρήσεις είναι απενεργοποιημένες για αναρτήσεις σε αυτόν τον όρο."
 
@@ -329,7 +329,7 @@ msgstr "Νέες Αναθεωρήσεις"
 #: admin/admin-posts_rvy.php:357
 #: admin/class-list-table_rvy.php:2349
 #: admin/duplicate-capabilities_rvy.php:47
-#: rvy_init-functions.php:283
+#: rvy_init-functions.php:317
 msgid "Duplicate"
 msgstr "Διπλότυπο"
 
@@ -337,7 +337,7 @@ msgstr "Διπλότυπο"
 #: admin/class-list-table_rvy.php:1065
 #: admin/class-list-table_rvy.php:2338
 #: admin/edit-revision-classic-ui_rvy.php:215
-#: admin/history_rvy.php:1487
+#: admin/history_rvy.php:1492
 #: admin/post-editor-workflow-ui_rvy.php:126
 #: admin/post-editor-workflow-ui_rvy.php:240
 #: admin/RevisionEditSubmitMetabox.php:198
@@ -520,29 +520,29 @@ msgstr ""
 "περαιτέρω επεξεργασία."
 
 #: admin/class-list-table-archive.php:230
-#, fuzzy, php-format
+#, php-format
 msgid "Revision Author: %s"
-msgstr "Revision Author: %s"
+msgstr "Συντάκτης αναθεώρησης: %s"
 
 #: admin/class-list-table-archive.php:249
-#, fuzzy, php-format
+#, php-format
 msgid "Post Author: %s"
-msgstr "Post Author: %s"
+msgstr "Συντάκτης άρθρου: %s"
 
 #: admin/class-list-table-archive.php:259
-#, fuzzy, php-format
+#, php-format
 msgid "Revision Date: %s"
-msgstr "Revision Date: %s"
+msgstr "Ημερομηνία αναθεώρησης: %s"
 
 #: admin/class-list-table-archive.php:269
-#, fuzzy, php-format
+#, php-format
 msgid "Approved by: %s"
-msgstr "Approved by: %s"
+msgstr "Εγκρίθηκε από: %s"
 
 #: admin/class-list-table-archive.php:279
-#, fuzzy, php-format
+#, php-format
 msgid "Publication Date: %s"
-msgstr "Publication Date: %s"
+msgstr "Ημερομηνία δημοσίευσης: %s"
 
 #: admin/class-list-table-archive.php:300
 #: admin/revision-queue_rvy.php:183
@@ -553,7 +553,7 @@ msgstr "Αποτελέσματα αναζήτησης για \"%s\""
 #: admin/class-list-table-archive.php:437
 #: admin/class-list-table_rvy.php:1836
 #: admin/class-list-table_rvy.php:2364
-#: admin/post-edit-block-ui_rvy.php:128
+#: admin/post-edit-block-ui_rvy.php:129
 #: admin/post-edit_rvy.php:123
 #: admin/post-edit_rvy.php:129
 #: admin/RevisionEditSubmitMetabox.php:64
@@ -571,30 +571,30 @@ msgid "Post Type"
 msgstr "Post Type"
 
 #: admin/class-list-table-archive.php:479
-#: rvy_init-functions.php:490, fuzzy
+#: rvy_init-functions.php:524
 msgid "Revised By"
-msgstr "Revised By"
+msgstr "Αναθεωρήθηκε από"
 
 #: admin/class-list-table-archive.php:480
-#: rvy_init-functions.php:491, fuzzy
+#: rvy_init-functions.php:525
 msgid "Revision Date"
-msgstr "Revision Date"
+msgstr "Ημερομηνία αναθεώρησης"
 
 #: admin/class-list-table-archive.php:481
 msgid "Action"
 msgstr "Δράση"
 
-#: admin/class-list-table-archive.php:482, fuzzy
+#: admin/class-list-table-archive.php:482
 msgid "Approved By"
-msgstr "Approved By"
+msgstr "Εγκρίθηκε από"
 
-#: admin/class-list-table-archive.php:483, fuzzy
+#: admin/class-list-table-archive.php:483
 msgid "Published Date"
-msgstr "Published Date"
+msgstr "Ημερομηνία δημοσίευσης"
 
-#: admin/class-list-table-archive.php:484, fuzzy
+#: admin/class-list-table-archive.php:484
 msgid "Published Author"
-msgstr "Published Author"
+msgstr "Συντάκτης δημοσίευσης"
 
 #: admin/class-list-table-archive.php:513
 #: admin/class-list-table_rvy.php:1022
@@ -844,7 +844,7 @@ msgstr "Κατάσταση"
 #: admin/class-list-table_rvy.php:821
 #: front_rvy.php:746
 #: front_rvy.php:797
-#: rvy_init-functions.php:374
+#: rvy_init-functions.php:408
 msgid "Schedule"
 msgstr "Προγραμματισμός"
 
@@ -855,7 +855,7 @@ msgid "Scheduled publication: %s"
 msgstr "Προγραμματισμένη δημοσίευση: %s"
 
 #: admin/class-list-table_rvy.php:905
-#: admin/history_rvy.php:1357
+#: admin/history_rvy.php:1362
 #, php-format
 msgid "%s ago"
 msgstr "%s πριν"
@@ -880,7 +880,7 @@ msgid "in %s"
 msgstr "σε %s"
 
 #: admin/class-list-table_rvy.php:990
-#: admin/history_rvy.php:1124
+#: admin/history_rvy.php:1129
 msgid "No author"
 msgstr "Δεν υπάρχει συγγραφέας"
 
@@ -947,30 +947,30 @@ msgid "Apply"
 msgstr "Εφαρμογή"
 
 #: admin/class-list-table_rvy.php:1819
-#: admin/history_rvy.php:1518
+#: admin/history_rvy.php:1523
 #: front_rvy.php:749
-#: rvy_init-functions.php:301
-#: rvy_init-functions.php:357
+#: rvy_init-functions.php:335
+#: rvy_init-functions.php:391
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3213
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3234
 msgid "Submit"
 msgstr "Υποβολή"
 
 #: admin/class-list-table_rvy.php:1824
-#: admin/history_rvy.php:1443
+#: admin/history_rvy.php:1448
 #: front_rvy.php:746
 #: front_rvy.php:784
 #: front_rvy.php:818
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:441
-#: includes/visual-post-compare/visual-post-compare.php:390
-#: rvy_init-functions.php:287
-#: rvy_init-functions.php:305
-#: rvy_init-functions.php:343
-#: rvy_init-functions.php:344
-#: rvy_init-functions.php:360
-#: rvy_init-functions.php:361
+#: includes/visual-post-compare/visual-post-compare.php:380
+#: rvy_init-functions.php:321
+#: rvy_init-functions.php:339
 #: rvy_init-functions.php:377
 #: rvy_init-functions.php:378
+#: rvy_init-functions.php:394
+#: rvy_init-functions.php:395
+#: rvy_init-functions.php:411
+#: rvy_init-functions.php:412
 msgid "Approve"
 msgstr "Έγκριση"
 
@@ -992,7 +992,7 @@ msgstr "Αφαίρεση προγραμματισμού"
 #: admin/class-list-table_rvy.php:1836
 #: admin/class-list-table_rvy.php:2360
 #: admin/class-list-table_rvy.php:2364
-#: admin/post-edit-block-ui_rvy.php:128
+#: admin/post-edit-block-ui_rvy.php:129
 #: admin/post-edit_rvy.php:129
 #: admin/RevisionEditSubmitMetabox.php:64
 #. translators: %s: post title
@@ -1186,115 +1186,115 @@ msgstr "Σύγκριση %s του \"%s\""
 msgid "Return to editor"
 msgstr "Επιστροφή στον επεξεργαστή"
 
-#: admin/history_rvy.php:579
+#: admin/history_rvy.php:584
 #: admin/options.php:90
 #: admin/restrict-editor-features.php:102
 msgid "Title"
 msgstr "Τίτλος"
 
-#: admin/history_rvy.php:580
+#: admin/history_rvy.php:585
 #: admin/options.php:90
 #: admin/restrict-editor-features.php:108
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3386
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3407
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3384
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3405
 msgid "Content"
 msgstr "Περιεχόμενο"
 
-#: admin/history_rvy.php:581
+#: admin/history_rvy.php:586
 #: admin/options.php:93
 #: admin/restrict-editor-features.php:161
 msgid "Excerpt"
 msgstr "Απόσπασμα"
 
-#: admin/history_rvy.php:729
-#: admin/history_rvy.php:732
+#: admin/history_rvy.php:734
+#: admin/history_rvy.php:737
 msgid "(no title)"
 msgstr "(χωρίς τίτλο)"
 
-#: admin/history_rvy.php:845
+#: admin/history_rvy.php:850
 #: admin/options.php:193
 msgid "Post Date"
 msgstr "Ημερομηνία Δημοσίευσης"
 
-#: admin/history_rvy.php:846
+#: admin/history_rvy.php:851
 msgid "Post Parent"
 msgstr "Γονέας Δημοσίευσης"
 
-#: admin/history_rvy.php:847
+#: admin/history_rvy.php:852
 msgid "Menu Order"
 msgstr "Διάταξη Μενού"
 
-#: admin/history_rvy.php:848
+#: admin/history_rvy.php:853
 msgid "Comment Status"
 msgstr "Κατάσταση Σχολίου"
 
-#: admin/history_rvy.php:849
+#: admin/history_rvy.php:854
 msgid "Ping Status"
 msgstr "Κατάσταση Ping"
 
-#: admin/history_rvy.php:992
+#: admin/history_rvy.php:997
 msgid "Page Template"
 msgstr "Πρότυπο Σελίδας"
 
-#: admin/history_rvy.php:995
+#: admin/history_rvy.php:1000
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2664
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2685
 msgid "Featured Image"
 msgstr "Εξώφυλλο"
 
-#: admin/history_rvy.php:999
+#: admin/history_rvy.php:1004
 msgid "Beaver Builder Data"
 msgstr "Δεδομένα Beaver Builder"
 
-#: admin/history_rvy.php:1000
+#: admin/history_rvy.php:1005
 msgid "Beaver Builder Settings"
 msgstr "Ρυθμίσεις Beaver Builder"
 
-#: admin/history_rvy.php:1079
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3443
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3464
+#: admin/history_rvy.php:1084
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3444
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3465
 msgid "No changes detected."
 msgstr "Δεν ανιχνεύθηκαν αλλαγές."
 
-#: admin/history_rvy.php:1272
+#: admin/history_rvy.php:1277
 msgid "Scheduled for "
 msgstr "Προγραμματισμένο για "
 
-#: admin/history_rvy.php:1277
+#: admin/history_rvy.php:1282
 msgid "Requested for "
 msgstr "Ζητήθηκε για "
 
-#: admin/history_rvy.php:1282
+#: admin/history_rvy.php:1287
 msgid "Modified "
 msgstr "Τροποποιήθηκε "
 
-#: admin/history_rvy.php:1287
+#: admin/history_rvy.php:1292
 #, php-format
 msgid "%s%s ago"
 msgstr "%s%s πριν"
 
-#: admin/history_rvy.php:1287
+#: admin/history_rvy.php:1292
 #, php-format
 msgid "%s%s from now"
 msgstr "%s%s από τώρα"
 
-#: admin/history_rvy.php:1443
+#: admin/history_rvy.php:1448
 msgid "Preview / Approve"
 msgstr "Προεπισκόπηση / Έγκριση"
 
-#: admin/history_rvy.php:1487
+#: admin/history_rvy.php:1492
 msgid "Edit revision"
 msgstr "Επεξεργασία αναθεώρησης"
 
-#: admin/history_rvy.php:1585
+#: admin/history_rvy.php:1590
 msgid "Preview / Restore"
 msgstr "Προεπισκόπηση / Επαναφορά"
 
-#: admin/history_rvy.php:1592
+#: admin/history_rvy.php:1597
 msgid "Manage"
 msgstr "Διαχείριση"
 
-#: admin/history_rvy.php:1593
+#: admin/history_rvy.php:1598
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1429
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1450
 msgid "List"
@@ -1314,12 +1314,12 @@ msgstr "Ημερομηνία"
 msgid "Parent"
 msgstr "Γονέας"
 
-#: admin/options.php:92, fuzzy
+#: admin/options.php:92
 msgid "Slug"
-msgstr "Slug"
+msgstr "Σύντομος τίτλος"
 
 #: admin/options.php:93
-#: admin/post-edit-block-ui_rvy.php:225
+#: admin/post-edit-block-ui_rvy.php:226
 #: admin/post-edit_rvy.php:382
 #: admin/restrict-editor-features.php:149
 #: admin/revision-ui_rvy.php:392
@@ -1887,7 +1887,7 @@ msgstr ""
 "PRO: Απαιτείται το Revisions Pro για αυτόν τον τύπο ανάρτησης (ανοίγει σε "
 "νέα καρτέλα)"
 
-#: admin/options.php:816, fuzzy
+#: admin/options.php:816
 msgid "PRO"
 msgstr "PRO"
 
@@ -2039,9 +2039,9 @@ msgstr "Μάθετε Περισσότερα"
 msgid "Revision statuses settings preview"
 msgstr "Προεπισκόπηση ρυθμίσεων καταστάσεων αναθεώρησης"
 
-#: admin/options.php:1219, fuzzy
+#: admin/options.php:1219
 msgid "Pro Plugin"
-msgstr "Pro Plugin"
+msgstr "Πρόσθετο Pro"
 
 #: admin/options.php:1220
 msgid "Install Statuses Pro to unlock custom revision statuses."
@@ -2956,9 +2956,9 @@ msgid "Blocks"
 msgstr "Μπλοκ"
 
 #: admin/options.php:2725
-#: admin/options.php:3008, fuzzy
+#: admin/options.php:3008
 msgid "Cache"
-msgstr "Cache"
+msgstr "Προσωρινή μνήμη"
 
 #: admin/options.php:2728
 msgid "E-Commerce"
@@ -2979,7 +2979,7 @@ msgid "Multilingual"
 msgstr "Πολυγλωσσικό"
 
 #: admin/options.php:2742
-#: admin/options.php:3013, fuzzy
+#: admin/options.php:3013
 msgid "SEO"
 msgstr "SEO"
 
@@ -3033,7 +3033,7 @@ msgstr "Πολυγλωσσικό"
 msgid "Slider"
 msgstr "Διαφάνεια"
 
-#: admin/options.php:3031, fuzzy
+#: admin/options.php:3031
 msgid "Pro"
 msgstr "Pro"
 
@@ -3100,16 +3100,16 @@ msgstr "Υποστηριζόμενο Πρόσθετο"
 msgid "Color setting"
 msgstr "Ρύθμιση Χρώματος"
 
-#: admin/post-edit-block-ui_rvy.php:173
+#: admin/post-edit-block-ui_rvy.php:174
 msgid "Now"
 msgstr "Τώρα"
 
-#: admin/post-edit-block-ui_rvy.php:251
+#: admin/post-edit-block-ui_rvy.php:252
 #: admin/post-edit_rvy.php:407
 msgid "Author saved."
 msgstr "Ο συγγραφέας αποθηκεύτηκε."
 
-#: admin/post-edit-block-ui_rvy.php:256
+#: admin/post-edit-block-ui_rvy.php:257
 #: admin/post-edit_rvy.php:412
 msgid "The author could not be saved."
 msgstr "Ο συγγραφέας δεν μπόρεσε να αποθηκευτεί."
@@ -3174,10 +3174,10 @@ msgid "Approve and Publish"
 msgstr "Έγκριση και Δημοσίευση"
 
 #: admin/post-editor-workflow-ui_rvy.php:140
-#: rvy_init-functions.php:302
-#: rvy_init-functions.php:321
-#: rvy_init-functions.php:358
-#: rvy_init-functions.php:375
+#: rvy_init-functions.php:336
+#: rvy_init-functions.php:355
+#: rvy_init-functions.php:392
+#: rvy_init-functions.php:409
 msgid "Update in progress..."
 msgstr "Ενημέρωση σε εξέλιξη..."
 
@@ -3190,13 +3190,13 @@ msgid "Decline Revision"
 msgstr "Απόρριψη Αναθεώρησης"
 
 #: admin/post-editor-workflow-ui_rvy.php:180
-#: rvy_init-functions.php:291
-#: rvy_init-functions.php:309
-#: rvy_init-functions.php:327
-#: rvy_init-functions.php:347
-#: rvy_init-functions.php:364
+#: rvy_init-functions.php:325
+#: rvy_init-functions.php:343
+#: rvy_init-functions.php:361
 #: rvy_init-functions.php:381
-#: rvy_init-functions.php:494
+#: rvy_init-functions.php:398
+#: rvy_init-functions.php:415
+#: rvy_init-functions.php:528
 msgid "Update Revision"
 msgstr "Ενημέρωση Αναθεώρησης"
 
@@ -3584,7 +3584,7 @@ msgid "%1$s <span>(Requested publication: %2$s)</span>"
 msgstr "%1$s <span>(Αιτηθείσα δημοσίευση: %2$s)</span>"
 
 #: admin/revision-ui_rvy.php:124
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s"
 msgstr "%1$s"
 
@@ -3666,7 +3666,7 @@ msgid "The requested revision does not exist."
 msgstr "Η ζητούμενη αναθεώρηση δεν υπάρχει."
 
 #: admin/revisions.php:252
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s %2$s (%3$s)%4$s"
 msgstr "%1$s %2$s (%3$s)%4$s"
 
@@ -3694,7 +3694,7 @@ msgstr "Η αναθεώρηση αποθηκεύτηκε, αλλά η κατάσ
 
 #: builder-schema_rvy.php:7
 #: revision-creation_rvy.php:311
-#: rvy_init-functions.php:813
+#: rvy_init-functions.php:847
 msgid ""
 "Page Builder integration requires Revisions Pro to be set to standard "
 "storage schema."
@@ -3825,11 +3825,11 @@ msgstr "Καθαρίστε την κρυφή μνήμη κατά την δημο
 msgid "Support immediate and scheduled publication"
 msgstr "Υποστήριξη άμεσης και προγραμματισμένης δημοσίευσης"
 
-#: classes/PublishPress/IntegrationCards.php:367, fuzzy
+#: classes/PublishPress/IntegrationCards.php:367
 msgid "Avada Builder"
 msgstr "Avada Builder"
 
-#: classes/PublishPress/IntegrationCards.php:368, fuzzy
+#: classes/PublishPress/IntegrationCards.php:368
 msgid "WPBakery Page Builder"
 msgstr "WPBakery Page Builder"
 
@@ -3861,19 +3861,19 @@ msgstr "Οπτική σύγκριση αλλαγών"
 msgid "Revision preview with builder styling"
 msgstr "Προεπισκόπηση αναθεώρησης με στυλ builder"
 
-#: classes/PublishPress/IntegrationCards.php:369, fuzzy
+#: classes/PublishPress/IntegrationCards.php:369
 msgid "SiteOrigin Page Builder"
 msgstr "SiteOrigin Page Builder"
 
-#: classes/PublishPress/IntegrationCards.php:370, fuzzy
+#: classes/PublishPress/IntegrationCards.php:370
 msgid "SeedProd"
 msgstr "SeedProd"
 
-#: classes/PublishPress/IntegrationCards.php:371, fuzzy
+#: classes/PublishPress/IntegrationCards.php:371
 msgid "Breakdance"
 msgstr "Breakdance"
 
-#: classes/PublishPress/IntegrationCards.php:372, fuzzy
+#: classes/PublishPress/IntegrationCards.php:372
 msgid "Bricks"
 msgstr "Bricks"
 
@@ -3885,31 +3885,31 @@ msgstr "Υποβολή αναθεωρήσεων σε μπλοκ"
 msgid "Revision preview with block styling"
 msgstr "Προεπισκόπηση αναθεώρησης με στυλ μπλοκ"
 
-#: classes/PublishPress/IntegrationCards.php:385, fuzzy
+#: classes/PublishPress/IntegrationCards.php:385
 msgid "Kadence Blocks"
 msgstr "Kadence Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:386, fuzzy
+#: classes/PublishPress/IntegrationCards.php:386
 msgid "Spectra Legacy"
 msgstr "Spectra Legacy"
 
-#: classes/PublishPress/IntegrationCards.php:387, fuzzy
+#: classes/PublishPress/IntegrationCards.php:387
 msgid "Otter Blocks"
 msgstr "Otter Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:388, fuzzy
+#: classes/PublishPress/IntegrationCards.php:388
 msgid "Essential Blocks"
 msgstr "Essential Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:389, fuzzy
+#: classes/PublishPress/IntegrationCards.php:389
 msgid "Stackable"
 msgstr "Stackable"
 
-#: classes/PublishPress/IntegrationCards.php:390, fuzzy
+#: classes/PublishPress/IntegrationCards.php:390
 msgid "Ultimate Blocks"
 msgstr "Ultimate Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:391, fuzzy
+#: classes/PublishPress/IntegrationCards.php:391
 msgid "PublishPress Blocks"
 msgstr "PublishPress Blocks"
 
@@ -3918,35 +3918,35 @@ msgstr "PublishPress Blocks"
 msgid "Integration with %s."
 msgstr "Ενσωμάτωση με το %s."
 
-#: classes/PublishPress/IntegrationCards.php:432, fuzzy
+#: classes/PublishPress/IntegrationCards.php:432
 msgid "LiteSpeed Cache"
 msgstr "LiteSpeed Cache"
 
-#: classes/PublishPress/IntegrationCards.php:433, fuzzy
+#: classes/PublishPress/IntegrationCards.php:433
 msgid "WP Fastest Cache"
 msgstr "WP Fastest Cache"
 
-#: classes/PublishPress/IntegrationCards.php:434, fuzzy
+#: classes/PublishPress/IntegrationCards.php:434
 msgid "WP Super Cache"
 msgstr "WP Super Cache"
 
-#: classes/PublishPress/IntegrationCards.php:435, fuzzy
+#: classes/PublishPress/IntegrationCards.php:435
 msgid "WP-Optimize"
 msgstr "WP-Optimize"
 
-#: classes/PublishPress/IntegrationCards.php:436, fuzzy
+#: classes/PublishPress/IntegrationCards.php:436
 msgid "W3 Total Cache"
 msgstr "W3 Total Cache"
 
-#: classes/PublishPress/IntegrationCards.php:437, fuzzy
+#: classes/PublishPress/IntegrationCards.php:437
 msgid "Breeze"
 msgstr "Breeze"
 
-#: classes/PublishPress/IntegrationCards.php:438, fuzzy
+#: classes/PublishPress/IntegrationCards.php:438
 msgid "SpeedyCache"
 msgstr "SpeedyCache"
 
-#: classes/PublishPress/IntegrationCards.php:463, fuzzy
+#: classes/PublishPress/IntegrationCards.php:463
 msgid "PublishPress Cart"
 msgstr "PublishPress Cart"
 
@@ -3961,7 +3961,7 @@ msgid "Product revisions"
 msgstr "Αναθεωρήσεις προϊόντων"
 
 #: classes/PublishPress/Revisionary.php:109
-#: includes/CoreAdmin.php:203, fuzzy
+#: includes/CoreAdmin.php:203
 msgid "Advanced Custom Fields"
 msgstr "Advanced Custom Fields"
 
@@ -3969,7 +3969,7 @@ msgstr "Advanced Custom Fields"
 msgid "Compatibility with ACF custom fields."
 msgstr "Συμβατότητα με τα πεδία ACF."
 
-#: classes/PublishPress/Revisionary.php:124, fuzzy
+#: classes/PublishPress/Revisionary.php:124
 msgid "ACF Extended"
 msgstr "ACF Extended"
 
@@ -3986,7 +3986,7 @@ msgid "Correct field display on Compare screen"
 msgstr "Διόρθωση εμφάνισης πεδίου στην οθόνη Σύγκρισης"
 
 #: classes/PublishPress/Revisionary.php:138
-#: includes/CoreAdmin.php:202, fuzzy
+#: includes/CoreAdmin.php:202
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
@@ -3994,7 +3994,7 @@ msgstr "Beaver Builder"
 msgid "Integration with Beaver Builder's front end editor."
 msgstr "Ενσωμάτωση με τον επεξεργαστή front end του Beaver Builder."
 
-#: classes/PublishPress/Revisionary.php:154, fuzzy
+#: classes/PublishPress/Revisionary.php:154
 msgid "Divi"
 msgstr "Divi"
 
@@ -4003,7 +4003,7 @@ msgid "Integration with Divi Builder and Divi Theme."
 msgstr "Ενσωμάτωση με τον Divi Builder και το Divi Theme."
 
 #: classes/PublishPress/Revisionary.php:170
-#: includes/CoreAdmin.php:200, fuzzy
+#: includes/CoreAdmin.php:200
 msgid "Elementor"
 msgstr "Elementor"
 
@@ -4011,7 +4011,7 @@ msgstr "Elementor"
 msgid "Integration with Elementor's front end editor."
 msgstr "Ενσωμάτωση με τον επεξεργαστή front end του Elementor."
 
-#: classes/PublishPress/Revisionary.php:186, fuzzy
+#: classes/PublishPress/Revisionary.php:186
 msgid "Nitro Pack"
 msgstr "Nitro Pack"
 
@@ -4020,7 +4020,7 @@ msgid "Compatibility with Nitro Pack cache."
 msgstr "Συμβατότητα με την προσωρινή μνήμη Nitro Pack."
 
 #: classes/PublishPress/Revisionary.php:200
-#: includes/CoreAdmin.php:204, fuzzy
+#: includes/CoreAdmin.php:204
 msgid "Pods"
 msgstr "Pods"
 
@@ -4028,7 +4028,7 @@ msgstr "Pods"
 msgid "Compatibility with Pods custom fields."
 msgstr "Συμβατότητα με τα πεδία Pods."
 
-#: classes/PublishPress/Revisionary.php:215, fuzzy
+#: classes/PublishPress/Revisionary.php:215
 msgid "Polylang"
 msgstr "Polylang"
 
@@ -4044,7 +4044,7 @@ msgstr "Οι αναθεωρήσεις μεταφέρουν δεδομένα Poly
 msgid "Translation retained on Revision approval"
 msgstr "Η μετάφραση διατηρείται κατά την έγκριση αναθεώρησης"
 
-#: classes/PublishPress/Revisionary.php:229, fuzzy
+#: classes/PublishPress/Revisionary.php:229
 msgid "PublishPress Planner"
 msgstr "PublishPress Planner"
 
@@ -4070,7 +4070,7 @@ msgid "Compatible with Product Variations"
 msgstr "Συμβατό με τις παραλλαγές προϊόντων"
 
 #: classes/PublishPress/Revisionary.php:258
-#: includes/CoreAdmin.php:206, fuzzy
+#: includes/CoreAdmin.php:206
 msgid "WPML"
 msgstr "WPML"
 
@@ -4086,11 +4086,11 @@ msgstr "Αναθεωρήσεις συγκεκριμένες για γλώσσα"
 msgid "Translation Management integration"
 msgstr "Ενσωμάτωση Διαχείρισης Μετάφρασης"
 
-#: classes/PublishPress/Revisionary.php:272, fuzzy
+#: classes/PublishPress/Revisionary.php:272
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: classes/PublishPress/Revisionary.php:273, fuzzy
+#: classes/PublishPress/Revisionary.php:273
 msgid "."
 msgstr "."
 
@@ -4171,7 +4171,7 @@ msgstr "Αυτό είναι ένα %s. %s %s %s"
 
 #: front_rvy.php:773
 #: front_rvy.php:835
-#, fuzzy, php-format
+#, php-format
 msgid "%s."
 msgstr "%s."
 
@@ -4212,7 +4212,7 @@ msgid "Revision status: %s"
 msgstr "Κατάσταση αναθεώρησης: %s"
 
 #: front_rvy.php:854
-#: rvy_init-functions.php:464
+#: rvy_init-functions.php:498
 msgid "Publish Now"
 msgstr "Δημοσίευση Τώρα"
 
@@ -4285,8 +4285,8 @@ msgstr ""
 msgid "You are not allowed to publish this post type."
 msgstr "Δεν έχετε άδεια να δημοσιεύσετε αυτόν τον τύπο ανάρτησης."
 
-#: functions.php:1509
-#: rvy_init-functions.php:492
+#: functions.php:1510
+#: rvy_init-functions.php:526
 msgid "Post Author"
 msgstr "Συγγραφέας Δημοσιεύματος"
 
@@ -4307,7 +4307,7 @@ msgstr ""
 "Αναβαθμίστε στο PublishPress Revisions Pro για ενσωμάτωση με βασικές "
 "δυνατότητες αυτών των προσθέτων:"
 
-#: includes/CoreAdmin.php:201, fuzzy
+#: includes/CoreAdmin.php:201
 msgid "Divi Builder"
 msgstr "Divi Builder"
 
@@ -4656,7 +4656,7 @@ msgid "Modified: "
 msgstr "Τροποποιήθηκε: "
 
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:208
-#: includes/visual-post-compare/visual-post-compare.php:202
+#: includes/visual-post-compare/visual-post-compare.php:192
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3135
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3156
 msgid "Post Date: "
@@ -4689,7 +4689,7 @@ msgstr "(εγκρίθηκε από %s)"
 
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:217
 #. translators: %s: direct editor display name.
-#, fuzzy, php-format
+#, php-format
 msgid "(%s)"
 msgstr "(%s)"
 
@@ -4720,8 +4720,8 @@ msgstr ""
 "εγκεκριμένο περιεχόμενο."
 
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:224
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3480
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3501
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3482
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3503
 msgid "Classic compare screen"
 msgstr "Οθόνη κλασικής σύγκρισης"
 
@@ -4764,7 +4764,7 @@ msgstr "Δεν έχετε δικαίωμα να δείτε τις αναθεωρ
 
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:86
 #: includes/visual-post-compare/visual-post-compare.php:61
-#: includes/visual-post-compare/visual-post-compare.php:325
+#: includes/visual-post-compare/visual-post-compare.php:315
 msgid "You are not allowed to view the revision."
 msgstr "Δεν έχετε δικαίωμα να δείτε την αναθεώρηση."
 
@@ -4772,7 +4772,7 @@ msgstr "Δεν έχετε δικαίωμα να δείτε την αναθεώρ
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:112
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:179
 #: includes/visual-post-compare/visual-post-compare.php:51
-#: includes/visual-post-compare/visual-post-compare.php:306
+#: includes/visual-post-compare/visual-post-compare.php:296
 msgid "Invalid revision ID."
 msgstr "Μη έγκυρο ID αναθεώρησης."
 
@@ -4789,26 +4789,26 @@ msgstr "Η αναθεώρηση δεν μπόρεσε να εγκριθεί."
 msgid "The revision has been approved and scheduled for publication."
 msgstr "Η αναθεώρηση έχει εγκριθεί και έχει προγραμματιστεί για δημοσίευση."
 
-#: includes/visual-post-compare/visual-post-compare.php:319
-#: includes/visual-post-compare/visual-post-compare.php:325
-#: includes/visual-post-compare/visual-post-compare.php:330
-#: includes/visual-post-compare/visual-post-compare.php:338
-#: includes/visual-post-compare/visual-post-compare.php:383
-#: includes/visual-post-compare/visual-post-compare.php:482
+#: includes/visual-post-compare/visual-post-compare.php:309
+#: includes/visual-post-compare/visual-post-compare.php:315
+#: includes/visual-post-compare/visual-post-compare.php:320
+#: includes/visual-post-compare/visual-post-compare.php:328
+#: includes/visual-post-compare/visual-post-compare.php:373
+#: includes/visual-post-compare/visual-post-compare.php:472
 #: visual-compare_rvy.php:13
 #: visual-compare_rvy.php:14
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3613
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3634
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3615
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3636
 msgid "Compare Revisions"
 msgstr "Συγκρίνετε Αναθεωρήσεις"
 
-#: includes/visual-post-compare/visual-post-compare.php:330
+#: includes/visual-post-compare/visual-post-compare.php:320
 msgid "You are not allowed to view this comparison."
 msgstr "Δεν έχετε δικαίωμα να δείτε αυτή τη σύγκριση."
 
-#: includes/visual-post-compare/visual-post-compare.php:483
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3539
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3560
+#: includes/visual-post-compare/visual-post-compare.php:473
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3541
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3562
 msgid "Loading comparison…"
 msgstr "Φόρτωση σύγκρισης…"
 
@@ -4821,7 +4821,7 @@ msgstr "%1$s ερωτήματα σε %2$s δευτερόλεπτα. %3$s MB χρ
 msgid "Could not insert post into the database"
 msgstr "Δεν ήταν δυνατή η εισαγωγή ανάρτησης στη βάση δεδομένων"
 
-#: revision-creation_rvy.php:516
+#: revision-creation_rvy.php:545
 msgid "Could not insert revision into the database"
 msgstr "Δεν ήταν δυνατή η εισαγωγή αναθεώρησης στη βάση δεδομένων"
 
@@ -4836,7 +4836,7 @@ msgid "%1$s updated a %2$s of the %3$s \"%4$s\"."
 msgstr "%1$s ενημέρωσε μια %2$s της %3$s \"%4$s\"."
 
 #: revision-workflow_rvy.php:175
-#, fuzzy, php-format
+#, php-format
 msgid "[%s] %s"
 msgstr "[%s] %s"
 
@@ -4883,253 +4883,253 @@ msgstr "Δεν επιτρέπεται να αναθεωρήσετε αυτήν �
 msgid "You are not allowed to change the author of this revision."
 msgstr "Δεν έχετε άδεια να αλλάξετε τον συγγραφέα αυτής της αναθεώρησης."
 
-#: rvy_init-functions.php:281
-#: rvy_init-functions.php:293
+#: rvy_init-functions.php:315
+#: rvy_init-functions.php:327
 msgid "Working Copy"
 msgstr "Εργασιακή Αντίγραφο"
 
-#: rvy_init-functions.php:282
+#: rvy_init-functions.php:316
 msgid "Create Working Copy"
 msgstr "Δημιουργία Εργασιακού Αντιγράφου"
 
-#: rvy_init-functions.php:284
+#: rvy_init-functions.php:318
 msgid "Creating Working Copy..."
 msgstr "Δημιουργία Εργασιακού Αντιγράφου..."
 
-#: rvy_init-functions.php:285
+#: rvy_init-functions.php:319
 msgid "Working Copy ready"
 msgstr "Εργασιακό Αντίγραφο έτοιμο"
 
-#: rvy_init-functions.php:286
-#: rvy_init-functions.php:304
+#: rvy_init-functions.php:320
+#: rvy_init-functions.php:338
 msgid "Approve Changes"
 msgstr "Έγκριση Αλλαγών"
 
-#: rvy_init-functions.php:288
-#: rvy_init-functions.php:306
+#: rvy_init-functions.php:322
+#: rvy_init-functions.php:340
 msgid "Approving Changes..."
 msgstr "Έγκριση Αλλαγών..."
 
-#: rvy_init-functions.php:289
-#: rvy_init-functions.php:307
-#: rvy_init-functions.php:325
+#: rvy_init-functions.php:323
+#: rvy_init-functions.php:341
+#: rvy_init-functions.php:359
 msgid "Publish Changes"
 msgstr "Δημοσίευση Αλλαγών"
 
-#: rvy_init-functions.php:290
-#: rvy_init-functions.php:308
-#: rvy_init-functions.php:326
-#: rvy_init-functions.php:346
-#: rvy_init-functions.php:363
+#: rvy_init-functions.php:324
+#: rvy_init-functions.php:342
+#: rvy_init-functions.php:360
 #: rvy_init-functions.php:380
+#: rvy_init-functions.php:397
+#: rvy_init-functions.php:414
 msgid "Save Revision"
 msgstr "Αποθήκευση Αναθεώρησης"
 
-#: rvy_init-functions.php:292
+#: rvy_init-functions.php:326
 msgid "Working Copies"
 msgstr "Εργασιακά Αντίγραφα"
 
-#: rvy_init-functions.php:294
+#: rvy_init-functions.php:328
 #, php-format
 msgid "Working Copies <span class=\"count\">(%d)</span>"
 msgid_plural "Working Copies <span class=\"count\">(%d)</span>"
 msgstr[0] "Εργασιακά Αντίγραφα <span class=\"count\">(%d)</span>"
 msgstr[1] "Εργασιακά Αντίγραφα <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:299
-#: rvy_init-functions.php:311
+#: rvy_init-functions.php:333
+#: rvy_init-functions.php:345
 msgid "Change Request"
 msgstr "Αίτημα Αλλαγής"
 
-#: rvy_init-functions.php:300
+#: rvy_init-functions.php:334
 msgid "Submit Change Request"
 msgstr "Υποβολή Αίτησης Αλλαγής"
 
-#: rvy_init-functions.php:303
+#: rvy_init-functions.php:337
 msgid "Changes Submitted"
 msgstr "Αλλαγές Υποβλήθηκαν"
 
-#: rvy_init-functions.php:310
+#: rvy_init-functions.php:344
 msgid "Change Requests"
 msgstr "Αιτήματα Αλλαγών"
 
-#: rvy_init-functions.php:312
+#: rvy_init-functions.php:346
 #, php-format
 msgid "Change Requests <span class=\"count\">(%d)</span>"
 msgid_plural "Change Requests <span class=\"count\">(%d)</span>"
 msgstr[0] "Αιτήματα Αλλαγών <span class=\"count\">(%d)</span>"
 msgstr[1] "Αιτήματα Αλλαγών <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:313
+#: rvy_init-functions.php:347
 msgid "Enable Change Requests"
 msgstr "Ενεργοποίηση Αιτημάτων Αλλαγής"
 
-#: rvy_init-functions.php:318
-#: rvy_init-functions.php:329
+#: rvy_init-functions.php:352
+#: rvy_init-functions.php:363
 msgid "Scheduled Change"
 msgstr "Προγραμματισμένη Αλλαγή"
 
-#: rvy_init-functions.php:319
-#: rvy_init-functions.php:320
-#: rvy_init-functions.php:323
-#: rvy_init-functions.php:324
+#: rvy_init-functions.php:353
+#: rvy_init-functions.php:354
+#: rvy_init-functions.php:357
+#: rvy_init-functions.php:358
 msgid "Schedule Changes"
 msgstr "Προγραμματισμός Αλλαγών"
 
-#: rvy_init-functions.php:322
+#: rvy_init-functions.php:356
 msgid "Changes are Scheduled."
 msgstr "Οι αλλαγές είναι προγραμματισμένες."
 
-#: rvy_init-functions.php:328
+#: rvy_init-functions.php:362
 msgid "Scheduled Changes"
 msgstr "Προγραμματισμένες Αλλαγές"
 
-#: rvy_init-functions.php:330
+#: rvy_init-functions.php:364
 #, php-format
 msgid "Scheduled <span class=\"count\">(%d)</span>"
 msgid_plural "Scheduled <span class=\"count\">(%d)</span>"
 msgstr[0] "Προγραμματισμένες <span class=\"count\">(%d)</span>"
 msgstr[1] "Προγραμματισμένες <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:338
+#: rvy_init-functions.php:372
 msgid "Unsubmitted Revision"
 msgstr "Μη Υποβληθείσα Αναθεώρηση"
 
-#: rvy_init-functions.php:339
-#: rvy_init-functions.php:340
+#: rvy_init-functions.php:373
+#: rvy_init-functions.php:374
 msgid "Create Revision"
 msgstr "Δημιουργία Αναθεώρησης"
 
-#: rvy_init-functions.php:341
+#: rvy_init-functions.php:375
 msgid "Creating Revision..."
 msgstr "Δημιουργία Αναθεώρησης..."
 
-#: rvy_init-functions.php:342
+#: rvy_init-functions.php:376
 msgid "The Revision is ready to edit."
 msgstr "Η Αναθεώρηση είναι έτοιμη προς επεξεργασία."
 
-#: rvy_init-functions.php:342
+#: rvy_init-functions.php:376
 msgid "Revision ready to edit."
 msgstr "Αναθεώρηση έτοιμη προς επεξεργασία."
 
-#: rvy_init-functions.php:343
-#: rvy_init-functions.php:345
-#: rvy_init-functions.php:360
-#: rvy_init-functions.php:362
 #: rvy_init-functions.php:377
 #: rvy_init-functions.php:379
+#: rvy_init-functions.php:394
+#: rvy_init-functions.php:396
+#: rvy_init-functions.php:411
+#: rvy_init-functions.php:413
 msgid "Publish Revision"
 msgstr "Δημοσίευση Αναθεώρησης"
 
-#: rvy_init-functions.php:348
+#: rvy_init-functions.php:382
 msgid "Unsubmitted Revisions"
 msgstr "Μη Υποβληθείσες Αναθεωρήσεις"
 
-#: rvy_init-functions.php:349
+#: rvy_init-functions.php:383
 msgid "Not Submitted"
 msgstr "Μη Υποβληθεί"
 
-#: rvy_init-functions.php:350
+#: rvy_init-functions.php:384
 #, php-format
 msgid "Not Submitted <span class=\"count\">(%s)</span>"
 msgid_plural "Not Submitted <span class=\"count\">(%s)</span>"
 msgstr[0] "Μη Υποβληθεί <span class=\"count\">(%s)</span>"
 msgstr[1] "Μη Υποβληθεί <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:355
+#: rvy_init-functions.php:389
 msgid "Submitted Revision"
 msgstr "Υποβληθείσα Αναθεώρηση"
 
-#: rvy_init-functions.php:356
-#: rvy_init-functions.php:497
+#: rvy_init-functions.php:390
+#: rvy_init-functions.php:531
 msgid "Submit Revision"
 msgstr "Υποβολή Αναθεώρησης"
 
-#: rvy_init-functions.php:359
+#: rvy_init-functions.php:393
 msgid "The Revision is Submitted"
 msgstr "Η Αναθεώρηση έχει υποβληθεί"
 
-#: rvy_init-functions.php:359
+#: rvy_init-functions.php:393
 msgid "Revision Submitted"
 msgstr "Αναθεώρηση Υποβλήθηκε"
 
-#: rvy_init-functions.php:365
+#: rvy_init-functions.php:399
 #: visual-compare_rvy.php:161
 msgid "Submitted Revisions"
 msgstr "Υποβληθείσες Αναθεωρήσεις"
 
-#: rvy_init-functions.php:366
+#: rvy_init-functions.php:400
 msgid "Submitted"
 msgstr "Υποβλήθηκε"
 
-#: rvy_init-functions.php:367
+#: rvy_init-functions.php:401
 #, php-format
 msgid "Submitted <span class=\"count\">(%s)</span>"
 msgid_plural "Submitted <span class=\"count\">(%s)</span>"
 msgstr[0] "Υποβλήθηκε <span class=\"count\">(%s)</span>"
 msgstr[1] "Υποβλήθηκε <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:372
+#: rvy_init-functions.php:406
 msgid "Scheduled Revision"
 msgstr "Προγραμματισμένη Αναθεώρηση"
 
-#: rvy_init-functions.php:373
+#: rvy_init-functions.php:407
 msgid "Schedule Revision"
 msgstr "Προγραμματισμός Αναθεώρησης"
 
-#: rvy_init-functions.php:376
+#: rvy_init-functions.php:410
 msgid "The Revision is Scheduled"
 msgstr "Η Αναθεώρηση έχει προγραμματιστεί"
 
-#: rvy_init-functions.php:376
+#: rvy_init-functions.php:410
 msgid "Revision Scheduled"
 msgstr "Αναθεώρηση Προγραμματισμένη"
 
-#: rvy_init-functions.php:384
+#: rvy_init-functions.php:418
 #, php-format
 msgid "Scheduled <span class=\"count\">(%s)</span>"
 msgid_plural "Scheduled <span class=\"count\">(%s)</span>"
 msgstr[0] "Προγραμματισμένο <span class=\"count\">(%s)</span>"
 msgstr[1] "Προγραμματισμένο <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:484
+#: rvy_init-functions.php:518
 #, php-format
 msgid "%sMy Copies & Changes%s(%s)"
 msgid_plural "%sMy Copies & Changes%s(%s)"
 msgstr[0] "%sΟι Αντίγραφές & Αλλαγές μου%s(%s)"
 msgstr[1] "%sΟι Αντίγραφές & Αλλαγές μου%s(%s)"
 
-#: rvy_init-functions.php:485
+#: rvy_init-functions.php:519
 #, php-format
 msgid "%sMy Revisions%s(%s)"
 msgid_plural "%sMy Revisions%s(%s)"
 msgstr[0] "%sΟι Αναθεωρήσεις μου%s(%s)"
 msgstr[1] "%sΟι Αναθεωρήσεις μου%s(%s)"
 
-#: rvy_init-functions.php:487
+#: rvy_init-functions.php:521
 #, php-format
 msgid "%sRevisions to My Posts%s(%s)</span>"
 msgid_plural "%sRevisions to My Posts%s(%s)"
 msgstr[0] "%sΑναθεωρήσεις στα Δημοσιεύματά μου%s(%s)</span>"
 msgstr[1] "%sΑναθεωρήσεις στα Δημοσιεύματά μου%s(%s)"
 
-#: rvy_init-functions.php:493
+#: rvy_init-functions.php:527
 msgid "Published Post"
 msgstr "Δημοσιευμένο Δημοσίευμα"
 
-#: rvy_init-functions.php:498
+#: rvy_init-functions.php:532
 msgid "Submit Changes"
 msgstr "Υποβολή Αλλαγών"
 
-#: rvy_init-functions.php:730
+#: rvy_init-functions.php:764
 msgid "Revisor"
 msgstr "Αναθεωρητής"
 
-#: rvy_init-functions.php:827
+#: rvy_init-functions.php:861
 msgid "Only published synced patterns support new revisions."
 msgstr "Μόνο οι δημοσιευμένοι συγχρονισμένοι τύποι υποστηρίζουν νέες αναθεωρήσεις."
 
-#: rvy_init-functions.php:861
+#: rvy_init-functions.php:895
 msgid ""
 "The unfiltered_html capability is required to create a revision of this "
 "post."
@@ -5137,7 +5137,7 @@ msgstr ""
 "Η δυνατότητα unfiltered_html απαιτείται για τη δημιουργία μιας αναθεώρησης "
 "αυτού του δημοσιεύματος."
 
-#: rvy_init-functions.php:1458
+#: rvy_init-functions.php:1492
 msgid "Revision Workflow"
 msgstr "Ροή Εργασίας Αναθεώρησης"
 
@@ -5651,7 +5651,6 @@ msgstr "Δημοσίευση αναθεώρησης"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1526
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1547
-#, fuzzy
 msgid "<b>%1$s</b> %2$s"
 msgstr "<b>%1$s</b> %2$s"
 
@@ -5820,9 +5819,9 @@ msgid "Link"
 msgstr "Σύνδεσμος"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2618
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3470
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3472
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2639
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3491
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3493
 msgid "Info"
 msgstr "Πληροφορίες"
 
@@ -5937,80 +5936,79 @@ msgstr "Αλλαγές Custom Field"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3275
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3296
-#, fuzzy
 msgid "%s: %d"
 msgstr "%s: %d"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3382
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3403
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3380
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3401
 msgid "Preview content"
 msgstr "Προεπισκόπηση περιεχομένου"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3387
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3408
 msgid "Field Changes"
 msgstr "Αλλαγές Πεδίων"
 
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3391
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3393
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3395
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3412
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3414
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3416
 msgid "Show sidebar"
 msgstr "Εμφάνιση πλαϊνής μπάρας"
 
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3391
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3393
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3395
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3412
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3414
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3416
 msgid "Collapse sidebar"
 msgstr "Σύμπτυξη πλαϊνής μπάρας"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3402
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3423
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3400
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3421
 msgid "Comparison preview"
 msgstr "Προεπισκόπηση σύγκρισης"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3430
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3451
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3431
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3452
 msgid "This title was changed"
 msgstr "Αυτός ο τίτλος έχει αλλάξει"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3430
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3451
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3431
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3452
 msgid "Change Title"
 msgstr "Αλλαγή Τίτλου"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3458
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3479
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3460
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3481
 msgid "Sidebar view"
 msgstr "Προβολή πλαϊνής μπάρας"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3470
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3491
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3472
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3493
 msgid "Block"
 msgstr "Μπλοκ"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3534
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3555
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3536
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3557
 msgid "Unable to load this comparison."
 msgstr "Αδύνατη η φόρτωση αυτής της σύγκρισης."
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3562
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3583
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3564
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3585
 msgid "Unable to reload this comparison."
 msgstr "Αδύνατη η επαναφόρτωση αυτής της σύγκρισης."
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3602
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3623
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3604
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3625
 msgid "Unable to approve this comparison."
 msgstr "Αδύνατη η έγκριση αυτής της σύγκρισης."
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3629
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3650
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3631
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3652
 msgid "Compare to current post"
 msgstr "Σύγκριση με το τρέχον άρθρο"
 
@@ -6057,7 +6055,7 @@ msgstr "Απόρριψη"
 #: admin/class-list-table-archive.php:1146
 #: admin/class-list-table_rvy.php:1098
 #: admin/class-list-table_rvy.php:2389
-#: admin/history_rvy.php:1586
+#: admin/history_rvy.php:1591
 #: admin/post-edit_rvy.php:191
 #: admin/revision-ui_rvy.php:280
 #: admin/revision-ui_rvy.php:322
@@ -6065,19 +6063,19 @@ msgctxt "verb"
 msgid "Preview"
 msgstr "Προεπισκόπηση"
 
-#: admin/history_rvy.php:1356, fuzzy
+#: admin/history_rvy.php:1361
 msgctxt "revision date short format"
 msgid "j M @ H:i"
 msgstr "j M @ H:i"
 
 #: admin/options.php:2364
-#, fuzzy, php-format
+#, php-format
 msgctxt "Disabled terms taxonomy caption"
 msgid "%s:"
 msgstr "%s:"
 
 #: admin/options.php:2857
-#, fuzzy, php-format
+#, php-format
 msgctxt "opentag option_tabname closetag (explanatory note)"
 msgid "%1$s%2$s%3$s (%4$s)"
 msgstr "%1$s%2$s%3$s (%4$s)"
@@ -6119,7 +6117,7 @@ msgctxt "post revision"
 msgid "%1$s by %2$s"
 msgstr "%1$s από %2$s"
 
-#: rvy_init-functions.php:742
+#: rvy_init-functions.php:776
 msgctxt "User role"
 msgid "Revisor"
 msgstr "Επιμελητής"

@@ -10,11 +10,9 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-10-29T04:26:37+00:00\n"
-"PO-Revision-Date: 2026-12-10 22:40+0000\n"
+"PO-Revision-Date: 2026-12-16 22:48+0000\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: revisionary\n"
-"% 10 == 0) ? 2 : 3)));\n"
-"% 10 == 0) ? 2: 3)));\n"
 "Language: he_IL\n"
 "Plural-Forms: nplurals=4; plural=(n == 1 ? 0 : (n == 2 ? 1 : ((n > 10 && n % 10 == 0) ? 2 : 3)));\n"
 
@@ -52,10 +50,10 @@ msgstr "https://publishpress.com"
 #, php-format
 msgid "Migrate %d Scheduled Revision"
 msgid_plural "Migrate %d Scheduled Revisions"
-msgstr[0] "מיגר %d Revision מתוכננת"
-msgstr[1] "מיגר %d Revisions מתוכננות"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "העבר %d גרסה מתוזמנת"
+msgstr[1] "העבר %d גרסאות מתוזמנות"
+msgstr[2] "העבר %d גרסאות מתוזמנות"
+msgstr[3] "העבר %d גרסאות מתוזמנות"
 
 #: admin/action-scheduler_rvy.php:91
 #: admin/action-scheduler_rvy.php:95
@@ -88,7 +86,7 @@ msgstr "מיגרציית ה-Revisions המתוכננות הושלמה."
 #: admin/action-scheduler_rvy.php:195
 #: admin/admin_rvy.php:284
 #: admin/revision-queue_rvy.php:172
-#: rvy_init-functions.php:382
+#: rvy_init-functions.php:416
 #: visual-compare_rvy.php:176
 msgid "Scheduled Revisions"
 msgstr "גרסאות מתוכננות"
@@ -100,21 +98,21 @@ msgstr "יומן תזמון"
 #: admin/action-scheduler_rvy.php:212
 #: admin/admin-posts_rvy.php:297
 #: admin/class-list-table-archive.php:477
-#: admin/post-edit-block-ui_rvy.php:174
+#: admin/post-edit-block-ui_rvy.php:175
 #: admin/post-edit_rvy.php:136
-#: rvy_init-functions.php:489
+#: rvy_init-functions.php:523
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3204
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3205
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3464
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3466
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3225
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3226
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3485, fuzzy
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3487
 msgid "Revision"
-msgstr "Revision"
+msgstr "גרסה"
 
 #: admin/action-scheduler_rvy.php:213
 #: admin/class-list-table_rvy.php:2226
-#: admin/history_rvy.php:1445
+#: admin/history_rvy.php:1450
 #: admin/options.php:2443
 #: admin/post-editor-workflow-ui_rvy.php:76
 #: admin/post-editor-workflow-ui_rvy.php:118
@@ -125,9 +123,9 @@ msgstr "תצוגה מקדימה"
 
 #: admin/action-scheduler_rvy.php:214
 #: admin/action-scheduler_rvy.php:436
-#: admin/action-scheduler_rvy.php:495, fuzzy
+#: admin/action-scheduler_rvy.php:495
 msgid "Hook"
-msgstr "Hook"
+msgstr "וו"
 
 #: admin/action-scheduler_rvy.php:215
 #: admin/class-list-table_rvy.php:825
@@ -168,22 +166,20 @@ msgid ""
 "Note: %1$d Revision is scheduled for future publication with legacy "
 "triggering."
 msgid_plural ""
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
 "Note: %1$d Revisions are scheduled for future publication with legacy "
 "triggering."
 msgstr[0] "הערה: %1$d מהדורה מתוכננת לפרסום עתידי באמצעות מנגנון ההפעלה הישן."
 msgstr[1] "הערה: %1$d מהדורות מתוכננות לפרסום עתידי באמצעות מנגנון ההפעלה הישן."
+msgstr[2] "הערה: %1$d גרסאות מתוזמנות לפרסום עתידי באמצעות מנגנון ההפעלה הישן."
+msgstr[3] "הערה: %1$d גרסאות מתוזמנות לפרסום עתידי באמצעות מנגנון ההפעלה הישן."
 
 #: admin/action-scheduler_rvy.php:322
 msgid "Migrate it to Action Scheduler for better reliability"
 msgid_plural "Migrate those to Action Scheduler for better reliability"
 msgstr[0] "מיגר אותו ל- Action Scheduler כדי לשפר את האמינות."
 msgstr[1] "מיגר אותם ל- Action Scheduler כדי לשפר את האמינות."
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "מיגר אותם ל- Action Scheduler כדי לשפר את האמינות."
+msgstr[3] "מיגר אותם ל- Action Scheduler כדי לשפר את האמינות."
 
 #: admin/action-scheduler_rvy.php:345
 msgid ""
@@ -201,15 +197,15 @@ msgstr "לו\"ז חסר"
 #: admin/action-scheduler_rvy.php:483
 #: admin/class-list-table_rvy.php:1691
 #: admin/revisions.php:72
-#: rvy_init-functions.php:383
+#: rvy_init-functions.php:417
 msgid "Scheduled"
 msgstr "מתוכנן"
 
-#: admin/action-scheduler_rvy.php:429, fuzzy
+#: admin/action-scheduler_rvy.php:429
 msgid "Scheduler"
-msgstr "Scheduler"
+msgstr "מתזמן"
 
-#: admin/action-scheduler_rvy.php:429, fuzzy
+#: admin/action-scheduler_rvy.php:429
 msgid "WP-Cron"
 msgstr "WP-Cron"
 
@@ -306,12 +302,12 @@ msgid ""
 msgstr "נדרשת יכולת unfiltered_html כדי ליצור שינוי של פוסט זה. ראה %sתיעוד%s."
 
 #: admin/admin-posts_rvy.php:208
-#: rvy_init-functions.php:848
+#: rvy_init-functions.php:882
 msgid "The post already has a revision in process."
 msgstr "לפוסט כבר יש שינוי בתהליך."
 
 #: admin/admin-posts_rvy.php:213
-#: rvy_init-functions.php:834
+#: rvy_init-functions.php:868
 msgid "Revisions are disabled for posts in this term."
 msgstr "גרסאות מושבתות עבור פוסטים בתנאי זה."
 
@@ -330,7 +326,7 @@ msgstr "שינויים חדשים"
 #: admin/admin-posts_rvy.php:357
 #: admin/class-list-table_rvy.php:2349
 #: admin/duplicate-capabilities_rvy.php:47
-#: rvy_init-functions.php:283
+#: rvy_init-functions.php:317
 msgid "Duplicate"
 msgstr "שכפל"
 
@@ -338,7 +334,7 @@ msgstr "שכפל"
 #: admin/class-list-table_rvy.php:1065
 #: admin/class-list-table_rvy.php:2338
 #: admin/edit-revision-classic-ui_rvy.php:215
-#: admin/history_rvy.php:1487
+#: admin/history_rvy.php:1492
 #: admin/post-editor-workflow-ui_rvy.php:126
 #: admin/post-editor-workflow-ui_rvy.php:240
 #: admin/RevisionEditSubmitMetabox.php:198
@@ -546,7 +542,7 @@ msgstr "תוצאות חיפוש עבור \"%s\""
 #: admin/class-list-table-archive.php:437
 #: admin/class-list-table_rvy.php:1836
 #: admin/class-list-table_rvy.php:2364
-#: admin/post-edit-block-ui_rvy.php:128
+#: admin/post-edit-block-ui_rvy.php:129
 #: admin/post-edit_rvy.php:123
 #: admin/post-edit_rvy.php:129
 #: admin/RevisionEditSubmitMetabox.php:64
@@ -564,12 +560,12 @@ msgid "Post Type"
 msgstr "Post Type"
 
 #: admin/class-list-table-archive.php:479
-#: rvy_init-functions.php:490
+#: rvy_init-functions.php:524
 msgid "Revised By"
 msgstr "תוקן על ידי"
 
 #: admin/class-list-table-archive.php:480
-#: rvy_init-functions.php:491
+#: rvy_init-functions.php:525
 msgid "Revision Date"
 msgstr "תאריך גרסה"
 
@@ -835,7 +831,7 @@ msgstr "סטטוס"
 #: admin/class-list-table_rvy.php:821
 #: front_rvy.php:746
 #: front_rvy.php:797
-#: rvy_init-functions.php:374
+#: rvy_init-functions.php:408
 msgid "Schedule"
 msgstr "לוח זמנים"
 
@@ -846,7 +842,7 @@ msgid "Scheduled publication: %s"
 msgstr "פרסום מתוכנן: %s"
 
 #: admin/class-list-table_rvy.php:905
-#: admin/history_rvy.php:1357
+#: admin/history_rvy.php:1362
 #, php-format
 msgid "%s ago"
 msgstr "%s לפני"
@@ -871,7 +867,7 @@ msgid "in %s"
 msgstr "ב-%s"
 
 #: admin/class-list-table_rvy.php:990
-#: admin/history_rvy.php:1124
+#: admin/history_rvy.php:1129
 msgid "No author"
 msgstr "אין מחבר"
 
@@ -938,30 +934,30 @@ msgid "Apply"
 msgstr "החל"
 
 #: admin/class-list-table_rvy.php:1819
-#: admin/history_rvy.php:1518
+#: admin/history_rvy.php:1523
 #: front_rvy.php:749
-#: rvy_init-functions.php:301
-#: rvy_init-functions.php:357
+#: rvy_init-functions.php:335
+#: rvy_init-functions.php:391
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3213
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3234
 msgid "Submit"
 msgstr "שלח"
 
 #: admin/class-list-table_rvy.php:1824
-#: admin/history_rvy.php:1443
+#: admin/history_rvy.php:1448
 #: front_rvy.php:746
 #: front_rvy.php:784
 #: front_rvy.php:818
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:441
-#: includes/visual-post-compare/visual-post-compare.php:390
-#: rvy_init-functions.php:287
-#: rvy_init-functions.php:305
-#: rvy_init-functions.php:343
-#: rvy_init-functions.php:344
-#: rvy_init-functions.php:360
-#: rvy_init-functions.php:361
+#: includes/visual-post-compare/visual-post-compare.php:380
+#: rvy_init-functions.php:321
+#: rvy_init-functions.php:339
 #: rvy_init-functions.php:377
 #: rvy_init-functions.php:378
+#: rvy_init-functions.php:394
+#: rvy_init-functions.php:395
+#: rvy_init-functions.php:411
+#: rvy_init-functions.php:412
 msgid "Approve"
 msgstr "אשר"
 
@@ -983,7 +979,7 @@ msgstr "בטל תזמון"
 #: admin/class-list-table_rvy.php:1836
 #: admin/class-list-table_rvy.php:2360
 #: admin/class-list-table_rvy.php:2364
-#: admin/post-edit-block-ui_rvy.php:128
+#: admin/post-edit-block-ui_rvy.php:129
 #: admin/post-edit_rvy.php:129
 #: admin/RevisionEditSubmitMetabox.php:64
 #. translators: %s: post title
@@ -1177,115 +1173,115 @@ msgstr "השווה %s של \"%s\""
 msgid "Return to editor"
 msgstr "חזור לעריכה"
 
-#: admin/history_rvy.php:579
+#: admin/history_rvy.php:584
 #: admin/options.php:90
 #: admin/restrict-editor-features.php:102
 msgid "Title"
 msgstr "כותרת"
 
-#: admin/history_rvy.php:580
+#: admin/history_rvy.php:585
 #: admin/options.php:90
 #: admin/restrict-editor-features.php:108
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3386
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3407
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3384
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3405
 msgid "Content"
 msgstr "תוכן"
 
-#: admin/history_rvy.php:581
+#: admin/history_rvy.php:586
 #: admin/options.php:93
 #: admin/restrict-editor-features.php:161
 msgid "Excerpt"
 msgstr "תמצית"
 
-#: admin/history_rvy.php:729
-#: admin/history_rvy.php:732
+#: admin/history_rvy.php:734
+#: admin/history_rvy.php:737
 msgid "(no title)"
 msgstr "(בלי כותרת)"
 
-#: admin/history_rvy.php:845
+#: admin/history_rvy.php:850
 #: admin/options.php:193
 msgid "Post Date"
 msgstr "תאריך פרסום"
 
-#: admin/history_rvy.php:846
+#: admin/history_rvy.php:851
 msgid "Post Parent"
 msgstr "הורה פוסט"
 
-#: admin/history_rvy.php:847
+#: admin/history_rvy.php:852
 msgid "Menu Order"
 msgstr "סדר תפריט"
 
-#: admin/history_rvy.php:848
+#: admin/history_rvy.php:853
 msgid "Comment Status"
 msgstr "סטטוס תגובות"
 
-#: admin/history_rvy.php:849
+#: admin/history_rvy.php:854
 msgid "Ping Status"
 msgstr "סטטוס פינג"
 
-#: admin/history_rvy.php:992
+#: admin/history_rvy.php:997
 msgid "Page Template"
 msgstr "תבנית עמוד"
 
-#: admin/history_rvy.php:995
+#: admin/history_rvy.php:1000
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2664
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2685
 msgid "Featured Image"
 msgstr "תמונה מוצגת"
 
-#: admin/history_rvy.php:999
+#: admin/history_rvy.php:1004
 msgid "Beaver Builder Data"
 msgstr "נתוני Beaver Builder"
 
-#: admin/history_rvy.php:1000
+#: admin/history_rvy.php:1005
 msgid "Beaver Builder Settings"
 msgstr "הגדרות Beaver Builder"
 
-#: admin/history_rvy.php:1079
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3443
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3464
+#: admin/history_rvy.php:1084
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3444
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3465
 msgid "No changes detected."
 msgstr "לא זוהו שינויים."
 
-#: admin/history_rvy.php:1272
+#: admin/history_rvy.php:1277
 msgid "Scheduled for "
 msgstr "מתוזמן ל- "
 
-#: admin/history_rvy.php:1277
+#: admin/history_rvy.php:1282
 msgid "Requested for "
 msgstr "מבוקש ל- "
 
-#: admin/history_rvy.php:1282
+#: admin/history_rvy.php:1287
 msgid "Modified "
 msgstr "שונה "
 
-#: admin/history_rvy.php:1287
+#: admin/history_rvy.php:1292
 #, php-format
 msgid "%s%s ago"
 msgstr "%s%s לפני"
 
-#: admin/history_rvy.php:1287
+#: admin/history_rvy.php:1292
 #, php-format
 msgid "%s%s from now"
 msgstr "%s%s מעכשיו"
 
-#: admin/history_rvy.php:1443
+#: admin/history_rvy.php:1448
 msgid "Preview / Approve"
 msgstr "תצוגה מקדימה / אישור"
 
-#: admin/history_rvy.php:1487
+#: admin/history_rvy.php:1492
 msgid "Edit revision"
 msgstr "עריכת גרסה"
 
-#: admin/history_rvy.php:1585
+#: admin/history_rvy.php:1590
 msgid "Preview / Restore"
 msgstr "תצוגה מקדימה / שחזור"
 
-#: admin/history_rvy.php:1592
+#: admin/history_rvy.php:1597
 msgid "Manage"
 msgstr "ניהול"
 
-#: admin/history_rvy.php:1593
+#: admin/history_rvy.php:1598
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1429
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1450
 msgid "List"
@@ -1305,12 +1301,12 @@ msgstr "תאריך"
 msgid "Parent"
 msgstr "הורה"
 
-#: admin/options.php:92, fuzzy
+#: admin/options.php:92
 msgid "Slug"
-msgstr "Slug"
+msgstr "מזהה כתובת"
 
 #: admin/options.php:93
-#: admin/post-edit-block-ui_rvy.php:225
+#: admin/post-edit-block-ui_rvy.php:226
 #: admin/post-edit_rvy.php:382
 #: admin/restrict-editor-features.php:149
 #: admin/revision-ui_rvy.php:392
@@ -1838,7 +1834,7 @@ msgstr "סוג פוסט זה אינו תומך בשינויים קודמים."
 msgid "PRO: Revisions Pro is required for this post type (opens in a new tab)"
 msgstr "PRO: נדרש Revisions Pro עבור סוג פוסט זה (נפתח בכרטיסייה חדשה)"
 
-#: admin/options.php:816, fuzzy
+#: admin/options.php:816
 msgid "PRO"
 msgstr "PRO"
 
@@ -2836,7 +2832,7 @@ msgid "Multilingual"
 msgstr "רב לשוני"
 
 #: admin/options.php:2742
-#: admin/options.php:3013, fuzzy
+#: admin/options.php:3013
 msgid "SEO"
 msgstr "SEO"
 
@@ -2890,7 +2886,7 @@ msgstr "רב לשוני"
 msgid "Slider"
 msgstr "מחליק"
 
-#: admin/options.php:3031, fuzzy
+#: admin/options.php:3031
 msgid "Pro"
 msgstr "Pro"
 
@@ -2955,16 +2951,16 @@ msgstr "תוסף נתמך"
 msgid "Color setting"
 msgstr "הגדרת צבע"
 
-#: admin/post-edit-block-ui_rvy.php:173
+#: admin/post-edit-block-ui_rvy.php:174
 msgid "Now"
 msgstr "עכשיו"
 
-#: admin/post-edit-block-ui_rvy.php:251
+#: admin/post-edit-block-ui_rvy.php:252
 #: admin/post-edit_rvy.php:407
 msgid "Author saved."
 msgstr "המחבר נשמר."
 
-#: admin/post-edit-block-ui_rvy.php:256
+#: admin/post-edit-block-ui_rvy.php:257
 #: admin/post-edit_rvy.php:412
 msgid "The author could not be saved."
 msgstr "לא ניתן היה לשמור את המחבר."
@@ -3013,8 +3009,8 @@ msgid "%s%s Revision Edit"
 msgid_plural "%s%s Revision Edits"
 msgstr[0] "%s%s עריכת גרסה"
 msgstr[1] "%s%s עריכות גרסה"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%s%s עריכות גרסה"
+msgstr[3] "%s%s עריכות גרסה"
 
 #: admin/post-editor-workflow-ui_rvy.php:109
 msgid "Revision Submission Error"
@@ -3029,10 +3025,10 @@ msgid "Approve and Publish"
 msgstr "אשר ופרסם"
 
 #: admin/post-editor-workflow-ui_rvy.php:140
-#: rvy_init-functions.php:302
-#: rvy_init-functions.php:321
-#: rvy_init-functions.php:358
-#: rvy_init-functions.php:375
+#: rvy_init-functions.php:336
+#: rvy_init-functions.php:355
+#: rvy_init-functions.php:392
+#: rvy_init-functions.php:409
 msgid "Update in progress..."
 msgstr "עדכון מתבצע..."
 
@@ -3045,13 +3041,13 @@ msgid "Decline Revision"
 msgstr "דחיית גרסה"
 
 #: admin/post-editor-workflow-ui_rvy.php:180
-#: rvy_init-functions.php:291
-#: rvy_init-functions.php:309
-#: rvy_init-functions.php:327
-#: rvy_init-functions.php:347
-#: rvy_init-functions.php:364
+#: rvy_init-functions.php:325
+#: rvy_init-functions.php:343
+#: rvy_init-functions.php:361
 #: rvy_init-functions.php:381
-#: rvy_init-functions.php:494
+#: rvy_init-functions.php:398
+#: rvy_init-functions.php:415
+#: rvy_init-functions.php:528
 msgid "Update Revision"
 msgstr "עדכן גרסה"
 
@@ -3231,8 +3227,8 @@ msgid "%s revision permanently deleted."
 msgid_plural "%s revisions permanently deleted."
 msgstr[0] "%s גרסה נמחקה לצמיתות."
 msgstr[1] "%s גרסאות נמחקו לצמיתות."
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%s גרסאות נמחקו לצמיתות."
+msgstr[3] "%s גרסאות נמחקו לצמיתות."
 
 #: admin/revision-archive_rvy.php:76
 #: admin/revision-queue_rvy.php:215
@@ -3307,8 +3303,8 @@ msgid "%s revision submitted."
 msgid_plural "%s revisions submitted."
 msgstr[0] "%s גרסה הוגשה."
 msgstr[1] "%s גרסאות הוגשו."
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%s גרסאות הוגשו."
+msgstr[3] "%s גרסאות הוגשו."
 
 #: admin/revision-queue_rvy.php:92
 #, php-format
@@ -3316,8 +3312,8 @@ msgid "%s revision declined."
 msgid_plural "%s revisions declined."
 msgstr[0] "%s גרסה נדחתה."
 msgstr[1] "%s גרסאות נדחו."
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%s גרסאות נדחו."
+msgstr[3] "%s גרסאות נדחו."
 
 #: admin/revision-queue_rvy.php:93
 #, php-format
@@ -3325,8 +3321,8 @@ msgid "%s revision approved."
 msgid_plural "%s revisions approved."
 msgstr[0] "%s גרסה אושרה."
 msgstr[1] "%s גרסאות אושרו."
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%s גרסאות אושרו."
+msgstr[3] "%s גרסאות אושרו."
 
 #: admin/revision-queue_rvy.php:94
 #, php-format
@@ -3334,8 +3330,8 @@ msgid "%s revision unscheduled."
 msgid_plural "%s revisions unscheduled."
 msgstr[0] "%s גרסה הוסרה מהלו\"ז."
 msgstr[1] "%s גרסאות הוסרו מהלו\"ז."
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%s גרסאות הוסרו מהלו\"ז."
+msgstr[3] "%s גרסאות הוסרו מהלו\"ז."
 
 #: admin/revision-queue_rvy.php:95
 #, php-format
@@ -3343,8 +3339,8 @@ msgid "%s revision published."
 msgid_plural "%s revisions published."
 msgstr[0] "%s גרסה פורסמה."
 msgstr[1] "%s גרסאות פורסמו."
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%s גרסאות פורסמו."
+msgstr[3] "%s גרסאות פורסמו."
 
 #: admin/revision-queue_rvy.php:165
 #, php-format
@@ -3433,7 +3429,7 @@ msgid "%1$s <span>(Requested publication: %2$s)</span>"
 msgstr "%1$s <span>(פרסוםRequested: %2$s)</span>"
 
 #: admin/revision-ui_rvy.php:124
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s"
 msgstr "%1$s"
 
@@ -3515,7 +3511,7 @@ msgid "The requested revision does not exist."
 msgstr "הגרסה המבוקשת אינה קיימת."
 
 #: admin/revisions.php:252
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s %2$s (%3$s)%4$s"
 msgstr "%1$s %2$s (%3$s)%4$s"
 
@@ -3543,7 +3539,7 @@ msgstr "הגרסה נשמרה, אך מצב זרימת העבודה שלה לא �
 
 #: builder-schema_rvy.php:7
 #: revision-creation_rvy.php:311
-#: rvy_init-functions.php:813
+#: rvy_init-functions.php:847
 msgid ""
 "Page Builder integration requires Revisions Pro to be set to standard "
 "storage schema."
@@ -3670,11 +3666,11 @@ msgstr "נקה מטמון בעת פרסום גרסה"
 msgid "Support immediate and scheduled publication"
 msgstr "תמוך בפרסום מיידי ובפרסום מתוזמן"
 
-#: classes/PublishPress/IntegrationCards.php:367, fuzzy
+#: classes/PublishPress/IntegrationCards.php:367
 msgid "Avada Builder"
 msgstr "Avada Builder"
 
-#: classes/PublishPress/IntegrationCards.php:368, fuzzy
+#: classes/PublishPress/IntegrationCards.php:368
 msgid "WPBakery Page Builder"
 msgstr "WPBakery Page Builder"
 
@@ -3706,19 +3702,19 @@ msgstr "השווה שינויים ויזואלית"
 msgid "Revision preview with builder styling"
 msgstr "תצוגה מקדימה של גרסה עם עיצוב של הבונה"
 
-#: classes/PublishPress/IntegrationCards.php:369, fuzzy
+#: classes/PublishPress/IntegrationCards.php:369
 msgid "SiteOrigin Page Builder"
 msgstr "SiteOrigin Page Builder"
 
-#: classes/PublishPress/IntegrationCards.php:370, fuzzy
+#: classes/PublishPress/IntegrationCards.php:370
 msgid "SeedProd"
 msgstr "SeedProd"
 
-#: classes/PublishPress/IntegrationCards.php:371, fuzzy
+#: classes/PublishPress/IntegrationCards.php:371
 msgid "Breakdance"
 msgstr "Breakdance"
 
-#: classes/PublishPress/IntegrationCards.php:372, fuzzy
+#: classes/PublishPress/IntegrationCards.php:372
 msgid "Bricks"
 msgstr "Bricks"
 
@@ -3730,31 +3726,31 @@ msgstr "הגש גרסאות לחסימות"
 msgid "Revision preview with block styling"
 msgstr "תצוגה מקדימה של גרסה עם עיצוב חסימה"
 
-#: classes/PublishPress/IntegrationCards.php:385, fuzzy
+#: classes/PublishPress/IntegrationCards.php:385
 msgid "Kadence Blocks"
 msgstr "Kadence Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:386, fuzzy
+#: classes/PublishPress/IntegrationCards.php:386
 msgid "Spectra Legacy"
 msgstr "Spectra Legacy"
 
-#: classes/PublishPress/IntegrationCards.php:387, fuzzy
+#: classes/PublishPress/IntegrationCards.php:387
 msgid "Otter Blocks"
 msgstr "Otter Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:388, fuzzy
+#: classes/PublishPress/IntegrationCards.php:388
 msgid "Essential Blocks"
 msgstr "Essential Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:389, fuzzy
+#: classes/PublishPress/IntegrationCards.php:389
 msgid "Stackable"
 msgstr "Stackable"
 
-#: classes/PublishPress/IntegrationCards.php:390, fuzzy
+#: classes/PublishPress/IntegrationCards.php:390
 msgid "Ultimate Blocks"
 msgstr "Ultimate Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:391, fuzzy
+#: classes/PublishPress/IntegrationCards.php:391
 msgid "PublishPress Blocks"
 msgstr "PublishPress Blocks"
 
@@ -3763,35 +3759,35 @@ msgstr "PublishPress Blocks"
 msgid "Integration with %s."
 msgstr "אינטגרציה עם %s."
 
-#: classes/PublishPress/IntegrationCards.php:432, fuzzy
+#: classes/PublishPress/IntegrationCards.php:432
 msgid "LiteSpeed Cache"
 msgstr "LiteSpeed Cache"
 
-#: classes/PublishPress/IntegrationCards.php:433, fuzzy
+#: classes/PublishPress/IntegrationCards.php:433
 msgid "WP Fastest Cache"
 msgstr "WP Fastest Cache"
 
-#: classes/PublishPress/IntegrationCards.php:434, fuzzy
+#: classes/PublishPress/IntegrationCards.php:434
 msgid "WP Super Cache"
 msgstr "WP Super Cache"
 
-#: classes/PublishPress/IntegrationCards.php:435, fuzzy
+#: classes/PublishPress/IntegrationCards.php:435
 msgid "WP-Optimize"
 msgstr "WP-Optimize"
 
-#: classes/PublishPress/IntegrationCards.php:436, fuzzy
+#: classes/PublishPress/IntegrationCards.php:436
 msgid "W3 Total Cache"
 msgstr "W3 Total Cache"
 
-#: classes/PublishPress/IntegrationCards.php:437, fuzzy
+#: classes/PublishPress/IntegrationCards.php:437
 msgid "Breeze"
 msgstr "Breeze"
 
-#: classes/PublishPress/IntegrationCards.php:438, fuzzy
+#: classes/PublishPress/IntegrationCards.php:438
 msgid "SpeedyCache"
 msgstr "SpeedyCache"
 
-#: classes/PublishPress/IntegrationCards.php:463, fuzzy
+#: classes/PublishPress/IntegrationCards.php:463
 msgid "PublishPress Cart"
 msgstr "PublishPress Cart"
 
@@ -3814,7 +3810,7 @@ msgstr "שדות מותאמים מתקדמים"
 msgid "Compatibility with ACF custom fields."
 msgstr "תאימות עם שדות מותאמים של ACF."
 
-#: classes/PublishPress/Revisionary.php:124, fuzzy
+#: classes/PublishPress/Revisionary.php:124
 msgid "ACF Extended"
 msgstr "ACF Extended"
 
@@ -3831,7 +3827,7 @@ msgid "Correct field display on Compare screen"
 msgstr "תצוגה נכונה של שדה במסך השוואה"
 
 #: classes/PublishPress/Revisionary.php:138
-#: includes/CoreAdmin.php:202, fuzzy
+#: includes/CoreAdmin.php:202
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
@@ -3839,7 +3835,7 @@ msgstr "Beaver Builder"
 msgid "Integration with Beaver Builder's front end editor."
 msgstr "אינטגרציה עם עורך הקצה הקדמי של Beaver Builder."
 
-#: classes/PublishPress/Revisionary.php:154, fuzzy
+#: classes/PublishPress/Revisionary.php:154
 msgid "Divi"
 msgstr "Divi"
 
@@ -3848,7 +3844,7 @@ msgid "Integration with Divi Builder and Divi Theme."
 msgstr "אינטגרציה עם Divi Builder ו- Divi Theme."
 
 #: classes/PublishPress/Revisionary.php:170
-#: includes/CoreAdmin.php:200, fuzzy
+#: includes/CoreAdmin.php:200
 msgid "Elementor"
 msgstr "Elementor"
 
@@ -3856,7 +3852,7 @@ msgstr "Elementor"
 msgid "Integration with Elementor's front end editor."
 msgstr "אינטגרציה עם עורך הקצה הקדמי של Elementor."
 
-#: classes/PublishPress/Revisionary.php:186, fuzzy
+#: classes/PublishPress/Revisionary.php:186
 msgid "Nitro Pack"
 msgstr "Nitro Pack"
 
@@ -3865,7 +3861,7 @@ msgid "Compatibility with Nitro Pack cache."
 msgstr "תאימות עם מטמון Nitro Pack."
 
 #: classes/PublishPress/Revisionary.php:200
-#: includes/CoreAdmin.php:204, fuzzy
+#: includes/CoreAdmin.php:204
 msgid "Pods"
 msgstr "Pods"
 
@@ -3873,7 +3869,7 @@ msgstr "Pods"
 msgid "Compatibility with Pods custom fields."
 msgstr "תאימות עם שדות מותאמים של Pods."
 
-#: classes/PublishPress/Revisionary.php:215, fuzzy
+#: classes/PublishPress/Revisionary.php:215
 msgid "Polylang"
 msgstr "Polylang"
 
@@ -3889,7 +3885,7 @@ msgstr "שינויים נושאים נתוני Polylang"
 msgid "Translation retained on Revision approval"
 msgstr "תרגום נשמר בהApproval revision"
 
-#: classes/PublishPress/Revisionary.php:229, fuzzy
+#: classes/PublishPress/Revisionary.php:229
 msgid "PublishPress Planner"
 msgstr "PublishPress Planner"
 
@@ -3915,7 +3911,7 @@ msgid "Compatible with Product Variations"
 msgstr "תאימות עם וריאציות מוצר"
 
 #: classes/PublishPress/Revisionary.php:258
-#: includes/CoreAdmin.php:206, fuzzy
+#: includes/CoreAdmin.php:206
 msgid "WPML"
 msgstr "WPML"
 
@@ -3931,11 +3927,11 @@ msgstr "שינויים ספציפיים לשפה"
 msgid "Translation Management integration"
 msgstr "אינטגרציה של ניהול תרגומים"
 
-#: classes/PublishPress/Revisionary.php:272, fuzzy
+#: classes/PublishPress/Revisionary.php:272
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: classes/PublishPress/Revisionary.php:273, fuzzy
+#: classes/PublishPress/Revisionary.php:273
 msgid "."
 msgstr "."
 
@@ -4013,7 +4009,7 @@ msgstr "זהו %s. %s %s %s"
 
 #: front_rvy.php:773
 #: front_rvy.php:835
-#, fuzzy, php-format
+#, php-format
 msgid "%s."
 msgstr "%s."
 
@@ -4054,7 +4050,7 @@ msgid "Revision status: %s"
 msgstr "סטטוס הגרסה: %s"
 
 #: front_rvy.php:854
-#: rvy_init-functions.php:464
+#: rvy_init-functions.php:498
 msgid "Publish Now"
 msgstr "פרסם עכשיו"
 
@@ -4123,8 +4119,8 @@ msgstr "השתמש בפקדי זרימת העבודה של הגרסאות כדי
 msgid "You are not allowed to publish this post type."
 msgstr "אינך מורשה לפרסם סוג פוסט זה."
 
-#: functions.php:1509
-#: rvy_init-functions.php:492
+#: functions.php:1510
+#: rvy_init-functions.php:526
 msgid "Post Author"
 msgstr "מחבר הפוסט"
 
@@ -4143,7 +4139,7 @@ msgid ""
 "these plugins:"
 msgstr "שדרג ל-PublishPress Revisions Pro כדי לשלב עם תכונות מפתח של תוספים אלה:"
 
-#: includes/CoreAdmin.php:201, fuzzy
+#: includes/CoreAdmin.php:201
 msgid "Divi Builder"
 msgstr "Divi Builder"
 
@@ -4457,7 +4453,7 @@ msgid "Modified: "
 msgstr "שונה: "
 
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:208
-#: includes/visual-post-compare/visual-post-compare.php:202
+#: includes/visual-post-compare/visual-post-compare.php:192
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3135
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3156
 msgid "Post Date: "
@@ -4490,7 +4486,7 @@ msgstr "(מאושר על ידי %s)"
 
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:217
 #. translators: %s: direct editor display name.
-#, fuzzy, php-format
+#, php-format
 msgid "(%s)"
 msgstr "(%s)"
 
@@ -4519,8 +4515,8 @@ msgid "The target post content has been replaced with the approved content."
 msgstr "תוכן הפוסט המיועד הוחלף בתוכן המאושר."
 
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:224
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3480
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3501
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3482
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3503
 msgid "Classic compare screen"
 msgstr "מסך השוואה קלאסי"
 
@@ -4563,7 +4559,7 @@ msgstr "אינך מורשה לצפות בגרסאות."
 
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:86
 #: includes/visual-post-compare/visual-post-compare.php:61
-#: includes/visual-post-compare/visual-post-compare.php:325
+#: includes/visual-post-compare/visual-post-compare.php:315
 msgid "You are not allowed to view the revision."
 msgstr "אינך מורשה לצפות בגרסה."
 
@@ -4571,7 +4567,7 @@ msgstr "אינך מורשה לצפות בגרסה."
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:112
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:179
 #: includes/visual-post-compare/visual-post-compare.php:51
-#: includes/visual-post-compare/visual-post-compare.php:306
+#: includes/visual-post-compare/visual-post-compare.php:296
 msgid "Invalid revision ID."
 msgstr "מזהה גרסה לא חוקי."
 
@@ -4588,26 +4584,26 @@ msgstr "לא ניתן היה לאשר את הגרסה."
 msgid "The revision has been approved and scheduled for publication."
 msgstr "הגרסה אושרה ומתוכננת לפרסום."
 
-#: includes/visual-post-compare/visual-post-compare.php:319
-#: includes/visual-post-compare/visual-post-compare.php:325
-#: includes/visual-post-compare/visual-post-compare.php:330
-#: includes/visual-post-compare/visual-post-compare.php:338
-#: includes/visual-post-compare/visual-post-compare.php:383
-#: includes/visual-post-compare/visual-post-compare.php:482
+#: includes/visual-post-compare/visual-post-compare.php:309
+#: includes/visual-post-compare/visual-post-compare.php:315
+#: includes/visual-post-compare/visual-post-compare.php:320
+#: includes/visual-post-compare/visual-post-compare.php:328
+#: includes/visual-post-compare/visual-post-compare.php:373
+#: includes/visual-post-compare/visual-post-compare.php:472
 #: visual-compare_rvy.php:13
 #: visual-compare_rvy.php:14
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3613
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3634
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3615
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3636
 msgid "Compare Revisions"
 msgstr "השוואת גרסאות"
 
-#: includes/visual-post-compare/visual-post-compare.php:330
+#: includes/visual-post-compare/visual-post-compare.php:320
 msgid "You are not allowed to view this comparison."
 msgstr "אינך מורשה לצפות בהשוואה זו."
 
-#: includes/visual-post-compare/visual-post-compare.php:483
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3539
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3560
+#: includes/visual-post-compare/visual-post-compare.php:473
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3541
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3562
 msgid "Loading comparison…"
 msgstr "טוען השוואה…"
 
@@ -4620,7 +4616,7 @@ msgstr "%1$s שאילתות ב-%2$s שניות. %3$s MB בשימוש."
 msgid "Could not insert post into the database"
 msgstr "לא ניתן היה להכניס פוסט למסד הנתונים"
 
-#: revision-creation_rvy.php:516
+#: revision-creation_rvy.php:545
 msgid "Could not insert revision into the database"
 msgstr "לא ניתן היה להכניס גרסה למסד הנתונים"
 
@@ -4635,7 +4631,7 @@ msgid "%1$s updated a %2$s of the %3$s \"%4$s\"."
 msgstr "%1$s עדכן %2$s של %3$s \"%4$s\"."
 
 #: revision-workflow_rvy.php:175
-#, fuzzy, php-format
+#, php-format
 msgid "[%s] %s"
 msgstr "[%s] %s"
 
@@ -4680,277 +4676,277 @@ msgstr "אינך מורשה לתקן פוסט זה."
 msgid "You are not allowed to change the author of this revision."
 msgstr "אינך מורשה לשנות את המחבר של גרסה זו."
 
-#: rvy_init-functions.php:281
-#: rvy_init-functions.php:293
+#: rvy_init-functions.php:315
+#: rvy_init-functions.php:327
 msgid "Working Copy"
 msgstr "עותק עבודה"
 
-#: rvy_init-functions.php:282
+#: rvy_init-functions.php:316
 msgid "Create Working Copy"
 msgstr "צור עותק עבודה"
 
-#: rvy_init-functions.php:284
+#: rvy_init-functions.php:318
 msgid "Creating Working Copy..."
 msgstr "יצירת העתק עבודה..."
 
-#: rvy_init-functions.php:285
+#: rvy_init-functions.php:319
 msgid "Working Copy ready"
 msgstr "העתק עבודה מוכן"
 
-#: rvy_init-functions.php:286
-#: rvy_init-functions.php:304
+#: rvy_init-functions.php:320
+#: rvy_init-functions.php:338
 msgid "Approve Changes"
 msgstr "אשר שינויים"
 
-#: rvy_init-functions.php:288
-#: rvy_init-functions.php:306
+#: rvy_init-functions.php:322
+#: rvy_init-functions.php:340
 msgid "Approving Changes..."
 msgstr "מאשר שינויים..."
 
-#: rvy_init-functions.php:289
-#: rvy_init-functions.php:307
-#: rvy_init-functions.php:325
+#: rvy_init-functions.php:323
+#: rvy_init-functions.php:341
+#: rvy_init-functions.php:359
 msgid "Publish Changes"
 msgstr "פרסם שינויים"
 
-#: rvy_init-functions.php:290
-#: rvy_init-functions.php:308
-#: rvy_init-functions.php:326
-#: rvy_init-functions.php:346
-#: rvy_init-functions.php:363
+#: rvy_init-functions.php:324
+#: rvy_init-functions.php:342
+#: rvy_init-functions.php:360
 #: rvy_init-functions.php:380
+#: rvy_init-functions.php:397
+#: rvy_init-functions.php:414
 msgid "Save Revision"
 msgstr "שמור גרסה"
 
-#: rvy_init-functions.php:292
+#: rvy_init-functions.php:326
 msgid "Working Copies"
 msgstr "עותקי עבודה"
 
-#: rvy_init-functions.php:294
+#: rvy_init-functions.php:328
 #, php-format
 msgid "Working Copies <span class=\"count\">(%d)</span>"
 msgid_plural "Working Copies <span class=\"count\">(%d)</span>"
 msgstr[0] "עותקי עבודה <span class=\"count\">(%d)</span>"
 msgstr[1] "עותקי עבודה <span class=\"count\">(%d)</span>"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "עותקי עבודה <span class=\"count\">(%d)</span>"
+msgstr[3] "עותקי עבודה <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:299
-#: rvy_init-functions.php:311
+#: rvy_init-functions.php:333
+#: rvy_init-functions.php:345
 msgid "Change Request"
 msgstr "בקשת שינוי"
 
-#: rvy_init-functions.php:300
+#: rvy_init-functions.php:334
 msgid "Submit Change Request"
 msgstr "שלח בקשת שינוי"
 
-#: rvy_init-functions.php:303
+#: rvy_init-functions.php:337
 msgid "Changes Submitted"
 msgstr "שינויים הוגשו"
 
-#: rvy_init-functions.php:310
+#: rvy_init-functions.php:344
 msgid "Change Requests"
 msgstr "בקשות שינוי"
 
-#: rvy_init-functions.php:312
+#: rvy_init-functions.php:346
 #, php-format
 msgid "Change Requests <span class=\"count\">(%d)</span>"
 msgid_plural "Change Requests <span class=\"count\">(%d)</span>"
 msgstr[0] "בקשות שינוי <span class=\"count\">(%d)</span>"
 msgstr[1] "בקשות שינוי <span class=\"count\">(%d)</span>"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "בקשות שינוי <span class=\"count\">(%d)</span>"
+msgstr[3] "בקשות שינוי <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:313
+#: rvy_init-functions.php:347
 msgid "Enable Change Requests"
 msgstr "אפשר בקשות שינוי"
 
-#: rvy_init-functions.php:318
-#: rvy_init-functions.php:329
+#: rvy_init-functions.php:352
+#: rvy_init-functions.php:363
 msgid "Scheduled Change"
 msgstr "שינוי מתוכנן"
 
-#: rvy_init-functions.php:319
-#: rvy_init-functions.php:320
-#: rvy_init-functions.php:323
-#: rvy_init-functions.php:324
+#: rvy_init-functions.php:353
+#: rvy_init-functions.php:354
+#: rvy_init-functions.php:357
+#: rvy_init-functions.php:358
 msgid "Schedule Changes"
 msgstr "תזמן שינויים"
 
-#: rvy_init-functions.php:322
+#: rvy_init-functions.php:356
 msgid "Changes are Scheduled."
 msgstr "השינויים מתוזמנים."
 
-#: rvy_init-functions.php:328
+#: rvy_init-functions.php:362
 msgid "Scheduled Changes"
 msgstr "שינויים מתוזמנים"
 
-#: rvy_init-functions.php:330
+#: rvy_init-functions.php:364
 #, php-format
 msgid "Scheduled <span class=\"count\">(%d)</span>"
 msgid_plural "Scheduled <span class=\"count\">(%d)</span>"
 msgstr[0] "מתוכנן <span class=\"count\">(%d)</span>"
 msgstr[1] "מתוכנן <span class=\"count\">(%d)</span>"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "מתוכנן <span class=\"count\">(%d)</span>"
+msgstr[3] "מתוכנן <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:338
+#: rvy_init-functions.php:372
 msgid "Unsubmitted Revision"
 msgstr "גרסה לא הוגשה"
 
-#: rvy_init-functions.php:339
-#: rvy_init-functions.php:340
+#: rvy_init-functions.php:373
+#: rvy_init-functions.php:374
 msgid "Create Revision"
 msgstr "צור גרסה"
 
-#: rvy_init-functions.php:341
+#: rvy_init-functions.php:375
 msgid "Creating Revision..."
 msgstr "יצירת גרסה..."
 
-#: rvy_init-functions.php:342
+#: rvy_init-functions.php:376
 msgid "The Revision is ready to edit."
 msgstr "הגרסה מוכנה לעריכה."
 
-#: rvy_init-functions.php:342
+#: rvy_init-functions.php:376
 msgid "Revision ready to edit."
 msgstr "גרסה מוכנה לעריכה."
 
-#: rvy_init-functions.php:343
-#: rvy_init-functions.php:345
-#: rvy_init-functions.php:360
-#: rvy_init-functions.php:362
 #: rvy_init-functions.php:377
 #: rvy_init-functions.php:379
+#: rvy_init-functions.php:394
+#: rvy_init-functions.php:396
+#: rvy_init-functions.php:411
+#: rvy_init-functions.php:413
 msgid "Publish Revision"
 msgstr "פרסם גרסה"
 
-#: rvy_init-functions.php:348
+#: rvy_init-functions.php:382
 msgid "Unsubmitted Revisions"
 msgstr "גרסאות לא הוגשו"
 
-#: rvy_init-functions.php:349
+#: rvy_init-functions.php:383
 msgid "Not Submitted"
 msgstr "לא הוגש"
 
-#: rvy_init-functions.php:350
+#: rvy_init-functions.php:384
 #, php-format
 msgid "Not Submitted <span class=\"count\">(%s)</span>"
 msgid_plural "Not Submitted <span class=\"count\">(%s)</span>"
 msgstr[0] "לא הוגש <span class=\"count\">(%s)</span>"
 msgstr[1] "לא הוגש <span class=\"count\">(%s)</span>"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "לא הוגש <span class=\"count\">(%s)</span>"
+msgstr[3] "לא הוגש <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:355
+#: rvy_init-functions.php:389
 msgid "Submitted Revision"
 msgstr "גרסה שהוגשה"
 
-#: rvy_init-functions.php:356
-#: rvy_init-functions.php:497
+#: rvy_init-functions.php:390
+#: rvy_init-functions.php:531
 msgid "Submit Revision"
 msgstr "שלח גרסה"
 
-#: rvy_init-functions.php:359
+#: rvy_init-functions.php:393
 msgid "The Revision is Submitted"
 msgstr "הגרסה הוגשה"
 
-#: rvy_init-functions.php:359
+#: rvy_init-functions.php:393
 msgid "Revision Submitted"
 msgstr "הגרסה הוגשה"
 
-#: rvy_init-functions.php:365
+#: rvy_init-functions.php:399
 #: visual-compare_rvy.php:161
 msgid "Submitted Revisions"
 msgstr "גרסאות שהוגשו"
 
-#: rvy_init-functions.php:366
+#: rvy_init-functions.php:400
 msgid "Submitted"
 msgstr "הוגש"
 
-#: rvy_init-functions.php:367
+#: rvy_init-functions.php:401
 #, php-format
 msgid "Submitted <span class=\"count\">(%s)</span>"
 msgid_plural "Submitted <span class=\"count\">(%s)</span>"
 msgstr[0] "הוגש <span class=\"count\">(%s)</span>"
 msgstr[1] "הוגש <span class=\"count\">(%s)</span>"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "הוגש <span class=\"count\">(%s)</span>"
+msgstr[3] "הוגש <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:372
+#: rvy_init-functions.php:406
 msgid "Scheduled Revision"
 msgstr "גרסה מתוכננת"
 
-#: rvy_init-functions.php:373
+#: rvy_init-functions.php:407
 msgid "Schedule Revision"
 msgstr "תזמן גרסה"
 
-#: rvy_init-functions.php:376
+#: rvy_init-functions.php:410
 msgid "The Revision is Scheduled"
 msgstr "הגרסה מתוזמנת"
 
-#: rvy_init-functions.php:376
+#: rvy_init-functions.php:410
 msgid "Revision Scheduled"
 msgstr "הגרסה מתוזמנת"
 
-#: rvy_init-functions.php:384
+#: rvy_init-functions.php:418
 #, php-format
 msgid "Scheduled <span class=\"count\">(%s)</span>"
 msgid_plural "Scheduled <span class=\"count\">(%s)</span>"
 msgstr[0] "מתוכנן <span class=\"count\">(%s)</span>"
 msgstr[1] "מתוכנן <span class=\"count\">(%s)</span>"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "מתוכנן <span class=\"count\">(%s)</span>"
+msgstr[3] "מתוכנן <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:484
+#: rvy_init-functions.php:518
 #, php-format
 msgid "%sMy Copies & Changes%s(%s)"
 msgid_plural "%sMy Copies & Changes%s(%s)"
 msgstr[0] "%sהעותקים והשינויים שלי%s(%s)"
 msgstr[1] "%sהעותקים והשינויים שלי%s(%s)"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%sהעותקים והשינויים שלי%s(%s)"
+msgstr[3] "%sהעותקים והשינויים שלי%s(%s)"
 
-#: rvy_init-functions.php:485
+#: rvy_init-functions.php:519
 #, php-format
 msgid "%sMy Revisions%s(%s)"
 msgid_plural "%sMy Revisions%s(%s)"
 msgstr[0] "%sהגרסאות שלי%s(%s)"
 msgstr[1] "%sהגרסאות שלי%s(%s)"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%sהגרסאות שלי%s(%s)"
+msgstr[3] "%sהגרסאות שלי%s(%s)"
 
-#: rvy_init-functions.php:487
+#: rvy_init-functions.php:521
 #, php-format
 msgid "%sRevisions to My Posts%s(%s)</span>"
 msgid_plural "%sRevisions to My Posts%s(%s)"
 msgstr[0] "%sשינויים בפוסטים שלי%s(%s)</span>"
 msgstr[1] "%sשינויים בפוסטים שלי%s(%s)"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%sשינויים בפוסטים שלי%s(%s)"
+msgstr[3] "%sשינויים בפוסטים שלי%s(%s)"
 
-#: rvy_init-functions.php:493
+#: rvy_init-functions.php:527
 msgid "Published Post"
 msgstr "פוסט שפורסם"
 
-#: rvy_init-functions.php:498
+#: rvy_init-functions.php:532
 msgid "Submit Changes"
 msgstr "שלח שינויים"
 
-#: rvy_init-functions.php:730
+#: rvy_init-functions.php:764
 msgid "Revisor"
 msgstr "עורך"
 
-#: rvy_init-functions.php:827
+#: rvy_init-functions.php:861
 msgid "Only published synced patterns support new revisions."
 msgstr "רק תבניות סנכרון שפורסמו תומכות בשינויים חדשים."
 
-#: rvy_init-functions.php:861
+#: rvy_init-functions.php:895
 msgid ""
 "The unfiltered_html capability is required to create a revision of this "
 "post."
 msgstr "נדרשת יכולת unfiltered_html כדי ליצור גרסה של פוסט זה."
 
-#: rvy_init-functions.php:1458
+#: rvy_init-functions.php:1492
 msgid "Revision Workflow"
 msgstr "תהליך גרסה"
 
@@ -5458,7 +5454,7 @@ msgstr "פרסום גרסה"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1526
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1547
-#, fuzzy, js-format
+#, js-format
 msgid "<b>%1$s</b> %2$s"
 msgstr "<b>%1$s</b> %2$s"
 
@@ -5480,8 +5476,8 @@ msgid "Add %d Image"
 msgid_plural "Add %d Images"
 msgstr[0] "הוסף %d תמונה"
 msgstr[1] "הוסף %d תמונות"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "הוסף %d תמונות"
+msgstr[3] "הוסף %d תמונות"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1564
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1585
@@ -5490,8 +5486,8 @@ msgid "Remove %d Image"
 msgid_plural "Remove %d Images"
 msgstr[0] "הסר %d תמונה"
 msgstr[1] "הסר %d תמונות"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "הסר %d תמונות"
+msgstr[3] "הסר %d תמונות"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1566
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1587
@@ -5500,8 +5496,8 @@ msgid "Modify %d Image"
 msgid_plural "Modify %d Images"
 msgstr[0] "שנה %d תמונה"
 msgstr[1] "שנה %d תמונות"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "שנה %d תמונות"
+msgstr[3] "שנה %d תמונות"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1587
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1608
@@ -5510,8 +5506,8 @@ msgid "%d Text Addition"
 msgid_plural "%d Text Additions"
 msgstr[0] "%d תוספת טקסט"
 msgstr[1] "%d תוספות טקסט"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%d תוספות טקסט"
+msgstr[3] "%d תוספות טקסט"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1589
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1610
@@ -5520,8 +5516,8 @@ msgid "%d Text Deletion"
 msgid_plural "%d Text Deletions"
 msgstr[0] "%d מחיקת טקסט"
 msgstr[1] "%d מחיקות טקסט"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%d מחיקות טקסט"
+msgstr[3] "%d מחיקות טקסט"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1593
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1614
@@ -5530,8 +5526,8 @@ msgid "%d Link Change"
 msgid_plural "%d Link Changes"
 msgstr[0] "%d שינוי קישור"
 msgstr[1] "%d שינויים בקישור"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%d שינויים בקישור"
+msgstr[3] "%d שינויים בקישור"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1598
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1619
@@ -5540,8 +5536,8 @@ msgid "Add %d Line Break"
 msgid_plural "Add %d Line Breaks"
 msgstr[0] "הוסף %d הפסקת שורה"
 msgstr[1] "הוסף %d הפסקות שורה"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "הוסף %d הפסקות שורה"
+msgstr[3] "הוסף %d הפסקות שורה"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1599
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1620
@@ -5550,8 +5546,8 @@ msgid "Remove %d Line Break"
 msgid_plural "Remove %d Line Breaks"
 msgstr[0] "הסר %d הפסקת שורה"
 msgstr[1] "הסר %d הפסקות שורה"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "הסר %d הפסקות שורה"
+msgstr[3] "הסר %d הפסקות שורה"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1606
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1627
@@ -5560,8 +5556,8 @@ msgid "%d formatting change"
 msgid_plural "%d formatting changes"
 msgstr[0] "%d שינוי עיצוב"
 msgstr[1] "%d שינויים בעיצוב"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%d שינויים בעיצוב"
+msgstr[3] "%d שינויים בעיצוב"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1623
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1644
@@ -5645,9 +5641,9 @@ msgid "Link"
 msgstr "קישור"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2618
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3470
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3472
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2639
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3491
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3493
 msgid "Info"
 msgstr "מידע"
 
@@ -5762,80 +5758,80 @@ msgstr "שינויים בשדות מותאמים"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3275
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3296
-#, fuzzy, js-format
+#, js-format
 msgid "%s: %d"
 msgstr "%s: %d"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3382
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3403
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3380
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3401
 msgid "Preview content"
 msgstr "תצוגת תוכן"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3387
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3408
 msgid "Field Changes"
 msgstr "שינויים בשדה"
 
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3391
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3393
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3395
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3412
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3414
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3416
 msgid "Show sidebar"
 msgstr "הצג צדדית"
 
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3391
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3393
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3395
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3412
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3414
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3416
 msgid "Collapse sidebar"
 msgstr "מזער צדדית"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3402
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3423
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3400
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3421
 msgid "Comparison preview"
 msgstr "תצוגת השוואה"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3430
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3451
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3431
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3452
 msgid "This title was changed"
 msgstr "כותרת זו שונתה"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3430
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3451
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3431
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3452
 msgid "Change Title"
 msgstr "שנה כותרת"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3458
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3479
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3460
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3481
 msgid "Sidebar view"
 msgstr "תצוגת צדדית"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3470
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3491
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3472
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3493
 msgid "Block"
 msgstr "חסם"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3534
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3555
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3536
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3557
 msgid "Unable to load this comparison."
 msgstr "לא ניתן לטעון השוואה זו."
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3562
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3583
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3564
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3585
 msgid "Unable to reload this comparison."
 msgstr "לא ניתן לטעון מחדש השוואה זו."
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3602
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3623
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3604
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3625
 msgid "Unable to approve this comparison."
 msgstr "לא ניתן לאשר השוואה זו."
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3629
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3650
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3631
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3652
 msgid "Compare to current post"
 msgstr "השווה לפוסט הנוכחי"
 
@@ -5882,7 +5878,7 @@ msgstr "סרב"
 #: admin/class-list-table-archive.php:1146
 #: admin/class-list-table_rvy.php:1098
 #: admin/class-list-table_rvy.php:2389
-#: admin/history_rvy.php:1586
+#: admin/history_rvy.php:1591
 #: admin/post-edit_rvy.php:191
 #: admin/revision-ui_rvy.php:280
 #: admin/revision-ui_rvy.php:322
@@ -5890,19 +5886,19 @@ msgctxt "verb"
 msgid "Preview"
 msgstr "תצוגה מקדימה"
 
-#: admin/history_rvy.php:1356, fuzzy
+#: admin/history_rvy.php:1361
 msgctxt "revision date short format"
 msgid "j M @ H:i"
 msgstr "j M @ H:i"
 
 #: admin/options.php:2364
-#, fuzzy, php-format
+#, php-format
 msgctxt "Disabled terms taxonomy caption"
 msgid "%s:"
 msgstr "%s:"
 
 #: admin/options.php:2857
-#, fuzzy, php-format
+#, php-format
 msgctxt "opentag option_tabname closetag (explanatory note)"
 msgid "%1$s%2$s%3$s (%4$s)"
 msgstr "%1$s%2$s%3$s (%4$s)"
@@ -5944,7 +5940,7 @@ msgctxt "post revision"
 msgid "%1$s by %2$s"
 msgstr "%1$s מאת %2$s"
 
-#: rvy_init-functions.php:742
+#: rvy_init-functions.php:776
 msgctxt "User role"
 msgid "Revisor"
 msgstr "עורך"

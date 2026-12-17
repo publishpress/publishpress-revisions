@@ -194,7 +194,7 @@ class RevisionCreation {
 
 		do_action('revisionary_pre_copy_post_insert', $post_id, $data);
 		try {
-			$copy_id = wp_insert_post(\wp_slash($data), true);
+			$copy_id = $this->insertWorkflowPost($data);
 		} finally {
 			remove_filter('wp_insert_post_empty_content', [$this, 'disregardEmptyContent']);
 			do_action('revisionary_post_copy_post_insert', $post_id, $copy_id ?? 0, $data);
@@ -439,6 +439,35 @@ class RevisionCreation {
 		wp_safe_redirect($url);
 		exit;
 	}
+
+    private static $activeWorkflowInserts = [];
+
+    private function insertWorkflowPost($data) {
+        $token = wp_generate_uuid4();
+        self::$activeWorkflowInserts[$token] = [
+            'post_type' => $data['post_type'],
+            'post_status' => $data['post_status'],
+            'post_mime_type' => $data['post_mime_type'],
+        ];
+        $data['_rvy_revision_insert_token'] = $token;
+
+        try {
+            return wp_insert_post(\wp_slash($data), true);
+        } finally {
+            unset(self::$activeWorkflowInserts[$token]);
+        }
+    }
+
+    public static function getWorkflowInsertStatus($original_args) {
+        $token = $original_args['_rvy_revision_insert_token'] ?? null;
+        $expected = is_string($token) ? (self::$activeWorkflowInserts[$token] ?? null) : null;
+
+        if (!$expected || ($original_args['post_type'] ?? '') !== $expected['post_type']) {
+            return null;
+        }
+
+        return $expected;
+    }
 
     private function insert_revision($data, $main_post_id, $revision_status, $args = []) {
 		global $wpdb, $current_user;

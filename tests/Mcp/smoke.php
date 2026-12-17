@@ -2,7 +2,7 @@
 
 /** Execute only against isolated revisions_mcp_* databases and released Adapter. */
 
-if (!defined('REST_REQUEST')) {
+if (!defined('REST_REQUEST')) { // phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- CLI smoke test loads the supplied isolated WordPress bootstrap.
     define('REST_REQUEST', true);
 }
 require $argv[1];
@@ -43,7 +43,7 @@ foreach ($settings['schema']['properties'] as $key => $schema) {
 }
 $sourceId = wp_insert_post(['post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'Revisions source fixture', 'post_content' => 'Original content', 'post_author' => 1]);
 $hash = \PublishPress\Revisions\Mcp\Registry::hash(\PublishPress\Revisions\Mcp\Revisions::snapshot(get_post($sourceId)));
-$preview = success(callRevisions('create-revision', ['post_id' => $sourceId, 'expected_hash' => $hash, 'changes' => (object) ['title' => 'Revision title'], 'dry_run' => true]), 'Create preview');
+$preview = success(callRevisions('create-revision', ['post_id' => $sourceId, 'expected_hash' => $hash, 'changes' => (object) ['title' => 'Revision title'], 'dry_run' => true]), 'Create preview'); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Existing smoke-test fixture variable in an isolated test database.
 check(get_post_field('post_title', $sourceId) === 'Revisions source fixture', 'Preview changed source');
 $revision = success(callRevisions('create-revision', ['post_id' => $sourceId, 'expected_hash' => $hash, 'changes' => (object) ['title' => 'Revision title']]), 'Create revision');
 check($revision['title'] === 'Revision title' && $revision['status'] === 'draft-revision', 'Native draft mismatch');
@@ -157,7 +157,7 @@ check(!isset($archive['terms']) && !isset($archive['parent']), 'Core archive inv
 // A published working copy does retain native taxonomy relationships in its archive.
 $settings = success(callRevisions('get-plugin-settings'), 'Archive retention fixture');
 success(callRevisions('update-plugin-settings', ['expected_hash' => $settings['expected_hash'], 'settings' => (object) ['num_revisions' => 50]]), 'Retain workflow archive');
-$term = wp_insert_term('Archived category fixture', 'category');
+$term = wp_insert_term('Archived category fixture', 'category'); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Existing smoke-test fixture variable in an isolated test database.
 $sourceState = success(callRevisions('get-source-post', ['id' => $sourceId]), 'Taxonomy revision source');
 $termCopy = success(callRevisions('create-revision', ['post_id' => $sourceId, 'expected_hash' => $sourceState['expected_hash'], 'changes' => (object) ['terms' => (object) ['category' => [(int) $term['term_id']]]]]), 'Create taxonomy revision');
 $applied = success(callRevisions('transition-revisions', ['operation' => 'approve', 'items' => [(object) ['id' => $termCopy['id'], 'expected_hash' => $termCopy['expected_hash'], 'parent_hash' => $termCopy['parent_hash']]]]), 'Publish taxonomy revision');
@@ -334,7 +334,7 @@ $denials = [
     ['set_revision_pending-revision', 'transition-revisions', ['operation' => 'submit', 'items' => [(object) ['id' => $auditCopy['id'], 'expected_hash' => $auditCopy['expected_hash']]], 'dry_run' => true]],
     ['delete_post', 'transition-revisions', ['operation' => 'trash', 'items' => [(object) ['id' => $auditCopy['id'], 'expected_hash' => $auditCopy['expected_hash']]], 'dry_run' => true]],
 ];
-foreach ($denials as [$deniedCap, $action, $input]) {
+foreach ($denials as [$deniedCap, $action, $input]) { // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Existing smoke-test fixture variable in an isolated test database.
     $denyCap = static fn($caps, $cap) => $cap === $deniedCap ? ['do_not_allow'] : $caps;
     add_filter('map_meta_cap', $denyCap, PHP_INT_MAX, 2);
     $denied = callRevisions($action, $input);
@@ -456,7 +456,7 @@ check(get_post_field('post_mime_type', $conflictCopy['id']) === 'draft-revision'
 if (getenv('REVISIONS_MCP_MODE') === 'pro') {
     $savedRequests = get_option('rvy_deletion_requests');
     $hiddenRequests = [];
-    foreach (['Hidden request one', 'Hidden request two'] as $title) {
+    foreach (['Hidden request one', 'Hidden request two'] as $title) { // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Existing smoke-test fixture variable in an isolated test database.
         $hiddenRequests[] = wp_insert_post(['post_type' => 'post', 'post_status' => 'publish', 'post_title' => $title, 'post_author' => 1]);
     }
     $visibleRequest = wp_insert_post(['post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'Visible request fixture', 'post_author' => 1]);
@@ -464,7 +464,7 @@ if (getenv('REVISIONS_MCP_MODE') === 'pro') {
     $hiddenIds = array_fill_keys($hiddenRequests, true);
     $hideRequests = static fn($caps, $cap, $userId, $args) => $cap === 'read_post' && isset($hiddenIds[(int) ($args[0] ?? 0)]) ? ['do_not_allow'] : $caps;
     add_filter('map_meta_cap', $hideRequests, PHP_INT_MAX, 4);
-    $page = success(callRevisions('get-deletion-requests', ['per_page' => 1]), 'Permission-filtered request page');
+    $page = success(callRevisions('get-deletion-requests', ['per_page' => 1]), 'Permission-filtered request page'); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Existing smoke-test fixture variable in an isolated test database.
     check(array_column($page['items'], 'id') === [$visibleRequest] && $page['has_more'] === false, 'Unreadable requests leaked into pagination or hid a readable request');
     check(strpos(wp_json_encode($page), 'Hidden request') === false, 'Unreadable request title exposed');
     remove_filter('map_meta_cap', $hideRequests, PHP_INT_MAX);
@@ -513,4 +513,4 @@ if (!defined('REVISIONARY_DISABLE_VISUAL_COMPARE')) {
 $state = success(callRevisions('get-plugin-settings'), 'Native visual compare lock');
 check($state['settings']->visual_compare === false && $state['schema']['properties']['visual_compare']['enum'] === [false], 'Native visual comparison lock not discovered');
 check(is_wp_error(callRevisions('update-plugin-settings', ['expected_hash' => $state['expected_hash'], 'settings' => (object) ['visual_compare' => true]])), 'Native visual comparison constant bypassed');
-printf("Revisions %s: %d assertions passed through released Adapter.\n", getenv('REVISIONS_MCP_MODE'), $assertions);
+printf("Revisions %s: %d assertions passed through released Adapter.\n", getenv('REVISIONS_MCP_MODE'), $assertions); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain-text test diagnostics, not HTML output.

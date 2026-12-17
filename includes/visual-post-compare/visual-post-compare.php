@@ -99,10 +99,10 @@ final class Visual_Post_Compare {
 	}
 
 	/**
-	 * Checks comparison access; an editable workflow revision can unlock only its parent.
+	 * Checks comparison access and enforces the source post password.
 	 *
 	 * @param int|WP_Post $post Post object or ID.
-	 * @param int|WP_Post|null $workflow_revision Workflow comparison context.
+	 * @param int|WP_Post|null $workflow_revision Retained for compatibility with existing integrations.
 	 * @return bool
 	 */
 	public static function can_access_comparison_post( $post, $workflow_revision = null ) {
@@ -120,17 +120,7 @@ final class Visual_Post_Compare {
 			return false;
 		}
 
-		$workflow_revision = $workflow_revision instanceof \WP_Post
-			? $workflow_revision : ( $workflow_revision ? get_post( absint( $workflow_revision ) ) : null );
-		if ( $workflow_revision && ! wp_is_post_revision( $workflow_revision )
-			&& rvy_in_revision_workflow( $workflow_revision )
-			&& (int) rvy_post_id( $workflow_revision ) === (int) $post->ID
-			&& rvy_can_view_workflow_revision( $workflow_revision )
-			&& current_user_can( 'edit_post', $workflow_revision->ID ) ) {
-			return true;
-		}
-
-		return ! post_password_required( $post );
+		return rvy_revision_parent_password_allows_read( $post->ID );
 	}
 
 	/**
@@ -440,16 +430,16 @@ final class Visual_Post_Compare {
 		$script_dependencies = array( 'wp-api-fetch', 'wp-block-editor', 'wp-block-library', 'wp-block-serialization-default-parser', 'wp-blocks', 'wp-components', 'wp-element', 'wp-hooks', 'wp-i18n', 'wp-private-apis', 'wp-rich-text' );
 		$script_dependencies = apply_filters( 'visual_post_compare_script_dependencies', $script_dependencies );
 
-		if ( $current_post && ! has_blocks( self::strip_stray_empty_blocks( $current_post->post_content ) ) ) {
-			wp_enqueue_script(
-				'visual-post-compare-classic',
-				plugins_url( "visual-post-compare-classic{$suffix}.js", __FILE__ ),
-				array( 'wp-blocks', 'wp-i18n', 'wp-rich-text' ),
-				file_exists( $classic_path ) ? filemtime( $classic_path ) : '0.11.0',
-				true
-			);
-			$script_dependencies[] = 'visual-post-compare-classic';
-		}
+		// The revision slider can load Classic content even when the parent uses blocks.
+		wp_enqueue_script(
+			'visual-post-compare-classic',
+			plugins_url( "visual-post-compare-classic{$suffix}.js", __FILE__ ),
+			array( 'wp-blocks', 'wp-i18n', 'wp-rich-text' ),
+			file_exists( $classic_path ) ? filemtime( $classic_path ) : '0.11.0',
+			true
+		);
+		wp_set_script_translations('visual-post-compare-classic', 'revisionary', plugin_dir_path(REVISIONARY_FILE) . 'languages');
+		$script_dependencies[] = 'visual-post-compare-classic';
 
 		wp_enqueue_script(
 			'visual-post-compare-standalone',
@@ -542,6 +532,8 @@ final class Visual_Post_Compare {
 			file_exists( $script_path ) ? filemtime( $script_path ) : '0.11.0',
 			true
 		);
+
+		wp_set_script_translations('rvy-visual-compare', 'revisionary', plugin_dir_path(REVISIONARY_FILE) . 'languages');
 
 		wp_add_inline_script(
 			'rvy-visual-compare',
