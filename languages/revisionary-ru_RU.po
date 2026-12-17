@@ -13,10 +13,7 @@ msgstr ""
 "PO-Revision-Date: 2026-12-16 22:48+0000\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: revisionary\n"
-">= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
-">= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1: 2);\n"
 "Language: ru_RU\n"
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1: 2);\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
 
 #: revisionary.php:5
@@ -213,7 +210,8 @@ msgstr "Запланировано"
 msgid "Scheduler"
 msgstr "Планировщик"
 
-#: admin/action-scheduler_rvy.php:429, fuzzy
+#: admin/action-scheduler_rvy.php:429
+#, fuzzy
 msgid "WP-Cron"
 msgstr "WP-Cron"
 
@@ -1318,7 +1316,8 @@ msgstr "Дата"
 msgid "Parent"
 msgstr "Родитель"
 
-#: admin/options.php:92, fuzzy
+#: admin/options.php:92
+#, fuzzy
 msgid "Slug"
 msgstr "Slug"
 
@@ -1887,7 +1886,8 @@ msgstr ""
 "PRO: Для этого типа записи требуется Revisions Pro (открывается в новой "
 "вкладке)"
 
-#: admin/options.php:816, fuzzy
+#: admin/options.php:816
+#, fuzzy
 msgid "PRO"
 msgstr "PRO"
 
@@ -2036,7 +2036,8 @@ msgstr "Узнать больше"
 msgid "Revision statuses settings preview"
 msgstr "Предварительный просмотр настроек статусов ревизий"
 
-#: admin/options.php:1219, fuzzy
+#: admin/options.php:1219
+#, fuzzy
 msgid "Pro Plugin"
 msgstr "Pro Plugin"
 
@@ -2949,7 +2950,8 @@ msgid "Multilingual"
 msgstr "Многоязычность"
 
 #: admin/options.php:2742
-#: admin/options.php:3013, fuzzy
+#: admin/options.php:3013
+#, fuzzy
 msgid "SEO"
 msgstr "SEO"
 
@@ -3003,7 +3005,8 @@ msgstr "Многоязычный"
 msgid "Slider"
 msgstr "Слайдер"
 
-#: admin/options.php:3031, fuzzy
+#: admin/options.php:3031
+#, fuzzy
 msgid "Pro"
 msgstr "Pro"
 
@@ -3130,7 +3133,7 @@ msgid "%s%s Revision Edit"
 msgid_plural "%s%s Revision Edits"
 msgstr[0] "%s%s Редактирование ревизии"
 msgstr[1] "%s%s Редактирования ревизий"
-msgstr[2] ""
+msgstr[2] "%s%s редактирований ревизий"
 
 #: admin/post-editor-workflow-ui_rvy.php:109
 msgid "Revision Submission Error"
@@ -3350,8 +3353,8 @@ msgstr "Ревизия для:"
 msgid "%s revision permanently deleted."
 msgid_plural "%s revisions permanently deleted."
 msgstr[0] "%s ревизия удалена навсегда."
-msgstr[1] ""
-msgstr[2] ""
+msgstr[1] "%s ревизии удалены навсегда."
+msgstr[2] "%s ревизий удалено навсегда."
 
 #: admin/revision-archive_rvy.php:76
 #: admin/revision-queue_rvy.php:215
@@ -3426,40 +3429,40 @@ msgstr "%s и %s отключены. См. Ревизии > Настройки."
 msgid "%s revision submitted."
 msgid_plural "%s revisions submitted."
 msgstr[0] "%s ревизия отправлена."
-msgstr[1] ""
-msgstr[2] ""
+msgstr[1] "%s ревизии отправлены."
+msgstr[2] "%s ревизий отправлено."
 
 #: admin/revision-queue_rvy.php:92
 #, php-format
 msgid "%s revision declined."
 msgid_plural "%s revisions declined."
 msgstr[0] "%s ревизия отклонена."
-msgstr[1] ""
-msgstr[2] ""
+msgstr[1] "%s ревизии отклонены."
+msgstr[2] "%s ревизий отклонено."
 
 #: admin/revision-queue_rvy.php:93
 #, php-format
 msgid "%s revision approved."
 msgid_plural "%s revisions approved."
 msgstr[0] "%s ревизия одобрена."
-msgstr[1] ""
-msgstr[2] ""
+msgstr[1] "%s ревизии одобрены."
+msgstr[2] "%s ревизий одобрено."
 
 #: admin/revision-queue_rvy.php:94
 #, php-format
 msgid "%s revision unscheduled."
 msgid_plural "%s revisions unscheduled."
 msgstr[0] "%s ревизия не запланирована."
-msgstr[1] ""
-msgstr[2] ""
+msgstr[1] "%s ревизии сняты с расписания."
+msgstr[2] "%s ревизий снято с расписания."
 
 #: admin/revision-queue_rvy.php:95
 #, php-format
 msgid "%s revision published."
 msgid_plural "%s revisions published."
 msgstr[0] "%s ревизия опубликована."
-msgstr[1] ""
-msgstr[2] ""
+msgstr[1] "%s ревизии опубликованы."
+msgstr[2] "%s ревизий опубликовано."
 
 #: admin/revision-queue_rvy.php:165
 #, php-format
@@ -3793,11 +3796,13 @@ msgstr "Очистить кэш при публикации ревизии"
 msgid "Support immediate and scheduled publication"
 msgstr "Поддержка немедленной и запланированной публикации"
 
-#: classes/PublishPress/IntegrationCards.php:367, fuzzy
+#: classes/PublishPress/IntegrationCards.php:367
+#, fuzzy
 msgid "Avada Builder"
 msgstr "Avada Builder"
 
-#: classes/PublishPress/IntegrationCards.php:368, fuzzy
+#: classes/PublishPress/IntegrationCards.php:368
+#, fuzzy
 msgid "WPBakery Page Builder"
 msgstr "WPBakery Page Builder"
 
@@ -3829,19 +3834,23 @@ msgstr "Визуально сравнивайте изменения"
 msgid "Revision preview with builder styling"
 msgstr "Предпросмотр ревизии с оформлением конструктора"
 
-#: classes/PublishPress/IntegrationCards.php:369, fuzzy
+#: classes/PublishPress/IntegrationCards.php:369
+#, fuzzy
 msgid "SiteOrigin Page Builder"
 msgstr "SiteOrigin Page Builder"
 
-#: classes/PublishPress/IntegrationCards.php:370, fuzzy
+#: classes/PublishPress/IntegrationCards.php:370
+#, fuzzy
 msgid "SeedProd"
 msgstr "SeedProd"
 
-#: classes/PublishPress/IntegrationCards.php:371, fuzzy
+#: classes/PublishPress/IntegrationCards.php:371
+#, fuzzy
 msgid "Breakdance"
 msgstr "Breakdance"
 
-#: classes/PublishPress/IntegrationCards.php:372, fuzzy
+#: classes/PublishPress/IntegrationCards.php:372
+#, fuzzy
 msgid "Bricks"
 msgstr "Bricks"
 
@@ -3853,31 +3862,38 @@ msgstr "Отправить ревизии в блоки"
 msgid "Revision preview with block styling"
 msgstr "Предпросмотр ревизии с оформлением блока"
 
-#: classes/PublishPress/IntegrationCards.php:385, fuzzy
+#: classes/PublishPress/IntegrationCards.php:385
+#, fuzzy
 msgid "Kadence Blocks"
 msgstr "Kadence Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:386, fuzzy
+#: classes/PublishPress/IntegrationCards.php:386
+#, fuzzy
 msgid "Spectra Legacy"
 msgstr "Spectra Legacy"
 
-#: classes/PublishPress/IntegrationCards.php:387, fuzzy
+#: classes/PublishPress/IntegrationCards.php:387
+#, fuzzy
 msgid "Otter Blocks"
 msgstr "Otter Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:388, fuzzy
+#: classes/PublishPress/IntegrationCards.php:388
+#, fuzzy
 msgid "Essential Blocks"
 msgstr "Essential Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:389, fuzzy
+#: classes/PublishPress/IntegrationCards.php:389
+#, fuzzy
 msgid "Stackable"
 msgstr "Stackable"
 
-#: classes/PublishPress/IntegrationCards.php:390, fuzzy
+#: classes/PublishPress/IntegrationCards.php:390
+#, fuzzy
 msgid "Ultimate Blocks"
 msgstr "Ultimate Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:391, fuzzy
+#: classes/PublishPress/IntegrationCards.php:391
+#, fuzzy
 msgid "PublishPress Blocks"
 msgstr "PublishPress Blocks"
 
@@ -3886,35 +3902,43 @@ msgstr "PublishPress Blocks"
 msgid "Integration with %s."
 msgstr "Интеграция с %s."
 
-#: classes/PublishPress/IntegrationCards.php:432, fuzzy
+#: classes/PublishPress/IntegrationCards.php:432
+#, fuzzy
 msgid "LiteSpeed Cache"
 msgstr "LiteSpeed Cache"
 
-#: classes/PublishPress/IntegrationCards.php:433, fuzzy
+#: classes/PublishPress/IntegrationCards.php:433
+#, fuzzy
 msgid "WP Fastest Cache"
 msgstr "WP Fastest Cache"
 
-#: classes/PublishPress/IntegrationCards.php:434, fuzzy
+#: classes/PublishPress/IntegrationCards.php:434
+#, fuzzy
 msgid "WP Super Cache"
 msgstr "WP Super Cache"
 
-#: classes/PublishPress/IntegrationCards.php:435, fuzzy
+#: classes/PublishPress/IntegrationCards.php:435
+#, fuzzy
 msgid "WP-Optimize"
 msgstr "WP-Optimize"
 
-#: classes/PublishPress/IntegrationCards.php:436, fuzzy
+#: classes/PublishPress/IntegrationCards.php:436
+#, fuzzy
 msgid "W3 Total Cache"
 msgstr "W3 Total Cache"
 
-#: classes/PublishPress/IntegrationCards.php:437, fuzzy
+#: classes/PublishPress/IntegrationCards.php:437
+#, fuzzy
 msgid "Breeze"
 msgstr "Breeze"
 
-#: classes/PublishPress/IntegrationCards.php:438, fuzzy
+#: classes/PublishPress/IntegrationCards.php:438
+#, fuzzy
 msgid "SpeedyCache"
 msgstr "SpeedyCache"
 
-#: classes/PublishPress/IntegrationCards.php:463, fuzzy
+#: classes/PublishPress/IntegrationCards.php:463
+#, fuzzy
 msgid "PublishPress Cart"
 msgstr "PublishPress Cart"
 
@@ -3929,7 +3953,8 @@ msgid "Product revisions"
 msgstr "Ревизии продуктов"
 
 #: classes/PublishPress/Revisionary.php:109
-#: includes/CoreAdmin.php:203, fuzzy
+#: includes/CoreAdmin.php:203
+#, fuzzy
 msgid "Advanced Custom Fields"
 msgstr "Advanced Custom Fields"
 
@@ -3937,7 +3962,8 @@ msgstr "Advanced Custom Fields"
 msgid "Compatibility with ACF custom fields."
 msgstr "Совместимость с пользовательскими полями ACF."
 
-#: classes/PublishPress/Revisionary.php:124, fuzzy
+#: classes/PublishPress/Revisionary.php:124
+#, fuzzy
 msgid "ACF Extended"
 msgstr "ACF Extended"
 
@@ -3954,7 +3980,8 @@ msgid "Correct field display on Compare screen"
 msgstr "Корректное отображение полей на экране Сравнить"
 
 #: classes/PublishPress/Revisionary.php:138
-#: includes/CoreAdmin.php:202, fuzzy
+#: includes/CoreAdmin.php:202
+#, fuzzy
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
@@ -3962,7 +3989,8 @@ msgstr "Beaver Builder"
 msgid "Integration with Beaver Builder's front end editor."
 msgstr "Интеграция с фронт-энд редактором Beaver Builder'а."
 
-#: classes/PublishPress/Revisionary.php:154, fuzzy
+#: classes/PublishPress/Revisionary.php:154
+#, fuzzy
 msgid "Divi"
 msgstr "Divi"
 
@@ -3971,7 +3999,8 @@ msgid "Integration with Divi Builder and Divi Theme."
 msgstr "Интеграция с Divi Builder и темой Divi."
 
 #: classes/PublishPress/Revisionary.php:170
-#: includes/CoreAdmin.php:200, fuzzy
+#: includes/CoreAdmin.php:200
+#, fuzzy
 msgid "Elementor"
 msgstr "Elementor"
 
@@ -3979,7 +4008,8 @@ msgstr "Elementor"
 msgid "Integration with Elementor's front end editor."
 msgstr "Интеграция с фронт-энд редактором Elementor'а."
 
-#: classes/PublishPress/Revisionary.php:186, fuzzy
+#: classes/PublishPress/Revisionary.php:186
+#, fuzzy
 msgid "Nitro Pack"
 msgstr "Nitro Pack"
 
@@ -3988,7 +4018,8 @@ msgid "Compatibility with Nitro Pack cache."
 msgstr "Совместимость с кешем Nitro Pack."
 
 #: classes/PublishPress/Revisionary.php:200
-#: includes/CoreAdmin.php:204, fuzzy
+#: includes/CoreAdmin.php:204
+#, fuzzy
 msgid "Pods"
 msgstr "Pods"
 
@@ -3996,7 +4027,8 @@ msgstr "Pods"
 msgid "Compatibility with Pods custom fields."
 msgstr "Совместимость с пользовательскими полями Pods."
 
-#: classes/PublishPress/Revisionary.php:215, fuzzy
+#: classes/PublishPress/Revisionary.php:215
+#, fuzzy
 msgid "Polylang"
 msgstr "Polylang"
 
@@ -4012,7 +4044,8 @@ msgstr "Ревизии переносят данные Polylang"
 msgid "Translation retained on Revision approval"
 msgstr "Перевод сохранен при одобрении ревизии"
 
-#: classes/PublishPress/Revisionary.php:229, fuzzy
+#: classes/PublishPress/Revisionary.php:229
+#, fuzzy
 msgid "PublishPress Planner"
 msgstr "PublishPress Planner"
 
@@ -4038,7 +4071,8 @@ msgid "Compatible with Product Variations"
 msgstr "Совместимость с вариациями продуктов"
 
 #: classes/PublishPress/Revisionary.php:258
-#: includes/CoreAdmin.php:206, fuzzy
+#: includes/CoreAdmin.php:206
+#, fuzzy
 msgid "WPML"
 msgstr "WPML"
 
@@ -4054,11 +4088,13 @@ msgstr "Ревизии, специфичные для языка"
 msgid "Translation Management integration"
 msgstr "Интеграция управления переводом"
 
-#: classes/PublishPress/Revisionary.php:272, fuzzy
+#: classes/PublishPress/Revisionary.php:272
+#, fuzzy
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: classes/PublishPress/Revisionary.php:273, fuzzy
+#: classes/PublishPress/Revisionary.php:273
+#, fuzzy
 msgid "."
 msgstr "."
 
@@ -4272,7 +4308,8 @@ msgstr ""
 "Обновите до PublishPress Revisions Pro для интеграции с ключевыми функциями "
 "этих плагинов:"
 
-#: includes/CoreAdmin.php:201, fuzzy
+#: includes/CoreAdmin.php:201
+#, fuzzy
 msgid "Divi Builder"
 msgstr "Divi Builder"
 
@@ -4904,7 +4941,7 @@ msgid "Working Copies <span class=\"count\">(%d)</span>"
 msgid_plural "Working Copies <span class=\"count\">(%d)</span>"
 msgstr[0] "Рабочие копии <span class=\"count\">(%d)</span>"
 msgstr[1] "Рабочие копии <span class=\"count\">(%d)</span>"
-msgstr[2] ""
+msgstr[2] "Рабочие копии <span class=\"count\">(%d)</span>"
 
 #: rvy_init-functions.php:333
 #: rvy_init-functions.php:345
@@ -5073,7 +5110,7 @@ msgid "%sMy Copies & Changes%s(%s)"
 msgid_plural "%sMy Copies & Changes%s(%s)"
 msgstr[0] "%sМои копии & изменения%s(%s)"
 msgstr[1] "%sМои копии & изменения%s(%s)"
-msgstr[2] ""
+msgstr[2] "%sМои копии & изменения%s(%s)"
 
 #: rvy_init-functions.php:519
 #, php-format
@@ -5081,7 +5118,7 @@ msgid "%sMy Revisions%s(%s)"
 msgid_plural "%sMy Revisions%s(%s)"
 msgstr[0] "%sМои изменения%s(%s)"
 msgstr[1] "%sМои изменения%s(%s)"
-msgstr[2] ""
+msgstr[2] "%sМои изменения%s(%s)"
 
 #: rvy_init-functions.php:521
 #, php-format
@@ -5089,7 +5126,7 @@ msgid "%sRevisions to My Posts%s(%s)</span>"
 msgid_plural "%sRevisions to My Posts%s(%s)"
 msgstr[0] "%sИзменения в моих записях%s(%s)</span>"
 msgstr[1] "%sИзменения в моих записях%s(%s)"
-msgstr[2] ""
+msgstr[2] "%sИзменения в моих записях%s(%s)"
 
 #: rvy_init-functions.php:527
 msgid "Published Post"
@@ -6048,7 +6085,8 @@ msgctxt "verb"
 msgid "Preview"
 msgstr "Предварительный просмотр"
 
-#: admin/history_rvy.php:1361, fuzzy
+#: admin/history_rvy.php:1361
+#, fuzzy
 msgctxt "revision date short format"
 msgid "j M @ H:i"
 msgstr "j M @ H:i"
