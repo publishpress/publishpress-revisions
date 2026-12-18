@@ -24,8 +24,9 @@ function is_wp_error($v){return $v instanceof WP_Error;}
 function __($s,$d){return $s;}
 function absint($n){return abs((int)$n);}
 function add_action($hook,$fn){$fn();}
-function add_filter($hook,$fn,...$args){$GLOBALS['guard']=$fn;}
-function get_post_types(...$a){return [(object)['name'=>'post','cap'=>(object)['publish_posts'=>'publish_posts']]];}
+function add_filter($hook,$fn,...$args){if ('rest_pre_insert_attachment' === $hook) {$GLOBALS['attachment_guard']=$fn;} else {$GLOBALS['guard']=$fn;}}
+function register_rest_field(...$args) {}
+function get_post_types(...$a){return [(object)['name'=>'post','cap'=>(object)['publish_posts'=>'publish_posts']], (object)['name'=>'attachment','cap'=>(object)['publish_posts'=>'upload_files']]];}
 function rvy_in_revision_workflow($p){$p=get_post($p);return $p && in_array($p->post_mime_type,['draft-revision','pending-revision','future-revision'],true);}
 $GLOBALS['posts'] = [ // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Standalone test fixture or WordPress shim, not a production global assignment.
  10 => (object)['ID'=>10,'post_type'=>'post','post_parent'=>0,'post_status'=>'draft','post_mime_type'=>'draft-revision'],
@@ -39,11 +40,25 @@ function user_can($user_id,$cap,$id){
  return $user_id===7 && $cap==='edit_post' && $id===20;
 }
 function get_post_status_object($s){return (object)['public'=>false,'private'=>false];}
-function current_user_can($c){return false;}
-class Request {function __construct(public $status){} function get_param($k){return $k==='id'?10:($k==='status'?$this->status:0);}}
+function current_user_can($c,...$args){
+    return !empty($GLOBALS['revision_media_permissions'][$c]) && ('edit_post' !== $c || 10 === ($args[0] ?? 0));
+}
+class Request {function __construct(public $status, public $item_id = 10, public $parent_id = 0){} function get_param($k){return $k==='id'?$this->item_id:($k==='status'?$this->status:($k==='post'?$this->parent_id:0));}}
 $s=file_get_contents($root.'/functions.php');$a=strpos($s,"add_action('rest_api_init'");$b=strpos($s,'/**',$a);eval(substr($s,$a,$b-$a)); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited, WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown, Squiz.PHP.Eval.Discouraged -- Standalone test fixture or WordPress shim, not a production global assignment. Read local repository PHP source for the standalone regression test. Load code extracted from local repository source for the isolated regression harness.
 foreach(['pending-revision','future-revision','draft-revision','publish','future'] as $status) check(is_wp_error(($GLOBALS['guard'])((object)['post_status'=>$status],new Request($status))),'REST transition must fail: '.$status); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Standalone test fixture or WordPress shim, not a production global assignment.
 check(!is_wp_error(($GLOBALS['guard'])((object)['post_title'=>'new'],new Request(null))),'Ordinary content save');
+
+// A normal block-editor media upload must be able to attach a file to an editable revision.
+$GLOBALS['revision_media_permissions'] = ['upload_files' => true, 'edit_post' => true];
+$prepared_media = (object) ['post_title' => 'Revision image'];
+$media_request = new Request(null, 0, 10);
+check($prepared_media === ($GLOBALS['attachment_guard'])($prepared_media, $media_request), 'Authorized revision media uploads preserve the prepared attachment');
+foreach (['upload_files', 'edit_post'] as $missing_cap) {
+    $GLOBALS['revision_media_permissions'] = ['upload_files' => true, 'edit_post' => true];
+    $GLOBALS['revision_media_permissions'][$missing_cap] = false;
+    check(is_wp_error(($GLOBALS['attachment_guard'])($prepared_media, $media_request)), 'Revision media requires both upload and parent edit permissions');
+}
+unset($GLOBALS['revision_media_permissions']);
 
 // Exercise the scheduled-edit guard independently of current-user role or request context.
 load_function($root.'/functions.php','rvy_limit_scheduled_revision_edit_caps');
