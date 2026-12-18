@@ -361,6 +361,7 @@ class Revisionary
 		if ( rvy_get_option( 'scheduled_revisions') ) {
 			// users who have edit_published capability for post/page can create a scheduled revision by modifying post date to a future date (without setting "future" status explicitly)
 			add_filter( 'wp_insert_post_data', array($this, 'flt_insert_post_data'), 99, 2 );
+			add_action('post_updated', [$this, 'actRescheduleRevisionPublication'], 10, 3);
 		}
 
 		add_filter( 'wp_insert_post_data', array($this, 'flt_regulate_revision_status'), 100, 2 );
@@ -1448,6 +1449,28 @@ class Revisionary
 		return $intercept_clauses;
 	}
 
+	private function isRevisionPreviewTarget($post_id) {
+		global $wp_the_query;
+
+		if (!$wp_the_query || !$wp_the_query->is_singular()) {
+			return false;
+		}
+
+		$query_id = (int) ($wp_the_query->get('page_id') ?: $wp_the_query->get('p'));
+		if (!$query_id) {
+			// Pretty preview links may identify the post by its slug.
+			$query_id = (int) ($wp_the_query->posts[0]->ID ?? 0);
+		}
+		if ($post_id === $query_id) {
+			return true;
+		}
+
+		// The legacy home preview rewrites a parent-post query to its selected revision.
+		$home_preview_id = $_REQUEST['page__id'] ?? ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Read-only routing; the scalar is compared exactly to the known post ID below, without normalization.
+		return $query_id && is_scalar($home_preview_id) && (string) $home_preview_id === (string) $post_id
+			&& (int) rvy_post_id($post_id) === $query_id;
+	}
+
 	function fltFixReadPreviewMetaCaps($caps, $cap, $user_id, $args) {
 		global $current_user;
 		
@@ -1456,26 +1479,21 @@ class Revisionary
 		if (in_array($cap, ['read_post', 'read_page'], true)	// WP Query imposes edit_post capability requirement for front end viewing of protected statuses 
 		&& (!empty($_REQUEST[$preview_arg]) || !empty($_GET['preview'])) 		//phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		&& !empty($current_user->allcaps['preview_others_revisions'])
+		&& (int) $current_user->ID === (int) $user_id
 		&& did_action('posts_selection') 
 		) {
-			if (!empty($args[0])) {
-				$post_id = (is_object($args[0])) ? $args[0]->ID : (int) $args[0];
-			} else {
-				$post_id = 0;
-			}
-	
-			if ($post = get_post($post_id)) {
-				if (('inherit' == $post->post_status)
+			$post_id = (int) (is_object($args[0] ?? null) ? $args[0]->ID : ($args[0] ?? 0));
+			$post = $post_id ? get_post($post_id) : null;
+			if (!$post || !rvy_in_revision_workflow($post) || 'inherit' === $post->post_status
 				|| (empty($this->enabled_post_types[$post->post_type]) && $this->config_loaded)
-				) {
-					return $caps;
-				}
+				|| !$this->isRevisionPreviewTarget($post_id)
+			) {
+				return $caps;
 			}
 
 			$type_obj = get_post_type_object($post->post_type);
 
-			// Note: preview_others_revisions capability already confirmed
-			if (!empty($type_obj->cap->read_private_posts)) {
+			if (!empty($type_obj->cap->read_private_posts) && in_array($type_obj->cap->read_private_posts, $caps, true)) {
 				$caps = array_diff($caps, [$type_obj->cap->read_private_posts]);
 				$caps []= 'read';
 			}
@@ -1787,23 +1805,35 @@ class Revisionary
 			}
 		}
 
-		// If this is already a scheduled revision and the date is being modified, replace its publication trigger.
-		$stored_revision_status = get_post_field( 'post_mime_type', $postarr['ID'] );
-		$submitted_revision_status = ! empty( $postarr['post_mime_type'] ) ? $postarr['post_mime_type'] : $stored_revision_status;
-		if (rvy_in_revision_workflow($postarr['ID']) && ('future-revision' == $submitted_revision_status)) {
-
-			$current_post_date_gmt = get_post_field('post_date_gmt', $postarr['ID']);
-
-			if ($data['post_date_gmt'] != $current_post_date_gmt) {
-				require_once( dirname(__FILE__) . '/admin/revision-action_rvy.php' );
-				rvy_reschedule_revision_publication( $postarr['ID'], $data['post_date_gmt'] );
-			}
-		}
-		
 		return $data;
 	}
 
+	function actRescheduleRevisionPublication($post_id, $post_after, $post_before) {
+		if ('future-revision' !== $post_before->post_mime_type
+			|| 'future-revision' !== rvy_in_revision_workflow($post_after)
+			|| 'trash' === $post_after->post_status
+			|| $post_before->post_date_gmt === $post_after->post_date_gmt
+		) {
+			return;
+		}
+
+		require_once __DIR__ . '/admin/revision-action_rvy.php';
+		rvy_reschedule_revision_publication($post_id, $post_after->post_date_gmt);
+	}
+
 	function flt_regulate_revision_status($data, $postarr) {
+		// The approval workflow schedules revisions separately from ordinary post saves.
+		if (!empty($postarr['ID']) && ('future-revision' === $data['post_status'] || 'future-revision' === $data['post_mime_type'])) {
+			$revision = get_post($postarr['ID']);
+			$stored_status = rvy_in_revision_workflow($revision);
+
+			if ($stored_status && 'future-revision' !== $stored_status) {
+				$data['post_status'] = $revision->post_status;
+				$data['post_mime_type'] = $revision->post_mime_type;
+				return $data;
+			}
+		}
+
 		if (rvy_is_revision_status($data['post_status'])) {
 			// If post_status is set to a revision status, mirror that to post_mime_type. This is meant to support post updates from one revision status to another.
 			if ($data['post_status'] != $data['post_mime_type']) {

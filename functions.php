@@ -1312,23 +1312,63 @@ function rvy_revision_parent_password_allows_read($parent_id) {
         || !post_password_required($parent));
 }
 
+/**
+ * Native revision reads require authority over the parent, beyond its public read capability.
+ */
+function rvy_can_read_native_revision($revision) {
+    if (!$revision || 'revision' !== $revision->post_type || !is_user_logged_in()) {
+        return false;
+    }
+
+    $visited = [];
+    $is_autosave = false;
+    $parent = $revision;
+    // The archive also accepts legacy revisions attached to another native revision.
+    while ('revision' === $parent->post_type) {
+        if ('inherit' !== $parent->post_status || isset($visited[$parent->ID]) || !$parent->post_parent) {
+            return false;
+        }
+        $visited[$parent->ID] = true;
+        $is_autosave = $is_autosave || (bool) wp_is_post_autosave($parent);
+        $parent = get_post($parent->post_parent);
+        if (!$parent) {
+            return false;
+        }
+    }
+
+    if (!rvy_can_read_post($parent->ID) || !rvy_can_view_workflow_revision($parent)) {
+        return false;
+    }
+
+    if (current_user_can('edit_post', $parent->ID)) {
+        return true;
+    }
+
+    return !$is_autosave
+        && !empty($GLOBALS['revisionary']->enabled_post_types_archive[$parent->post_type])
+        && (is_content_administrator_rvy() || current_user_can('view_revision_archive') || current_user_can('restore_revisions'));
+}
+
 /** Require password access and check read permissions for source posts and revisions. */
 function rvy_can_read_post($post_id) {
     $post = get_post($post_id);
     if (!$post) { return false; }
 
+    if ('revision' === $post->post_type) {
+        return rvy_can_read_native_revision($post);
+    }
+
     $workflow = rvy_in_revision_workflow($post);
-    $is_revision = 'revision' === $post->post_type || $workflow;
-    $parent_id = $is_revision ? rvy_post_id($post->ID) : 0;
-    $source_id = $is_revision ? $parent_id : $post->ID;
-    if (($is_revision && (int) $parent_id === (int) $post->ID)
+    $parent_id = $workflow ? rvy_post_id($post->ID) : 0;
+    $source_id = $workflow ? $parent_id : $post->ID;
+    if (($workflow && (int) $parent_id === (int) $post->ID)
         || !rvy_revision_parent_password_allows_read($source_id)) {
         return false;
     }
 
     if (current_user_can('read_post', $post_id)) { return true; }
 
-    return $parent_id && (!$workflow || rvy_can_view_workflow_revision($post))
+    return $parent_id && rvy_can_view_workflow_revision($post)
         && current_user_can('edit_post', $post_id)
         && current_user_can('read_post', $parent_id);
 }
@@ -1336,29 +1376,37 @@ function rvy_can_read_post($post_id) {
 function rvy_can_read_revision_and_parent($revision_id) {
     $revision = get_post($revision_id);
     if (!$revision) return false;
-    $is_revision = 'revision' === $revision->post_type || rvy_in_revision_workflow($revision);
-    $parent_id = $is_revision ? rvy_post_id($revision->ID) : $revision->ID;
 
-    // A preview token can grant read access, but cannot substitute for the parent password.
-    if ($is_revision && (!rvy_revision_parent_password_allows_read($parent_id)
-        || (int) $parent_id === (int) $revision->ID)) {
-        return false;
+    if ('revision' === $revision->post_type) {
+        $parent_id = $revision->post_parent;
+        // Extensions can restrict native reads, but cannot replace parent or archive authorization.
+        if (!rvy_can_read_native_revision($revision)) {
+            return false;
+        }
+        $can_read = true;
+    } else {
+        $workflow = rvy_in_revision_workflow($revision);
+        $parent_id = $workflow ? rvy_post_id($revision->ID) : $revision->ID;
+        // A preview token cannot substitute for the workflow parent password.
+        if ($workflow && (!rvy_revision_parent_password_allows_read($parent_id)
+            || (int) $parent_id === (int) $revision->ID)) {
+            return false;
+        }
+
+        $can_read = $parent_id && rvy_can_view_workflow_revision($revision)
+            && rvy_can_read_post($revision->ID)
+            && rvy_can_read_post($parent_id);
     }
 
-    $can_read = $parent_id && rvy_can_view_workflow_revision($revision)
-        && rvy_can_read_post($revision->ID)
-        && rvy_can_read_post($parent_id);
-
     /**
-     * Allows integrations that verified their own access token (e.g. a public preview link)
-     * to grant read access to a specific revision for the current request.
+     * Allows integrations to restrict revision access or use a verified preview token for a workflow revision.
      */
     return (bool) apply_filters('revisionary_can_read_revision_and_parent', $can_read, $revision->ID, (int) $parent_id);
 }
 
-/** A revision-specific grant cannot authorize writes to revisions of protected posts. */
+/** Require source edit access when copying protected posts or editing their workflow revisions. */
 function rvy_limit_password_protected_revision_write_caps($caps, $cap, $user_id, $args) {
-    if (!in_array($cap, ['copy_post', 'edit_post', 'edit_page'], true) || empty($args[0])
+    if (!in_array($cap, ['copy_post', 'duplicate_post', 'edit_post', 'edit_page'], true) || empty($args[0])
         || in_array('do_not_allow', $caps, true)) {
         return $caps;
     }
@@ -1378,7 +1426,7 @@ function rvy_limit_password_protected_revision_write_caps($caps, $cap, $user_id,
         if (!$post) {
             return ['do_not_allow'];
         }
-    } elseif ('copy_post' !== $cap) {
+    } elseif ('edit_post' === $cap || 'edit_page' === $cap) {
         // Core handles edit checks for ordinary posts and their native revisions.
         return $caps;
     }

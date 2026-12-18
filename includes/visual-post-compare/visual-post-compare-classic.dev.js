@@ -446,7 +446,7 @@
 		return result;
 	}
 
-	function wrapTextRange(root, start, end, className, tagName = 'span', summary = '') {
+	function wrapTextRange(root, start, end, className, tagName = 'span', summary = '', registerMetadata) {
 		if (end <= start) return false;
 		let offset = 0;
 		const matches = [];
@@ -464,7 +464,7 @@
 			const marker = document.createElement(tagName);
 			marker.className = className;
 			marker.setAttribute('title', __('Modify Format', 'revisionary'));
-			if (summary) marker.dataset.visualPostCompareFormatSummary = summary;
+			if (summary) registerMetadata(marker, { formatSummary: summary });
 			selected.parentNode.insertBefore(marker, selected);
 			marker.appendChild(selected);
 		});
@@ -767,7 +767,7 @@
 			: null;
 	}
 
-	function markClassicHtmlFormattingChanges(currentRawBlock, previousRawBlock, diffText) {
+	function markClassicHtmlFormattingChanges(currentRawBlock, previousRawBlock, diffText, registerMetadata) {
 		const currentProbe = document.createElement('template');
 		const previousProbe = document.createElement('template');
 		currentProbe.innerHTML = currentRawBlock.innerHTML || '';
@@ -822,7 +822,7 @@
 			if (!allowImageContainer && containsImage(element) && !linkChanged) return false;
 			if (linkChanged) {
 				element.classList.add('revision-diff-link-changed');
-				element.dataset.visualPostCompareLinkAttributes = JSON.stringify(changedLinkAttributes);
+				registerMetadata(element, { linkChanges: changedLinkAttributes });
 			}
 			const summary = linkChanged ? '' : classicFormatChangeSummary(element, previousElement);
 			if (!summary) {
@@ -830,7 +830,7 @@
 				return linkChanged;
 			}
 			element.classList.add('revision-diff-format-changed');
-			if (summary) element.dataset.visualPostCompareFormatSummary = summary;
+			registerMetadata(element, { formatSummary: summary });
 			marked = true;
 			return true;
 		};
@@ -917,7 +917,8 @@
 					start + text.length,
 					'revision-diff-format-changed',
 					'span',
-					summary
+					summary,
+					registerMetadata
 				) || marked;
 			}
 		});
@@ -961,7 +962,6 @@
 			currentBreaks.slice(previousBreaks.length).forEach((lineBreak) => {
 				const marker = document.createElement('ins');
 				marker.className = 'revision-diff-added visual-post-compare-line-break-diff';
-				marker.dataset.visualPostCompareTooltip = __('Add text: line break', 'revisionary');
 				lineBreak.parentNode.insertBefore(marker, lineBreak);
 				marker.appendChild(lineBreak);
 				marked = true;
@@ -970,7 +970,6 @@
 			previousBreaks.slice(currentBreaks.length).forEach(() => {
 				const marker = document.createElement('del');
 				marker.className = 'revision-diff-removed visual-post-compare-line-break-diff';
-				marker.dataset.visualPostCompareTooltip = __('Remove text: line break', 'revisionary');
 				marker.appendChild(document.createElement('br'));
 				currentTemplate.content.appendChild(marker);
 				marked = true;

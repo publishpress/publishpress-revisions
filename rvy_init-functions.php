@@ -174,19 +174,25 @@ function rvy_ajax_handler() {
 
 				case 'create_scheduled_revision':
 					if (!empty($_REQUEST['rvy_date_selection'])) {						// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
-						check_ajax_referer('create_scheduled_revision', '_rvynonce');
+						check_ajax_referer('create_scheduled_revision_' . $post_id, '_rvynonce');
 
-                        if (!rvy_can_access_copy_source($post_id, true)) {
-                            wp_die(esc_html__('You are not allowed to revise this post.', 'revisionary'), '', ['response' => 403]);
-                        }
-						
+						$post = get_post($post_id);
+						$type_obj = $post ? get_post_type_object($post->post_type) : null;
+
+						// The editor schedules a copy of the source post. Workflow copies use the approval action.
+						if (!$type_obj || 'revision' === $post->post_type || rvy_in_revision_workflow($post)
+							|| !current_user_can('edit_post', $post_id)
+							|| !current_user_can($type_obj->cap->publish_posts)
+							|| !rvy_can_access_copy_source($post_id, true)
+						) {
+							wp_die(esc_html__('You are not allowed to schedule a revision for this post.', 'revisionary'), '', ['response' => 403]);
+						}
+
 						$time_gmt = intval($_REQUEST['rvy_date_selection']);			// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
 
-						if (current_user_can('edit_post', $post_id)) {
-							require_once( dirname(REVISIONARY_FILE).'/revision-creation_rvy.php' );
-							$rvy_creation = new PublishPress\Revisions\RevisionCreation();
-							$rvy_creation->createRevision($post_id, 'future-revision', compact('time_gmt'));
-						}
+						require_once dirname(REVISIONARY_FILE) . '/revision-creation_rvy.php';
+						$rvy_creation = new PublishPress\Revisions\RevisionCreation();
+						$rvy_creation->createRevision($post_id, 'future-revision', compact('time_gmt'));
 					}
 
 					break;

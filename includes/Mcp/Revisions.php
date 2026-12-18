@@ -115,7 +115,9 @@ class Revisions
         if ($revision->post_mime_type === 'draft-revision' && (int) $revision->post_author !== get_current_user_id() && rvy_get_option('manage_unsubmitted_capability') && !current_user_can('manage_unsubmitted_revisions')) {
             return false;
         }
-        return $source && current_user_can('read_post', $source->ID) && current_user_can('read_post', $revision->ID);
+        return current_user_can('read_post', $source->ID)
+            && current_user_can('read_post', $revision->ID)
+            && rvy_can_read_revision_and_parent($revision->ID);
     }
     public static function listing(array $input)
     {
@@ -144,7 +146,7 @@ class Revisions
             $args['author'] = $input['author'];
         }
         if (isset($input['post_id'])) {
-            if (!current_user_can('read_post', $input['post_id'])) {
+            if (!rvy_can_read_post($input['post_id'])) {
                 return ['items' => [], 'has_more' => false];
             }
             if ($archive) {
@@ -307,7 +309,7 @@ class Revisions
     public static function readSource(array $input)
     {
         $post = get_post($input['id']);
-        if (!$post || rvy_in_revision_workflow($post) || (empty($GLOBALS['revisionary']->enabled_post_types[$post->post_type]) && empty($GLOBALS['revisionary']->enabled_post_types_copy[$post->post_type]) && empty($GLOBALS['revisionary']->enabled_post_types_archive[$post->post_type])) || !current_user_can('read_post', $post->ID) || (!current_user_can('copy_post', $post->ID) && !current_user_can('edit_post', $post->ID) && !current_user_can('duplicate_post', $post->ID))) {
+        if (!$post || rvy_in_revision_workflow($post) || (empty($GLOBALS['revisionary']->enabled_post_types[$post->post_type]) && empty($GLOBALS['revisionary']->enabled_post_types_copy[$post->post_type]) && empty($GLOBALS['revisionary']->enabled_post_types_archive[$post->post_type])) || !rvy_can_read_post($post->ID) || (!current_user_can('copy_post', $post->ID) && !current_user_can('edit_post', $post->ID) && !current_user_can('duplicate_post', $post->ID))) {
             return Registry::denied();
         }
         return ['id' => $post->ID, 'post_id' => $post->ID, 'title' => $post->post_title, 'content' => $post->post_content, 'excerpt' => $post->post_excerpt,
@@ -325,7 +327,7 @@ class Revisions
         if (!rvy_get_option('pending_revisions') && !rvy_get_option('scheduled_revisions')) {
             return Registry::error(__('Revision workflows are disabled.', 'revisionary'), 409);
         }
-        if (!$source || !self::canReviseStatus($source) || rvy_in_revision_workflow($source) || empty($GLOBALS['revisionary']->enabled_post_types[$source->post_type]) || !current_user_can('read_post', $source->ID) || !current_user_can('copy_post', $source->ID) || !rvy_post_revision_supported($source)) {
+        if (!$source || !self::canReviseStatus($source) || rvy_in_revision_workflow($source) || empty($GLOBALS['revisionary']->enabled_post_types[$source->post_type]) || !rvy_can_read_post($source->ID) || !current_user_can('copy_post', $source->ID) || !rvy_post_revision_supported($source)) {
             return Registry::denied();
         }
         $fresh = Registry::stale($input, self::snapshot($source));
@@ -364,7 +366,7 @@ class Revisions
     public static function duplicate(array $input)
     {
         $source = get_post($input['post_id']);
-        if (!$source || in_array($source->post_status, ['trash', 'auto-draft', 'inherit'], true) || rvy_in_revision_workflow($source) || empty($GLOBALS['revisionary']->enabled_post_types_copy[$source->post_type]) || !current_user_can('read_post', $source->ID) || !current_user_can('duplicate_post', $source->ID)) {
+        if (!$source || in_array($source->post_status, ['trash', 'auto-draft', 'inherit'], true) || rvy_in_revision_workflow($source) || empty($GLOBALS['revisionary']->enabled_post_types_copy[$source->post_type]) || !rvy_can_read_post($source->ID) || !current_user_can('duplicate_post', $source->ID)) {
             return Registry::denied();
         }
         $fresh = Registry::stale($input, self::snapshot($source));

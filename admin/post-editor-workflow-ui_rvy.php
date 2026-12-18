@@ -264,6 +264,7 @@ class PostEditorWorkflowUI {
 
             $vars = array_merge($vars, array(
                 'publishedStatuses' => $published_statuses,
+                'createScheduledRevisionNonce' => wp_create_nonce('create_scheduled_revision_' . $post->ID),
                 'scheduleCaption' => pp_revisions_status_label('future-revision', 'submit'),
                 'scheduleTitle' => '',
                 'scheduleDisabledTitle' => esc_attr(sprintf(esc_html__('For custom field changes, edit a scheduled %s.', 'revisionary'), strtolower(pp_revisions_status_label('draft-revision', 'basic')))),

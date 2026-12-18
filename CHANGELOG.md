@@ -1,5 +1,15 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+[4.4.2] - 18 Dec 2026
+
+- Fixed : Invalid manifest checksum in 4.4.1 release
+- Security : Reinforce password protection and permission checks for revision previews and editing.
+- Security : Prevent unauthorized deletion of posts through revision management actions.
+- Security : Hardened revision queue query parameter validation.
+- Security : Strengthened authorization checks for legacy revision comparisons.
+- Security : Enforced password protection for source posts in Visual Compare.
+- Security : Strengthened request validation for revision comparison operations.
+
 [4.4.1] - 16 Dec 2026
 
 - Fixed : Restore the revision preview menu icon and retain the "More revision actions" label for screen readers. #2793
