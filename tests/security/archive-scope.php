@@ -1,17 +1,17 @@
 <?php
 // Standalone archive pagination/authorization regression harness.
-$tmp = sys_get_temp_dir() . '/rvy-archive-pagination-' . getmypid();
-@mkdir($tmp . '/wp-admin/includes', 0700, true);
-file_put_contents($tmp . '/wp-admin/includes/class-wp-list-table.php', '<?php class WP_List_Table {public $items=[]; public $pagination=[]; function get_items_per_page($a){return 20;} function set_pagination_args($a){$this->pagination=$a;}}');
+$tmp = sys_get_temp_dir() . '/rvy-archive-pagination-' . getmypid(); // phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone regression harness or test helper does not use a normal WordPress bootstrap.
+@mkdir($tmp . '/wp-admin/includes', 0700, true); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.directory_mkdir -- Create a disposable local test fixture under the system temporary directory.
+file_put_contents($tmp . '/wp-admin/includes/class-wp-list-table.php', '<?php class WP_List_Table {public $items=[]; public $pagination=[]; function get_items_per_page($a){return 20;} function set_pagination_args($a){$this->pagination=$a;}}'); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents -- Create a disposable local test fixture under the system temporary directory.
 define('ABSPATH', $tmp . '/');
 register_shutdown_function(static function () use ($tmp) {
-    unlink($tmp . '/wp-admin/includes/class-wp-list-table.php');
-    rmdir($tmp . '/wp-admin/includes');rmdir($tmp . '/wp-admin');rmdir($tmp);
+    unlink($tmp . '/wp-admin/includes/class-wp-list-table.php'); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_unlink -- Clean up the disposable local test fixture.
+    rmdir($tmp . '/wp-admin/includes');rmdir($tmp . '/wp-admin');rmdir($tmp); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.directory_rmdir -- Clean up the disposable local test fixture.
 });
 require dirname(__DIR__, 2) . '/admin/class-list-table-archive.php';
 function check($v, $message) { if (!$v) { throw new RuntimeException($message); } }
 function sanitize_key($s) { return preg_replace('/[^a-z0-9_-]/', '', strtolower($s)); }
-function sanitize_text_field($s) { return is_scalar($s) ? strip_tags($s) : ''; }
+function sanitize_text_field($s) { return is_scalar($s) ? strip_tags($s) : ''; } // phpcs:ignore WordPressVIPMinimum.Functions.StripTags.StripTagsOneParameter -- Minimal standalone WordPress sanitization shim.
 function wp_unslash($s) { return stripslashes($s); }
 function wp_list_pluck($a, $key) { return array_column($a, $key); }
 function rvy_revision_statuses() { return ['draft-revision','pending-revision','future-revision']; }
@@ -26,7 +26,7 @@ function esc_url_raw($s) { return $s; }
 function admin_url($s) { return 'https://example.test/wp-admin/' . $s; }
 function add_query_arg($key, $value=null, $url='') {
     if (is_array($key)) { $url=$value; $args=$key; } else { $args=[$key=>$value]; }
-    $parts=parse_url($url);parse_str($parts['query']??'', $query);
+    $parts=parse_url($url);parse_str($parts['query']??'', $query); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- Native PHP URL parsing in a standalone test without WordPress.
     $query=array_merge($query,$args);
     return ($parts['scheme']??'https').'://'.($parts['host']??'example.test').($parts['path']??'/').'?'.http_build_query($query);
 }
@@ -96,7 +96,7 @@ class DB {
 $class=new ReflectionClass('Revisionary_Archive_List_Table');
 function fresh($request=[], $types=['late_type'], $denials=[21,1001]) {
     global $class,$wpdb,$current_user,$checked,$denied,$post_cache,$meta_cache,$max_cached;
-    $_REQUEST=$request;$wpdb=new DB;$current_user=(object)['ID'=>5];$checked=[];$denied=$denials;
+    $_REQUEST=$request;$wpdb=new DB;$current_user=(object)['ID'=>5];$checked=[];$denied=$denials; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Standalone test fixture or WordPress shim, not a production global assignment.
     $post_cache=$meta_cache=[];$max_cached=0;
     $obj=$class->newInstanceWithoutConstructor();$class->getProperty('post_types')->setValue($obj,$types);return $obj;
 }
@@ -143,7 +143,7 @@ if(in_array('--sql', $argv, true)) {
         'date'=>['orderby'=>'post_modified','order'=>'ASC','origin_post_date'=>1735689600,'approved_by'=>9],
         'search'=>['orderby'=>'post_modified','order'=>'ASC','s'=>'needle'],
     ] as $key=>$args){$sql[$key]=$method->invoke($obj,$args).' LIMIT 0,21';}
-    echo json_encode($sql,JSON_THROW_ON_ERROR),"\n";
+    echo json_encode($sql,JSON_THROW_ON_ERROR),"\n"; // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- Encode standalone test diagnostics as JSON.
 } else {
     echo "PASS: 30,000-candidate archive; at most 20 revision checks per page; parent/row denials, facets, filters, and navigation preserved.\n";
 }

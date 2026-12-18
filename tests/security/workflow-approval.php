@@ -1,6 +1,6 @@
 <?php
-function load_function($path, $name) {
-    $tokens = token_get_all(file_get_contents($path));
+function load_function($path, $name) { // phpcs:ignore PublishPressStandards.Security.RequireDirectAccessGuard.Missing -- Standalone regression harness or test helper does not use a normal WordPress bootstrap.
+    $tokens = token_get_all(file_get_contents($path)); // phpcs:ignore WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown -- Read local repository PHP source for the standalone regression test.
     for ($i=0;$i<count($tokens);$i++) {
         if (!is_array($tokens[$i]) || $tokens[$i][0] !== T_FUNCTION) continue;
         $j=$i+1;while (is_array($tokens[$j]) && $tokens[$j][0]===T_WHITESPACE) $j++;
@@ -10,7 +10,7 @@ function load_function($path, $name) {
             $t=$tokens[$i];$code.=is_array($t)?$t[1]:$t;
             if ($t==='{' || (is_array($t) && in_array($t[0], [T_CURLY_OPEN, T_DOLLAR_OPEN_CURLY_BRACES], true))) {$depth++;$started=true;}
             if ($t==='}') $depth--;
-            if ($started && $depth===0) {eval($code);return;}
+            if ($started && $depth===0) {eval($code);return;} // phpcs:ignore Squiz.PHP.Eval.Discouraged -- Load code extracted from local repository source for the isolated regression harness.
         }
     }
     throw new RuntimeException('Missing function '.$name);
@@ -27,7 +27,7 @@ function add_action($hook,$fn){$fn();}
 function add_filter($hook,$fn,...$args){$GLOBALS['guard']=$fn;}
 function get_post_types(...$a){return [(object)['name'=>'post','cap'=>(object)['publish_posts'=>'publish_posts']]];}
 function rvy_in_revision_workflow($p){$p=get_post($p);return $p && in_array($p->post_mime_type,['draft-revision','pending-revision','future-revision'],true);}
-$GLOBALS['posts'] = [
+$GLOBALS['posts'] = [ // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Standalone test fixture or WordPress shim, not a production global assignment.
  10 => (object)['ID'=>10,'post_type'=>'post','post_parent'=>0,'post_status'=>'draft','post_mime_type'=>'draft-revision'],
  20 => (object)['ID'=>20,'post_type'=>'post','post_parent'=>0,'post_status'=>'publish','post_mime_type'=>''],
  30 => (object)['ID'=>30,'post_type'=>'revision','post_parent'=>10,'post_status'=>'inherit','post_mime_type'=>''],
@@ -41,15 +41,15 @@ function user_can($user_id,$cap,$id){
 function get_post_status_object($s){return (object)['public'=>false,'private'=>false];}
 function current_user_can($c){return false;}
 class Request {function __construct(public $status){} function get_param($k){return $k==='id'?10:($k==='status'?$this->status:0);}}
-$s=file_get_contents($root.'/functions.php');$a=strpos($s,"add_action('rest_api_init'");$b=strpos($s,'/**',$a);eval(substr($s,$a,$b-$a));
-foreach(['pending-revision','future-revision','draft-revision','publish','future'] as $status) check(is_wp_error(($GLOBALS['guard'])((object)['post_status'=>$status],new Request($status))),'REST transition must fail: '.$status);
+$s=file_get_contents($root.'/functions.php');$a=strpos($s,"add_action('rest_api_init'");$b=strpos($s,'/**',$a);eval(substr($s,$a,$b-$a)); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited, WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown, Squiz.PHP.Eval.Discouraged -- Standalone test fixture or WordPress shim, not a production global assignment. Read local repository PHP source for the standalone regression test. Load code extracted from local repository source for the isolated regression harness.
+foreach(['pending-revision','future-revision','draft-revision','publish','future'] as $status) check(is_wp_error(($GLOBALS['guard'])((object)['post_status'=>$status],new Request($status))),'REST transition must fail: '.$status); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Standalone test fixture or WordPress shim, not a production global assignment.
 check(!is_wp_error(($GLOBALS['guard'])((object)['post_title'=>'new'],new Request(null))),'Ordinary content save');
 
 // Exercise the scheduled-edit guard independently of current-user role or request context.
 load_function($root.'/functions.php','rvy_limit_scheduled_revision_edit_caps');
 $original=['edit_posts'];
 $scheduled=$GLOBALS['posts'][10];
-foreach (['draft-revision','pending-revision'] as $status) {
+foreach (['draft-revision','pending-revision'] as $status) { // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Standalone test fixture or WordPress shim, not a production global assignment.
  $scheduled->post_mime_type=$status;
  check($original===rvy_limit_scheduled_revision_edit_caps($original,'edit_post',8,[10]),'Unscheduled revisions retain editing policy');
 }
