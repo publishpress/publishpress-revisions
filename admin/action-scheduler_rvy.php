@@ -342,15 +342,12 @@ function rvy_load_scheduled_revisions() {
 function rvy_render_scheduled_revisions() {
 	global $rvy_scheduled_revisions_mode;
 	$rvy_scheduled_revisions_mode = true;
-	if (class_exists('ActionScheduler') && !rvy_scheduled_revision_uses_summary_store()) {
-	echo '<div class="notice notice-info"><p>' . esc_html__('Scheduler details show up to 100 accessible scheduled revisions and their 10 most recent actions.', 'revisionary') . '</p></div>';
-	}
 	require dirname( __FILE__ ) . '/revision-queue_rvy.php';
 }
 
 function rvy_scheduled_revision_uses_summary_store() {
 	global $wpdb;
-	return class_exists('ActionScheduler') && is_a(ActionScheduler::store(), 'ActionScheduler_DBStore')
+	return class_exists('ActionScheduler') && 'ActionScheduler_DBStore' === get_class(ActionScheduler::store())
 		&& !empty($wpdb->actionscheduler_actions);
 }
 
@@ -361,7 +358,7 @@ function rvy_scheduled_revision_summary_access($revision_id, $is_future) {
 	$revision = get_post($revision_id);
 	if (!$revision || 'trash' === $revision->post_status) return false;
 	if ($is_future) {
-		if ('future-revision' !== $revision->post_mime_type) return false;
+		if ('future-revision' !== $revision->post_mime_type || !rvy_in_revision_workflow($revision)) return false;
 		$parent_id = rvy_post_id($revision_id);
 	} elseif (rvy_in_revision_workflow($revision)) {
 		// Historical scheduling attempts can belong to a returned-to-pending revision.
@@ -387,7 +384,7 @@ function rvy_scheduled_revision_summary_add(&$rows, $record, $labels) {
 	$revision_id = rvy_scheduling_log_revision_id(['args' => $arguments]);
 	if (!$revision_id) return;
 	$status_name = $record->status;
-	$timestamp = strtotime($record->scheduled_date_gmt . ' UTC') ?: 0;
+	$timestamp = $record->scheduled_date_gmt ? (strtotime($record->scheduled_date_gmt . ' UTC') ?: 0) : 0;
 	$entry = [
 		'ID' => (int) $record->latest_id,
 		'hook' => 'publish_revision_rvy_action_scheduler',
@@ -466,105 +463,185 @@ function rvy_scheduled_revision_summary_rows($revision_ids, $search) {
 	return $rows;
 }
 
-/** Resolve the selected action for a displayed, authorized revision only. */
-function rvy_scheduled_revision_summary_detail($row, $revision_id) {
-	if (empty($row['summary'])) return $row;
+/** Argument formats used by the current and earlier publication schedulers. */
+function rvy_scheduled_revision_argument_sets($revision_id) {
+	return [[(int) $revision_id], ['revision_id' => (int) $revision_id]];
+}
+
+/** Check the queue policy as well as the selected revision and its parent. */
+function rvy_scheduled_revision_history_access($revision_id) {
+	if (!rvy_get_option('scheduled_revisions')) return false;
+	if (rvy_get_option('revision_queue_capability') && !is_content_administrator_rvy()
+		&& !current_user_can('manage_revision_queue')) return false;
+	$types = (array) rvy_get_manageable_types();
 	$revision = get_post($revision_id);
-	$is_future = $revision && 'future-revision' === $revision->post_mime_type;
-	if (!rvy_scheduled_revision_summary_access($revision_id, $is_future)) return [];
-	$store = ActionScheduler::store();
-	try {
-		$ids = $store->query_actions([
-			'hook' => 'publish_revision_rvy_action_scheduler',
-			'args' => $row['args'],
-			'status' => $row['status_name'],
-			'per_page' => 1,
-			'orderby' => 'date', 'order' => 'DESC',
-		]);
-		if (!$ids) return [];
-		$action_id = (int) reset($ids);
-		$action = $store->fetch_action($action_id);
-		if (is_a($action, 'ActionScheduler_NullAction') || 'publish_revision_rvy_action_scheduler' !== $action->get_hook()
-			|| $revision_id !== rvy_scheduling_log_revision_id(['args' => $action->get_args()])) return [];
-		$row['ID'] = $action_id;
-		$row['args'] = $action->get_args();
-		$row['schedule'] = $action->get_schedule();
-		return $row;
-	} catch (Exception $e) {
-		return [];
+	if (!$revision || !rvy_scheduled_revision_summary_access($revision_id, 'future-revision' === $revision->post_mime_type)) return false;
+	$parent_id = rvy_in_revision_workflow($revision) ? rvy_post_id($revision_id) : (int) $revision->post_parent;
+	$parent = get_post($parent_id);
+	return $parent && in_array($parent->post_type, $types, true);
+}
+
+/** Portable store summaries: resolve only the newest action per status, after authorization. */
+function rvy_scheduled_revision_portable_summary_add(&$rows, $store, $revision_id, $search, $statuses) {
+	$labels = $store->get_status_labels();
+	foreach (rvy_scheduled_revision_argument_sets($revision_id) as $arguments) {
+		$base = ['hook' => 'publish_revision_rvy_action_scheduler', 'args' => $arguments];
+		try {
+			// Most native revisions were never scheduled. Avoid status queries for those.
+			if (!$store->query_actions($base + ['per_page' => 1])) continue;
+			foreach ($statuses as $state) {
+				$query = $base + ['status' => $state, 'orderby' => 'date', 'order' => 'DESC', 'per_page' => 1];
+				$ids = $store->query_actions($query);
+				if (!$ids) continue;
+				$action_id = (int) reset($ids);
+				$action = $store->fetch_action($action_id);
+				if (is_a($action, 'ActionScheduler_NullAction') || 'publish_revision_rvy_action_scheduler' !== $action->get_hook()
+					|| $revision_id !== rvy_scheduling_log_revision_id(['args' => $action->get_args()])) continue;
+				$date = $action->get_schedule()->get_date();
+				$record = (object) [
+					'args' => wp_json_encode($arguments),
+					'status' => $state,
+					'latest_id' => $action_id,
+					'scheduled_date_gmt' => $date ? gmdate('Y-m-d H:i:s', $date->getTimestamp()) : '',
+					'search_match' => $search !== '' && $store->query_actions($query + ['search' => $search], 'count'),
+				];
+				rvy_scheduled_revision_summary_add($rows, $record, $labels);
+			}
+		} catch (Exception $e) {
+			continue;
+		}
 	}
 }
 
-function rvy_scheduled_revision_action_rows($revision_ids = [], $search = '') {
-	if (rvy_scheduled_revision_uses_summary_store()) return rvy_scheduled_revision_summary_rows($revision_ids, $search);
-	$rows = [];
-    $revision_ids = array_slice(array_unique(array_map('absint', $revision_ids)), 0, 100);
-	if ( ! class_exists( 'ActionScheduler' ) ) return $rows;
-
+/** Discover historical candidates in bounded WordPress ID pages, not a global action scan. */
+function rvy_scheduled_revision_portable_summary_rows($revision_ids, $search) {
+	global $wpdb;
 	$store = ActionScheduler::store();
-	$labels = $store->get_status_labels();
-    $action_ids = [];
-    $accessible_future_ids = [];
-    foreach ($revision_ids as $revision_id) {
-        $revision = get_post($revision_id);
-        $parent_id = $revision ? rvy_post_id($revision_id) : 0;
-        if (!$revision || !$parent_id || !rvy_can_read_post($revision_id) || !rvy_can_read_post($parent_id)) continue;
-        if (rvy_get_option('revisor_hide_others_revisions') && !rvy_is_post_author($revision) && !rvy_is_full_editor($parent_id)
-            && !current_user_can('list_others_revisions') && !current_user_can('preview_others_revisions')) continue;
-        $accessible_future_ids[$revision_id] = true;
-        try {
-            $action_ids = array_merge($action_ids, $store->query_actions([
-                'hook' => 'publish_revision_rvy_action_scheduler',
-                'args' => [$revision_id],
-                'per_page' => 10,
-                'orderby' => 'date', 'order' => 'DESC',
-            ]));
-        } catch (Exception $e) { continue; }
-    }
-
-	// Published revisions are no longer in the future-revision query.
-	try {
-		$completed_ids = $store->query_actions([
-			'hook' => 'publish_revision_rvy_action_scheduler',
-			'status' => ActionScheduler_Store::STATUS_COMPLETE,
-			'per_page' => 100,
-			'orderby' => 'date',
-			'order' => 'DESC',
-		]);
-		$action_ids = array_unique(array_merge($action_ids, $completed_ids));
-	} catch (Exception $e) {
-		// Keep the current schedule available if history cannot be queried.
+	$rows = [];
+	$authorized_future = [];
+	foreach (array_unique(array_map('absint', $revision_ids)) as $revision_id) {
+		if (!rvy_scheduled_revision_history_access($revision_id)) continue;
+		$authorized_future[$revision_id] = true;
+		rvy_scheduled_revision_portable_summary_add($rows, $store, $revision_id, $search, array_keys($store->get_status_labels()));
 	}
 
-	foreach ( $action_ids as $action_id ) {
-		try {
-			$action = $store->fetch_action( $action_id );
-		} catch ( Exception $e ) {
+	$mime_types = array_values(array_diff(array_map('sanitize_key', rvy_revision_statuses()), ['future-revision']));
+	$after = 0;
+	do {
+		$workflow_clause = $mime_types ? ' OR (post_mime_type IN (' . implode(',', array_fill(0, count($mime_types), '%s')) . ') AND post_status <> %s)' : '';
+		$args = $mime_types ? array_merge([$after, 'revision', 'inherit'], $mime_types, ['trash']) : [$after, 'revision', 'inherit'];
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Keyset query over known WordPress post types and prepared workflow MIME types.
+		$ids = $wpdb->get_col($wpdb->prepare("SELECT ID FROM {$wpdb->posts} WHERE ID > %d AND ((post_type = %s AND post_status = %s)$workflow_clause) ORDER BY ID ASC LIMIT 200", $args));
+		foreach ((array) $ids as $candidate_id) {
+			$after = (int) $candidate_id;
+			if (isset($authorized_future[$after]) || !rvy_scheduled_revision_summary_access($after, false)
+				|| !rvy_scheduled_revision_history_access($after)) continue;
+			rvy_scheduled_revision_portable_summary_add($rows, $store, $after, $search, ['complete', 'failed', 'canceled']);
+		}
+	} while (is_array($ids) && count($ids) === 200);
+
+	foreach ($rows as &$revision_rows) {
+		$revision_rows = array_values($revision_rows);
+		usort($revision_rows, static function($a, $b) {
+			return [$b['scheduled_timestamp'], $b['ID']] <=> [$a['scheduled_timestamp'], $a['ID']];
+		});
+	}
+	unset($revision_rows);
+	return $rows;
+}
+
+function rvy_scheduled_revision_action_rows($revision_ids = [], $search = '') {
+	if (!class_exists('ActionScheduler')) return [];
+	if (rvy_scheduled_revision_uses_summary_store()) return rvy_scheduled_revision_summary_rows($revision_ids, $search);
+	return rvy_scheduled_revision_portable_summary_rows($revision_ids, $search);
+}
+
+/**
+ * Page every execution attempt for one authorized revision, using the portable store API.
+ * Legacy and current argument formats form independent ordered ranges.
+ */
+function rvy_scheduled_revision_attempt_page($store, $revision_id, $page, $per_page = 20) {
+	$ranges = [];
+	$total = 0;
+	foreach (rvy_scheduled_revision_argument_sets($revision_id) as $arguments) {
+		$query = ['hook' => 'publish_revision_rvy_action_scheduler', 'args' => $arguments];
+		$count = (int) $store->query_actions($query, 'count');
+		$ranges[] = [$query, $count];
+		$total += $count;
+	}
+	$pages = max(1, (int) ceil($total / $per_page));
+	$page = max(1, min($pages, (int) $page));
+	$offset = ($page - 1) * $per_page;
+	$remaining = $per_page;
+	$ids = [];
+	foreach ($ranges as [$query, $count]) {
+		if ($offset >= $count) {
+			$offset -= $count;
 			continue;
 		}
-		if ( is_a( $action, 'ActionScheduler_NullAction' ) ) continue;
-		$status = $store->get_status( $action_id );
-		$args = $action->get_args();
-		$revision_id = isset( $args['revision_id'] ) ? (int) $args['revision_id'] : (int) reset( $args );
-		if ( ! $revision_id ) continue;
-		if ( ! isset( $accessible_future_ids[$revision_id] ) ) {
-			$revision = get_post( $revision_id );
-			if ( ! $revision || 'revision' !== $revision->post_type || 'inherit' !== $revision->post_status ) continue;
-			$parent_id = (int) $revision->post_parent;
-			if ( ! $parent_id || ! rvy_can_read_post( $revision_id ) || ! rvy_can_read_post( $parent_id ) ) continue;
-			if ( rvy_get_option( 'revisor_hide_others_revisions' ) && ! rvy_is_post_author( $revision ) && ! rvy_is_full_editor( $parent_id )
-				&& ! current_user_can( 'list_others_revisions' ) && ! current_user_can( 'preview_others_revisions' ) ) continue;
-		}
-		$rows[$revision_id][] = [
-			'ID' => (int) $action_id,
-			'hook' => $action->get_hook(),
-			'status_name' => $status,
-			'status' => isset( $labels[$status] ) ? $labels[$status] : $status,
-			'args' => $args,
-			'schedule' => $action->get_schedule(),
-		];
+		$limit = min($remaining, $count - $offset);
+		$orderby = 'ActionScheduler_DBStore' === get_class($store) ? 'action_id' : 'date';
+		$action_ids = $store->query_actions($query + ['per_page' => $limit, 'offset' => $offset, 'orderby' => $orderby, 'order' => 'DESC']);
+		$ids = array_merge($ids, array_map('intval', $action_ids));
+		$remaining -= $limit;
+		$offset = 0;
+		if (!$remaining) break;
 	}
-	return $rows;
+	return ['ids' => array_values(array_unique($ids)), 'total' => $total, 'page' => $page, 'pages' => $pages];
+}
+
+/** Authenticated, revision-bound history dialog. No global scheduler actions or logs are exposed. */
+function rvy_ajax_scheduled_revision_history() {
+	$revision_id = isset($_POST['revision_id']) && is_scalar($_POST['revision_id']) ? absint($_POST['revision_id']) : 0;
+	check_ajax_referer('rvy_scheduled_revision_history_' . $revision_id);
+	if (!$revision_id || !class_exists('ActionScheduler') || !rvy_scheduled_revision_history_access($revision_id)) {
+		wp_send_json_error(['message' => __('Permission denied.', 'revisionary')], 403);
+	}
+	$page = isset($_POST['history_page']) && is_scalar($_POST['history_page']) ? absint($_POST['history_page']) : 1;
+	$requested_action = isset($_POST['action_id']) && is_scalar($_POST['action_id']) ? absint($_POST['action_id']) : 0;
+	try {
+		$store = ActionScheduler::store();
+		$result = rvy_scheduled_revision_attempt_page($store, $revision_id, $page);
+		$labels = $store->get_status_labels();
+		$attempts = [];
+		$logs = [];
+		$selected = 0;
+		$selected_details = [];
+		foreach ($result['ids'] as $action_id) {
+			$action = $store->fetch_action($action_id);
+			if (is_a($action, 'ActionScheduler_NullAction') || 'publish_revision_rvy_action_scheduler' !== $action->get_hook()
+				|| $revision_id !== rvy_scheduling_log_revision_id(['args' => $action->get_args()])) continue;
+			$state = $store->get_status($action_id);
+			$date = $action->get_schedule()->get_date();
+			$attempts[] = [
+				'id' => $action_id, 'status' => $labels[$state] ?? $state,
+				'date' => $date ? wp_date(get_option('date_format') . ' ' . get_option('time_format'), $date->getTimestamp()) : '',
+			];
+			// Only a selected attempt on this authorized page may load its log.
+			if ($requested_action === $action_id) {
+				$selected = $action_id;
+				$selected_details = ['hook' => $action->get_hook(), 'arguments' => wp_json_encode($action->get_args())];
+				foreach (ActionScheduler::logger()->get_logs($action_id) as $entry) {
+					$logs[] = ['date' => $entry->get_date()->format('Y-m-d H:i:s O'), 'message' => $entry->get_message()];
+				}
+			}
+		}
+		wp_send_json_success([
+			'attempts' => $attempts, 'page' => $result['page'], 'pages' => $result['pages'],
+			'total' => $result['total'], 'selected' => $selected, 'selected_details' => $selected_details, 'logs' => $logs,
+		]);
+	} catch (Exception $e) {
+		wp_send_json_error(['message' => __('Unable to load scheduling history.', 'revisionary')], 500);
+	}
+}
+add_action('wp_ajax_rvy_scheduled_revision_history', 'rvy_ajax_scheduled_revision_history');
+
+function rvy_scheduled_revision_history_link($revision_id, $label, $state = '') {
+	return '<a href="#" class="rvy-scheduled-history-open rvy-action-status rvy-action-status--'
+		. esc_attr(sanitize_html_class($state)) . '" data-revision="' . (int) $revision_id . '" data-nonce="'
+		. esc_attr(wp_create_nonce('rvy_scheduled_revision_history_' . (int) $revision_id)) . '" role="button" aria-haspopup="dialog" title="'
+		. esc_attr__('Click to view scheduling log.', 'revisionary') . '">' . esc_html($label)
+		. '<span class="screen-reader-text"> ' . esc_html__('(view scheduling log)', 'revisionary') . '</span></a>';
 }
 
 /** Display the current WP-Cron schedule, without inventing execution history. */
@@ -612,7 +689,8 @@ function rvy_scheduled_revision_publication_cell( $row, $revision_id ) {
     if ($revision && 'future-revision' === $revision->post_mime_type
         && rvy_use_wp_cron_for_revision_publication()
         && (empty($row) || ($events && 'pending' !== $row['status_name'] && in_array($view, ['pending', 'all'], true)))) {
-        return rvy_scheduled_revision_wp_cron_cell($revision, $events);
+        return rvy_scheduled_revision_wp_cron_cell($revision, $events)
+            . ($row ? ' ' . rvy_scheduled_revision_history_link($revision_id, __('Scheduling Log', 'revisionary')) : '');
     }
 
 	if ( empty( $row ) ) {
@@ -632,35 +710,7 @@ function rvy_scheduled_revision_publication_cell( $row, $revision_id ) {
 	}
 	$status_label = ( 'pending' === $row['status_name'] ) ? esc_html__( 'Scheduled', 'revisionary' ) : $row['status'];
 
-	// Fetch logs only when the user opens a row on this same authorized, paginated screen.
-	// The request parameter selects a visible revision, not an arbitrary scheduler action.
-	$requested_revision = isset($_GET['rvy_schedule_log']) && is_scalar($_GET['rvy_schedule_log']) ? absint($_GET['rvy_schedule_log']) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display of an already authorized row.
-	if ((int) $revision_id !== $requested_revision) {
-		return '<a href="' . esc_url(add_query_arg('rvy_schedule_log', (int) $revision_id)) . '" class="rvy-action-status rvy-action-status--'
-			. esc_attr(sanitize_html_class($row['status_name'])) . '" title="' . esc_attr__('Click to view scheduling log.', 'revisionary') . '">'
-			. esc_html($status_label) . '<span class="screen-reader-text"> ' . esc_html__('(view scheduling log)', 'revisionary') . '</span></a>';
-	}
-	$row = rvy_scheduled_revision_summary_detail($row, (int) $revision_id);
-	if (!$row) return '<span aria-hidden="true">—</span>';
-	$table = rvy_get_scheduling_log_table();
-	if ( ! $table ) return esc_html( $status_label );
-	$modal_id = 'rvy-scheduled-action-' . (int) $row['ID'] . '-' . (int) $revision_id;
-	// Load the log only for the requested, visible revision.
-	$row['log_entries'] = ActionScheduler::logger()->get_logs( (int) $row['ID'] );
-	$log_html = $table->column_log_entries( $row );
-	$log_html = preg_replace( '#^\s*<ol>|</ol>\s*$#', '', $log_html );
-	$log_html = preg_replace( '#<li([^>]*)>#', '<div class="rvy-scheduled-action-log-entry"$1>', $log_html );
-	$log_html = str_replace( '</li>', '</div>', $log_html );
-	$log_html = preg_replace( '#</?strong[^>]*>#', '', $log_html );
-	$details = '<dl class="rvy-scheduled-action-details">'
-		. '<dt>' . esc_html__( 'Hook', 'revisionary' ) . '</dt><dd><code>' . esc_html( $row['hook'] ) . '</code></dd>'
-		. '<dt>' . esc_html__( 'Arguments', 'revisionary' ) . '</dt><dd>' . $table->column_args( $row ) . '</dd>'
-		. '<dt>' . esc_html__( 'Scheduled Date', 'revisionary' ) . '</dt><dd>' . $table->column_schedule( $row ) . '</dd>'
-		. '<dt>' . esc_html__( 'Log', 'revisionary' ) . '</dt><dd><div class="rvy-scheduled-action-log">' . $log_html . '</div></dd></dl>';
-	return '<a href="#' . esc_attr( $modal_id ) . '" class="rvy-publication-modal-open rvy-action-status rvy-action-status--' . esc_attr( sanitize_html_class( $row['status_name'] ) ) . '" data-modal="' . esc_attr( $modal_id )
-		. '" data-rvy-open-log="1" title="' . esc_attr__( 'Click to view scheduling log.', 'revisionary' ) . '" role="button" aria-haspopup="dialog">'
-		. esc_html( $status_label ) . '<span class="screen-reader-text"> ' . esc_html__( '(view scheduling log)', 'revisionary' ) . '</span></a><div id="' . esc_attr( $modal_id ) . '" class="rvy-scheduled-action-modal" title="'
-		. esc_attr__( 'Scheduled Revision Publication', 'revisionary' ) . '" hidden>' . $details . '</div>';
+	return rvy_scheduled_revision_history_link($revision_id, $status_label, $row['status_name']);
 }
 
 function rvy_scheduled_revisions_modal_ui() {
@@ -669,7 +719,102 @@ function rvy_scheduled_revisions_modal_ui() {
 	.rvy-scheduled-action-details{display:grid;grid-template-columns:max-content 1fr;gap:8px 14px}.rvy-scheduled-action-details dt{font-weight:600}.rvy-scheduled-action-details dd{margin:0;min-width:0;overflow-wrap:anywhere}.rvy-scheduled-action-details ul{margin-top:0}.rvy-scheduled-action-log-entry{margin:0 0 12px;padding:0;font-weight:400}.rvy-scheduled-action-log-entry:last-child{margin-bottom:0}.rvy-scheduled-action-modal{max-width:760px}.rvy-scheduled-action-dialog,.rvy-scheduled-action-dialog .ui-dialog-content{background:#fff}.rvy-scheduled-action-dialog .ui-dialog-titlebar,.rvy-scheduled-action-dialog .rvy-scheduled-action-details,.rvy-scheduled-action-dialog .rvy-scheduled-action-log-entry{background:transparent}
 	</style>
 	<script>
-	jQuery(function($){$(document).on('click','.rvy-publication-modal-open',function(event){event.preventDefault();var id=$(this).data('modal'),$modal=$('#'+id);$modal.removeAttr('hidden').dialog({dialogClass:'rvy-scheduled-action-dialog',modal:true,width:Math.min(760,$(window).width()-40),maxHeight:$(window).height()-60,close:function(){$modal.attr('hidden','hidden').dialog('destroy');}});});$(document).on('keydown','.rvy-publication-modal-open',function(event){if(' '===event.key){event.preventDefault();$(this).trigger('click');}});$('.rvy-publication-modal-open[data-rvy-open-log="1"]').first().trigger('click');});
+	jQuery(function($) {
+		var labels = <?php echo wp_json_encode([
+			'title' => __('Scheduling Log', 'revisionary'),
+			'loading' => __('Loading…', 'revisionary'),
+			'error' => __('Unable to load scheduling history.', 'revisionary'),
+			'empty' => __('No scheduling attempts found.', 'revisionary'),
+			'id' => __('Action ID', 'revisionary'),
+			'status' => __('Publication', 'revisionary'),
+			'date' => __('Scheduled Date', 'revisionary'),
+			'log' => __('Log', 'revisionary'),
+			'hook' => __('Hook', 'revisionary'),
+			'arguments' => __('Arguments', 'revisionary'),
+			'noLog' => __('No log entries.', 'revisionary'),
+			'previous' => __('Previous', 'revisionary'),
+			'next' => __('Next', 'revisionary'),
+		], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON-encoded translation strings for inline JavaScript. ?>;
+
+		function dialogOptions(close) {
+			return {dialogClass: 'rvy-scheduled-action-dialog', modal: true, width: Math.min(760, $(window).width() - 40), maxHeight: $(window).height() - 60, close: close};
+		}
+		$(document).on('click', '.rvy-publication-modal-open', function(event) {
+			event.preventDefault();
+			var $modal = $('#' + $(this).data('modal'));
+			$modal.removeAttr('hidden').dialog(dialogOptions(function() {
+				$modal.attr('hidden', 'hidden').dialog('destroy');
+			}));
+		});
+		$(document).on('click', '.rvy-scheduled-history-open', function(event) {
+			event.preventDefault();
+			var $source = $(this), revision = $source.data('revision'), nonce = $source.data('nonce'), request;
+			var $dialog = $('<div>').attr('title', labels.title).appendTo(document.body);
+			$dialog.dialog(dialogOptions(function() {
+				if (request) request.abort();
+				$dialog.dialog('destroy').remove();
+				$source.trigger('focus');
+			}));
+			function load(page, actionId) {
+				$dialog.empty().append($('<p>').attr('role', 'status').text(labels.loading));
+				request = $.ajax({url: ajaxurl, method: 'POST', dataType: 'json', data: {
+					action: 'rvy_scheduled_revision_history', revision_id: revision, _ajax_nonce: nonce,
+					history_page: page, action_id: actionId || 0
+				}}).done(function(response) {
+					if (!response || !response.success || !response.data) {
+						$dialog.empty().append($('<p>').attr('role', 'alert').text(labels.error));
+						return;
+					}
+					var result = response.data;
+					$dialog.empty();
+					if (!result.attempts.length) $dialog.append($('<p>').text(labels.empty));
+					else {
+						var $table = $('<table>').addClass('widefat striped');
+						var $header = $('<tr>');
+						[labels.id, labels.status, labels.date, labels.log].forEach(function(label) {
+							$header.append($('<th>').attr('scope', 'col').text(label));
+						});
+						$table.append($('<thead>').append($header));
+						var $body = $('<tbody>');
+						result.attempts.forEach(function(attempt) {
+							var $row = $('<tr>').append($('<td>').text(attempt.id), $('<td>').text(attempt.status), $('<td>').text(attempt.date));
+							var $button = $('<button>').attr({type: 'button', 'aria-label': labels.log + ' #' + attempt.id}).addClass('button').text(labels.log);
+							$button.on('click', function() { load(result.page, attempt.id); });
+							$row.append($('<td>').append($button));
+							$body.append($row);
+						});
+						$dialog.append($table.append($body));
+					}
+					var $previous = $('<button>').attr('type', 'button').addClass('button').text(labels.previous).prop('disabled', result.page <= 1);
+					var $next = $('<button>').attr('type', 'button').addClass('button').text(labels.next).prop('disabled', result.page >= result.pages);
+					$previous.on('click', function() { load(result.page - 1); });
+					$next.on('click', function() { load(result.page + 1); });
+					$dialog.append($('<p>').append($previous, ' ' + result.page + ' / ' + result.pages + ' ', $next));
+					if (result.selected) {
+						$dialog.append($('<h3>').text(labels.log + ' #' + result.selected));
+						$dialog.append($('<dl>').addClass('rvy-scheduled-action-details').append(
+							$('<dt>').text(labels.hook), $('<dd>').text(result.selected_details.hook),
+							$('<dt>').text(labels.arguments), $('<dd>').text(result.selected_details.arguments)
+						));
+						var $logs = $('<div>').addClass('rvy-scheduled-action-log');
+						if (!result.logs.length) $logs.append($('<p>').text(labels.noLog));
+						result.logs.forEach(function(entry) {
+							$logs.append($('<div>').addClass('rvy-scheduled-action-log-entry').append(
+								$('<strong>').text(entry.date), $('<br>'), document.createTextNode(entry.message)
+							));
+						});
+						$dialog.append($logs);
+					}
+				}).fail(function(xhr, status) {
+					if (status !== 'abort') $dialog.empty().append($('<p>').attr('role', 'alert').text(labels.error));
+				});
+			}
+			load(1);
+		});
+		$(document).on('keydown', '.rvy-publication-modal-open, .rvy-scheduled-history-open', function(event) {
+			if (' ' === event.key) { event.preventDefault(); $(this).trigger('click'); }
+		});
+	});
 	</script>
 	<?php
 }
