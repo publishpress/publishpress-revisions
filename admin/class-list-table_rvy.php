@@ -1234,7 +1234,14 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 			}
 		}
 
-		$action_rows = function_exists( 'rvy_scheduled_revision_action_rows' ) ? rvy_scheduled_revision_action_rows(array_keys($future_posts)) : [];
+		// Use the same revision/parent visibility policy for the inventory and its totals.
+		if (function_exists('rvy_scheduled_revision_summary_access')) {
+			$future_posts = array_filter($future_posts, static function($revision) {
+				return rvy_scheduled_revision_summary_access((int) $revision->ID, true);
+			});
+		}
+		$search = ! empty( $_REQUEST['s'] ) ? strtolower( sanitize_text_field( wp_unslash( $_REQUEST['s'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$action_rows = function_exists( 'rvy_scheduled_revision_action_rows' ) ? rvy_scheduled_revision_action_rows(array_keys($future_posts), $search) : [];
 		$permitted_parent_ids = [];
 		if ( ! is_content_administrator_rvy() && $this->published_post_ids_query ) {
 			// This is the same Permissions-filtered parent-post query used by the normal Revisionary list.
@@ -1260,7 +1267,6 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 			$candidates[$post->ID] = $post;
 		}
 
-		$search = ! empty( $_REQUEST['s'] ) ? strtolower( sanitize_text_field( wp_unslash( $_REQUEST['s'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$requested_status = ! empty( $_REQUEST['action_status'] ) ? sanitize_key( $_REQUEST['action_status'] ) : 'pending'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$valid_statuses = ['canceled', 'complete', 'failed', 'pending'];
 		if ( 'all' === $requested_status ) {
@@ -1352,6 +1358,7 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 		if ( ! $search ) return true;
 		$haystack = strtolower( $post->ID . ' ' . $post->post_title . ' ' . wp_strip_all_tags( $post->post_content ) );
 		foreach ( $rows as $row ) {
+			if (!empty($row['search_match'])) return true;
 			$haystack .= ' ' . strtolower( $row['ID'] . ' ' . $row['hook'] . ' ' . wp_json_encode( $row['args'] ) );
 		}
 		return false !== strpos( $haystack, $search );
@@ -1430,6 +1437,7 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 
 	private function scheduled_action_time( $post ) {
 		$row = isset( $this->scheduled_action_rows[$post->ID] ) ? $this->scheduled_action_rows[$post->ID] : [];
+		if (isset($row['scheduled_timestamp'])) return (int) $row['scheduled_timestamp'];
 		if ( empty( $row['schedule'] ) ) {
 			return 0;
 		}
