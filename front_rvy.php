@@ -255,11 +255,27 @@ class RevisionaryFront {
 	}
 
 	function actSetQueriedObject(&$query) {
-		if ($post_id = rvy_detect_post_id()) {
-			if (rvy_in_revision_workflow($post_id) || wp_is_post_revision($post_id)) {
-				$query->queried_object = get_post($post_id);
-				$query->queried_object_id = $post_id;
-			}
+		if (!$query->is_main_query()) {
+			return;
+		}
+
+		$post_id = (int) $query->get('p');
+		$page_id = (int) $query->get('page_id');
+		// Conflicting IDs leave the queried object up to WordPress.
+		if ($post_id && $page_id && $post_id !== $page_id) {
+			return;
+		}
+
+		$revision_id = $page_id ?: $post_id;
+		if (!$revision_id || $revision_id !== (int) rvy_detect_post_id()) {
+			return;
+		}
+
+		$revision = get_post($revision_id);
+		if ($revision && (rvy_in_revision_workflow($revision) || wp_is_post_revision($revision))
+			&& rvy_can_read_revision_and_parent($revision_id)) {
+			$query->queried_object = $revision;
+			$query->queried_object_id = $revision_id;
 		}
 	}
 
@@ -276,11 +292,8 @@ class RevisionaryFront {
 			return;
 		}
 
-		$parent = get_post($revision->post_parent);
-		$authorized = $parent && is_user_logged_in()
-			&& (rvy_can_read_post($revision_id) || current_user_can('edit_post', $parent->ID));
-		if (!$authorized) {
-			// Prevent an explicit status query from exposing archives to guests.
+		if (!rvy_can_read_revision_and_parent($revision_id)) {
+			// Prevent an explicit status query from exposing unauthorized history.
 			$query->set('p', 0);
 			$query->set('page_id', 0);
 			$query->set('attachment_id', 0);

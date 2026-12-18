@@ -25,6 +25,11 @@
 	const { __, _n, sprintf } = i18n;
 	const { RichTextData, applyFormat, concat, create, getFormatType, registerFormatType, slice } = richText;
 	const classicDiff = window.VisualPostCompareClassicDiff || null;
+	const tooltipByNode = new WeakMap();
+	const formatSummaryByNode = new WeakMap();
+	const linkChangesByNode = new WeakMap();
+	const tooltipSelector = '[data-visual-post-compare-tooltip-ready]';
+	const classicMetadataAttribute = 'data-visual-post-compare-diff-id';
 
 	const CONSENT = 'I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.';
 	let parseRawBlock = null;
@@ -532,7 +537,7 @@
         return chars <= 50 && words <= 10;
     }
 
-	function pairSimilarBlocks(rawBlocks, enableClassicGranularDiff = false) {
+	function pairSimilarBlocks(rawBlocks, enableClassicGranularDiff, registerClassicMetadata) {
 		const removed = [];
 		const added = [];
 		rawBlocks.forEach((block, index) => {
@@ -592,7 +597,8 @@
 					? classicDiff.markHtmlFormattingChanges(
 						best.block,
 						rem.block,
-						(previousText, currentText) => diffTokens(tokenize(previousText), tokenize(currentText))
+						(previousText, currentText) => diffTokens(tokenize(previousText), tokenize(currentText)),
+						registerClassicMetadata
 					)
 					: null;
 				const imageOnlyDiff = enableClassicGranularDiff && classicDiff
@@ -631,7 +637,7 @@
 		}).filter(Boolean);
 	}
 
-	function diffRawBlocks(currentRaw, previousRaw, enableClassicGranularDiff = false) {
+	function diffRawBlocks(currentRaw, previousRaw, enableClassicGranularDiff, registerClassicMetadata) {
 		const currentSignatures = currentRaw.map(
 			(rawBlock) => rawSignature(rawBlock, enableClassicGranularDiff)
 		);
@@ -662,7 +668,8 @@
 					innerBlocks: diffRawBlocks(
 						current.innerBlocks || [],
 						previous.innerBlocks || [],
-						enableClassicGranularDiff
+						enableClassicGranularDiff,
+						registerClassicMetadata
 					),
 				});
 			} else if (j < currentRaw.length && (i >= previousRaw.length || table[i][j + 1] > table[i + 1][j])) {
@@ -672,7 +679,7 @@
 			}
 		}
 
-		return pairSimilarBlocks(result, enableClassicGranularDiff);
+		return pairSimilarBlocks(result, enableClassicGranularDiff, registerClassicMetadata);
 	}
 
 	function applyDiffToBlock(currentBlock, previousBlock, diffStatus, diffNestedAttributes = false) {
@@ -945,7 +952,7 @@
 		});
 	}
 
-	function diffRevisionContent(currentContent, previousContent) {
+	function diffRevisionContent(currentContent, previousContent, classicMetadata) {
 		if (typeof grammarParse !== 'function' || typeof parseRawBlock !== 'function') {
 			throw new Error(__('WordPress 7.0 block revision parser APIs are unavailable.', 'revisionary'));
 		}
@@ -968,7 +975,19 @@
 			currentRaw = normalizeBlockEditorRawBlocks(currentRaw);
 			previousRaw = normalizeBlockEditorRawBlocks(previousRaw);
 		}
-		const mergedRaw = diffRawBlocks(currentRaw, previousRaw, isClassicComparison);
+		// Only an opaque key crosses Classic block serialization. The values stay outside the markup.
+		const classicKeysByNode = new WeakMap();
+		const registerClassicMetadata = (node, fields) => {
+			let key = classicKeysByNode.get(node);
+			if (!key) {
+				const random = window.crypto.getRandomValues(new Uint32Array(4));
+				key = Array.from(random, (value) => value.toString(16).padStart(8, '0')).join('');
+				classicKeysByNode.set(node, key);
+				node.setAttribute(classicMetadataAttribute, key);
+			}
+			classicMetadata.set(key, { ...classicMetadata.get(key), ...fields });
+		};
+		const mergedRaw = diffRawBlocks(currentRaw, previousRaw, isClassicComparison, registerClassicMetadata);
 
 		const parsedBlocks = mergedRaw.map((rawBlock) => {
 			// The grammar parser can emit whitespace-only freeform entries between
@@ -1252,7 +1271,7 @@
 	function enablePreviewTextSelection(preview) {
 		if (!preview) return;
 		Array.from(preview.querySelectorAll('[inert]')).forEach((element) => {
-			if (!(element.textContent || '').trim() && !element.querySelector('img, a, [data-visual-post-compare-tooltip]')) return;
+			if (!(element.textContent || '').trim() && !element.querySelector('img, a, .visual-post-compare-line-break-diff')) return;
 			element.removeAttribute('inert');
 			element.setAttribute('data-visual-post-compare-text-selectable', 'true');
 			if (element.hasAttribute('tabindex')) element.setAttribute('tabindex', '-1');
@@ -1372,12 +1391,18 @@
 		cancelHideDiffTooltip();
 		const tooltip = ensureTooltipElement();
 		if (!tooltip || !target || !caption) return;
+		setNodeTooltip(target, caption);
 		if (tooltipTarget && tooltipTarget !== target) {
 			tooltipTarget.classList.remove('is-diff-tooltip-active');
 		}
 		const text = tooltip.querySelector('.tooltip-text > span');
 		if (text) {
-			text.innerHTML = caption;
+			text.replaceChildren(...tooltipChildren(caption, (tag, children, className) => {
+				const element = document.createElement(tag);
+				if (className) element.className = className;
+				element.append(...children);
+				return element;
+			}));
 			text.style.whiteSpace = 'pre-line';
 		}
 		tooltipTarget = target;
@@ -1437,10 +1462,63 @@
 		).length;
 	}
 
-	function escapeTooltipText(value) {
-		const element = document.createElement('span');
-		element.textContent = String(value || '');
-		return element.innerHTML;
+	// Only the translation template can supply emphasis. Inserted values stay text.
+	function tooltipParts(template, ...values) {
+		let index = 0;
+		let bold = null;
+		const parts = [];
+		template.split(/(<b>|<\/b>|%%|%(?:\d+\$)?s)/).filter(Boolean).forEach((token) => {
+			if (token === '<b>') {
+				bold = [];
+				parts.push({ bold });
+				return;
+			}
+			if (token === '</b>') {
+				bold = null;
+				return;
+			}
+			const match = /^%(?:(\d+)\$)?s$/.exec(token);
+			const value = match ? values[match[1] ? Number(match[1]) - 1 : index++] : (token === '%%' ? '%' : token);
+			(bold || parts).push(...(Array.isArray(value) ? value : [String(value ?? '')]));
+		});
+		return parts;
+	}
+
+	function tooltipChildren(caption, makeElement) {
+		if (typeof caption === 'string') return [caption];
+		const render = (parts) => parts.map((part) => typeof part === 'string'
+			? part : makeElement('b', render(part.bold)));
+		const children = render(caption.parts);
+		if (caption.details.length) {
+			const lines = caption.details.flatMap((line, index) => index
+				? [makeElement('br', []), '• ' + line] : ['• ' + line]);
+			children.push(makeElement('span', lines, 'visual-post-compare-tooltip-details'));
+		}
+		return children;
+	}
+
+	function tooltipSidebar(caption) {
+		return el('div', { className: 'visual-post-compare-revision__classic-info-text' },
+			...tooltipChildren(caption, (tag, children, className) =>
+				el(tag, className ? { className } : null, ...children)
+			)
+		);
+	}
+
+	function setNodeTooltip(node, caption) {
+		if (!node) return;
+		tooltipByNode.set(node, caption);
+		node.setAttribute('data-visual-post-compare-tooltip-ready', '');
+	}
+
+	function restoreClassicDiffMetadata(preview, metadata) {
+		if (!metadata || !metadata.size) return;
+		preview.querySelectorAll('[' + classicMetadataAttribute + ']').forEach((node) => {
+			const fields = metadata.get(node.getAttribute(classicMetadataAttribute));
+			if (!fields) return;
+			if (fields.formatSummary) formatSummaryByNode.set(node, fields.formatSummary);
+			if (fields.linkChanges) linkChangesByNode.set(node, fields.linkChanges);
+		});
 	}
 
 	function tooltipContext(isPastRevision) {
@@ -1450,7 +1528,7 @@
 	}
 
 	function tooltipCaption(action, subject, isPastRevision, details = [], historicalComparison = false) {
-		const hasDetails = details.length > 0;
+		const punctuation = details.length ? ':' : '.';
 		if (historicalComparison) {
 			const historicalActions = {
 				add: __('added', 'revisionary'),
@@ -1459,30 +1537,18 @@
 				change: __('changed', 'revisionary'),
 			};
 			const historicalAction = historicalActions[String(action || '').toLowerCase()] || __('changed', 'revisionary');
-			const historicalLead = sprintf(
-				__('This %1$s was <b>%2$s</b>%3$s', 'revisionary'),
-				escapeTooltipText(subject),
-				escapeTooltipText(historicalAction),
-				hasDetails ? ':' : '.'
-			);
-			return historicalLead + (hasDetails
-				? '<span class="visual-post-compare-tooltip-details">'
-					+ details.map((detail) => '• ' + escapeTooltipText(detail)).join('<br>')
-					+ '</span>'
-				: '');
+			return {
+				parts: tooltipParts(__('This %1$s was <b>%2$s</b>%3$s', 'revisionary'), subject, historicalAction, punctuation),
+				details,
+			};
 		}
-		const lead = sprintf(
-			__('%1$s will <b>%2$s</b> this %3$s%4$s', 'revisionary'),
-			escapeTooltipText(tooltipContext(isPastRevision)),
-			escapeTooltipText(action),
-			escapeTooltipText(subject),
-			hasDetails ? ':' : '.'
-		);
-		return lead + (hasDetails
-			? '<span class="visual-post-compare-tooltip-details">'
-				+ details.map((detail) => '• ' + escapeTooltipText(detail)).join('<br>')
-				+ '</span>'
-			: '');
+		return {
+			parts: tooltipParts(
+				__('%1$s will <b>%2$s</b> this %3$s%4$s', 'revisionary'),
+				tooltipContext(isPastRevision), action, subject, punctuation
+			),
+			details,
+		};
 	}
 
 	function semanticFormatParts(summary) {
@@ -1522,15 +1588,15 @@
 		const context = isPastRevision
 			? __('Revision restore', 'revisionary')
 			: __('Revision publication', 'revisionary');
-		const changes = parts.map((part) => sprintf(
-			__('<b>%1$s</b> %2$s', 'revisionary'),
-			escapeTooltipText(part.action),
-			escapeTooltipText(part.subject)
-		));
+		const changes = parts.map((part) => tooltipParts(__('<b>%1$s</b> %2$s', 'revisionary'), part.action, part.subject));
 		const changeList = changes.length === 1
 			? changes[0]
-			: sprintf(__('%1$s and %2$s', 'revisionary'), changes.slice(0, -1).join(', '), changes[changes.length - 1]);
-		return sprintf(__('%1$s will %2$s.', 'revisionary'), escapeTooltipText(context), changeList);
+			: tooltipParts(
+				__('%1$s and %2$s', 'revisionary'),
+				changes.slice(0, -1).flatMap((change, index) => index ? [', ', ...change] : change),
+				changes[changes.length - 1]
+			);
+		return { parts: tooltipParts(__('%1$s will %2$s.', 'revisionary'), context, changeList), details: [] };
 	}
 
 	function individualDiffTooltip(node, definition, isPastRevision, historicalComparison = false) {
@@ -1539,14 +1605,15 @@
 		if (node.classList.contains('visual-post-compare-line-break-diff')) {
 			subject = __('line break', 'revisionary');
 		}
-		if (definition[0] === 'text-modified' && node.dataset.visualPostCompareFormatSummary) {
+		const formatSummary = formatSummaryByNode.get(node);
+		if (definition[0] === 'text-modified' && formatSummary) {
 			const semanticTooltip = semanticFormatTooltip(
-				node.dataset.visualPostCompareFormatSummary,
+				formatSummary,
 				isPastRevision,
 				historicalComparison
 			);
 			if (semanticTooltip) return semanticTooltip;
-			const summaryLines = node.dataset.visualPostCompareFormatSummary.split(/\r?\n/)
+			const summaryLines = formatSummary.split(/\r?\n/)
 				.map((line) => line.trim())
 				.filter(Boolean);
 			if (summaryLines.length && /:$/.test(summaryLines[0])) summaryLines.shift();
@@ -1695,7 +1762,7 @@
 				if (target !== unit && unit.classList.contains('is-revision-modified')) {
 					unit.classList.remove('is-revision-modified', 'is-revision-changed');
 					delete unit.dataset.visualPostCompareContainerDiff;
-					delete unit.dataset.visualPostCompareTooltip;
+					tooltipByNode.delete(unit);
 				}
 				if (gallery) target.dataset.visualPostCompareContainerType = 'gallery';
 				target.classList.add('is-revision-modified', 'is-shortcode-diff-container');
@@ -1716,7 +1783,7 @@
 					'is-diff-tooltip-active'
 				);
 				delete modified.dataset.visualPostCompareContainerDiff;
-				delete modified.dataset.visualPostCompareTooltip;
+				tooltipByNode.delete(modified);
 			});
 		});
 	}
@@ -1724,12 +1791,12 @@
 	function applyAddedRemovedLinkMetadata(preview) {
 		if (!preview) return;
 		Array.from(preview.querySelectorAll('a')).forEach((link) => {
-			if (link.dataset.visualPostCompareLinkAttributes) return;
+			if (linkChangesByNode.has(link)) return;
 			const removed = link.closest('.revision-diff-removed, .is-revision-removed');
 			const added = link.closest('.revision-diff-added, .is-revision-added');
 			if (!removed && !added) return;
 			const url = link.getAttribute('href') || '';
-			link.dataset.visualPostCompareLinkAttributes = JSON.stringify([{
+			linkChangesByNode.set(link, [{
 				label: 'url:',
 				current: added ? url : '',
 				previous: removed ? url : '',
@@ -1754,7 +1821,7 @@
 				if (!hasIndividualChange && !hasUnrepresentedChange) {
 					container.classList.remove('is-revision-modified', 'is-revision-changed');
 					delete container.dataset.visualPostCompareContainerDiff;
-					delete container.dataset.visualPostCompareTooltip;
+					tooltipByNode.delete(container);
 				}
 			});
 		}
@@ -1762,31 +1829,31 @@
 			if (node.closest('.visual-post-compare-revision__post-title')) return;
 			const definition = classifyDiffNode(node);
 			if (definition) {
-				node.dataset.visualPostCompareTooltip = individualDiffTooltip(
+				setNodeTooltip(node, individualDiffTooltip(
 					node,
 					definition,
 					isPastRevision,
 					historicalComparison
-				);
+				));
 				if (config.tooltipsEnabled) node.removeAttribute('title');
 			}
 		});
 		Array.from(preview.querySelectorAll('.is-revision-modified')).forEach((container) => {
 			if (container.matches('.visual-post-compare-revision__post-title')) return;
 			container.dataset.visualPostCompareContainerDiff = 'true';
-			container.dataset.visualPostCompareTooltip = modifiedContainerSummary(container, blockIndex, isPastRevision, historicalComparison);
+			setNodeTooltip(container, modifiedContainerSummary(container, blockIndex, isPastRevision, historicalComparison));
 		});
 		Array.from(preview.querySelectorAll('.is-revision-added')).forEach((container) => {
 			container.dataset.visualPostCompareContainerDiff = 'true';
-			container.dataset.visualPostCompareTooltip = addedOrRemovedContainerSummary(
+			setNodeTooltip(container, addedOrRemovedContainerSummary(
 				container, __('add', 'revisionary'), blockIndex, isPastRevision, historicalComparison
-			);
+			));
 		});
 		Array.from(preview.querySelectorAll('.is-revision-removed')).forEach((container) => {
 			container.dataset.visualPostCompareContainerDiff = 'true';
-			container.dataset.visualPostCompareTooltip = addedOrRemovedContainerSummary(
+			setNodeTooltip(container, addedOrRemovedContainerSummary(
 				container, __('remove', 'revisionary'), blockIndex, isPastRevision, historicalComparison
-			);
+			));
 		});
 	}
 
@@ -2110,12 +2177,12 @@
 				'.revision-diff-format-added, .revision-diff-format-removed, .revision-diff-format-changed'
 			);
 			if (existingMarker) {
-				existingMarker.dataset.visualPostCompareFormatSummary = summary;
+				formatSummaryByNode.set(existingMarker, summary);
 				return true;
 			}
 			const marker = document.createElement('span');
 			marker.className = 'revision-diff-format-changed';
-			marker.dataset.visualPostCompareFormatSummary = summary;
+			formatSummaryByNode.set(marker, summary);
 			const tail = node.splitText(offset);
 			tail.splitText(text.length);
 			tail.parentNode.insertBefore(marker, tail);
@@ -2129,7 +2196,7 @@
 		if (!element) return false;
 		const target = element.closest('.revision-diff-format-changed') || element;
 		target.classList.add('revision-diff-format-changed');
-		if (summary) target.dataset.visualPostCompareFormatSummary = summary;
+		if (summary) formatSummaryByNode.set(target, summary);
 		return true;
 	}
 
@@ -2152,7 +2219,7 @@
 		const formatMarker = element.closest(
 			'.revision-diff-format-added, .revision-diff-format-removed, .revision-diff-format-changed'
 		);
-		if (formatMarker && !formatMarker.dataset.visualPostCompareFormatSummary) {
+		if (formatMarker && !formatSummaryByNode.has(formatMarker)) {
 			formatMarker.classList.remove(
 				'revision-diff-format-added',
 				'revision-diff-format-removed',
@@ -2160,7 +2227,7 @@
 			);
 		}
 		element.classList.add('revision-diff-link-changed');
-		if (changes.length) element.dataset.visualPostCompareLinkAttributes = JSON.stringify(changes);
+		if (changes.length) linkChangesByNode.set(element, changes);
 		return true;
 	}
 
@@ -2169,7 +2236,7 @@
 		const marker = element.closest(
 			'.revision-diff-format-added, .revision-diff-format-removed, .revision-diff-format-changed'
 		);
-		if (!marker || marker.dataset.visualPostCompareFormatSummary) return;
+		if (!marker || formatSummaryByNode.has(marker)) return;
 		if (normalizedElementText(marker) !== normalizedElementText(element)) return;
 		marker.classList.remove(
 			'revision-diff-format-added',
@@ -2425,10 +2492,7 @@
 				BlockIcon && blockType ? el(BlockIcon, { icon: blockType.icon, showColors: true }) : null,
 				el('strong', null, (blockType && blockType.title) || block.name)
 			),
-			historicalComparison && tooltip ? el('div', {
-				className: 'visual-post-compare-revision__classic-info-text',
-				dangerouslySetInnerHTML: { __html: tooltip },
-			}) : null,
+			historicalComparison && tooltip ? tooltipSidebar(tooltip) : null,
 			changedAttributeEntries.length ? el('div', { className: 'visual-post-compare-revision__changed-attributes' },
 				el('h2', null, __('Changed attributes', 'revisionary')),
 				...changedAttributeEntries.map(([attributeName, parts]) => el(
@@ -2440,10 +2504,7 @@
 					)
 				))
 			) : (!historicalComparison && tooltip
-				? el('div', {
-					className: 'visual-post-compare-revision__classic-info-text',
-					dangerouslySetInnerHTML: { __html: tooltip },
-				})
+				? tooltipSidebar(tooltip)
 				: (hasChanges
 					? el('p', { className: 'visual-post-compare-revision__block-empty' }, __('Changes detected.', 'revisionary'))
 					: null))
@@ -2452,15 +2513,14 @@
 
 	function blockTooltipForSelection(blockWrapper, target) {
 		if (!blockWrapper) return '';
-		const closest = target && target.closest && target.closest('[data-visual-post-compare-tooltip]');
-		if (closest && blockWrapper.contains(closest)) return closest.dataset.visualPostCompareTooltip || '';
-		if (blockWrapper.dataset.visualPostCompareTooltip) return blockWrapper.dataset.visualPostCompareTooltip;
-		const container = blockWrapper.querySelector(
-			'[data-visual-post-compare-container-diff="true"][data-visual-post-compare-tooltip]'
-		);
-		if (container) return container.dataset.visualPostCompareTooltip || '';
-		const changedItem = blockWrapper.querySelector('[data-visual-post-compare-tooltip]');
-		return changedItem ? changedItem.dataset.visualPostCompareTooltip || '' : '';
+		for (let node = target; node && node !== blockWrapper && blockWrapper.contains(node); node = node.parentElement) {
+			if (tooltipByNode.has(node)) return tooltipByNode.get(node);
+		}
+		if (tooltipByNode.has(blockWrapper)) return tooltipByNode.get(blockWrapper);
+		const candidates = Array.from(blockWrapper.querySelectorAll(tooltipSelector))
+			.filter((node) => tooltipByNode.has(node));
+		const container = candidates.find((node) => node.dataset.visualPostCompareContainerDiff === 'true');
+		return tooltipByNode.get(container || candidates[0]) || '';
 	}
 
 	function classicStructuralContainer(node, preview) {
@@ -2496,10 +2556,12 @@
 				return [];
 			}
 		}
-		const nodes = [root, ...root.querySelectorAll('[data-visual-post-compare-format-summary]')];
+		const nodes = [root, ...root.querySelectorAll(
+			'.revision-diff-format-added, .revision-diff-format-removed, .revision-diff-format-changed'
+		)];
 		const rows = [];
 		const seen = new Set();
-		nodes.forEach((node) => String(node.dataset.visualPostCompareFormatSummary || '')
+		nodes.forEach((node) => String(formatSummaryByNode.get(node) || '')
 			.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).forEach((line) => {
 				let match = line.match(/^Modified html tag:\s*(.+)$/i);
 				if (match) {
@@ -2515,27 +2577,16 @@
 				if (!seen.has(key)) rows.push({ label, value: match[3] });
 				seen.add(key);
 			}));
-		const linkNodes = [root, ...root.querySelectorAll('[data-visual-post-compare-link-attributes]')]
-			.filter((node) => node.dataset.visualPostCompareLinkAttributes);
-		linkNodes.forEach((node) => {
-			try {
-				JSON.parse(node.dataset.visualPostCompareLinkAttributes).forEach((attribute) => {
-					const key = 'link|' + attribute.label + '|' + attribute.previous + '|' + attribute.current;
-					if (seen.has(key)) return;
-					rows.push({
-						label: attribute.label,
-						parts: diffValues(
-							attribute.previous,
-							attribute.current,
-							isUrlAttributeName(attribute.label)
-						),
-					});
-					seen.add(key);
-				});
-			} catch (error) {
-				// Ignore malformed transient metadata without suppressing other details.
-			}
-		});
+		const linkNodes = [root, ...root.querySelectorAll('a, .revision-diff-link-changed')];
+		linkNodes.forEach((node) => (linkChangesByNode.get(node) || []).forEach((attribute) => {
+			const key = 'link|' + attribute.label + '|' + attribute.previous + '|' + attribute.current;
+			if (seen.has(key)) return;
+			rows.push({
+				label: attribute.label,
+				parts: diffValues(attribute.previous, attribute.current, isUrlAttributeName(attribute.label)),
+			});
+			seen.add(key);
+		}));
 		return rows;
 	}
 
@@ -2570,26 +2621,16 @@
 	}
 
 	function classicInfoTooltip(root) {
-		if (!root) return '';
-		const html = root.dataset.visualPostCompareTooltip || '';
-		if (!html) return '';
-		const template = document.createElement('template');
-		template.innerHTML = html;
-		const details = template.content.querySelector('.visual-post-compare-tooltip-details');
-		if (details) {
-			const retained = details.innerHTML.split(/<br\s*\/?\s*>/i).filter((item) => !(
-				/modified html tag/i.test(item)
-				|| /attribute modified/i.test(item)
-				|| /class (?:added|removed)/i.test(item)
-			));
-			if (retained.length) details.innerHTML = retained.join('<br>');
-			else details.remove();
-		}
-		let result = template.innerHTML.trim();
-		if (!template.content.querySelector('.visual-post-compare-tooltip-details')) {
-			result = result.replace(/:\s*$/, '.');
-		}
-		return result;
+		const caption = tooltipByNode.get(root);
+		if (!caption || typeof caption === 'string' || !caption.details.length) return caption || '';
+		const details = caption.details.filter((line) => !(
+			/modified html tag|attribute modified|class (?:added|removed)/i.test(line)
+		));
+		if (details.length) return { ...caption, details };
+		const parts = caption.parts.slice();
+		const last = parts.length - 1;
+		if (typeof parts[last] === 'string') parts[last] = parts[last].replace(/:\s*$/, '.');
+		return { parts, details };
 	}
 
 	function classicInfoForNode(node, preview) {
@@ -2614,7 +2655,7 @@
 		const isAddedOrRemovedContainer = !image && !link
 			&& target.matches('.is-revision-added, .is-revision-removed');
 		return {
-			unchanged: !isAddedOrRemovedItem && !textChange && !imageDiff && !target.closest('.is-revision-modified') && !target.querySelector('.revision-diff-added,.revision-diff-removed,.is-revision-added,.is-revision-removed,.is-revision-modified,[data-visual-post-compare-tooltip]'),
+			unchanged: !isAddedOrRemovedItem && !textChange && !imageDiff && !target.closest('.is-revision-modified') && !target.querySelector('.revision-diff-added,.revision-diff-removed,.is-revision-added,.is-revision-removed,.is-revision-modified') && !Array.from(target.querySelectorAll(tooltipSelector)).some((node) => tooltipByNode.has(node)),
 			title: title || __('Info', 'revisionary'),
 			tooltip: classicInfoTooltip(target),
 			attributes: isAddedOrRemovedContainer
@@ -2633,7 +2674,7 @@
 		return el('div', { className: 'visual-post-compare-revision__block-details' },
 			el('div', { className: 'visual-post-compare-revision__block-identity' }, el('strong', null, info.title)),
 			info.tooltip
-				? el('div', { className: 'visual-post-compare-revision__classic-info-text', dangerouslySetInnerHTML: { __html: info.tooltip } })
+				? tooltipSidebar(info.tooltip)
 				: null,
 			attributes.length ? el('div', { className: 'visual-post-compare-revision__changed-attributes' },
 				el('h2', null, info.attributeCaption || __('Changed attributes', 'revisionary')),
@@ -2723,9 +2764,11 @@
 		const diffResult = useMemo(() => {
 			try {
 				const pair = hooks.applyFilters('visual_post_compare.content_pair', { current: displayedPost.content || '', previous: comparisonBase.content || '' }, displayedPost, comparisonBase);
+				const classicMetadata = new Map();
 				return {
 					isBlockEditorComparison: containsSerializedBlocks(pair.current) && containsSerializedBlocks(pair.previous),
-					blocks: diffRevisionContent(pair.current, pair.previous),
+					blocks: diffRevisionContent(pair.current, pair.previous, classicMetadata),
+					classicMetadata,
 					error: null,
 				};
 			} catch (error) {
@@ -2798,8 +2841,9 @@
 				if (activeBorderTarget) activeBorderTarget.classList.add('is-diff-border-active');
 			};
 			const tooltipTargetAtPoint = (event) => Array.from(
-				canvas.querySelectorAll('[data-visual-post-compare-tooltip]')
+				canvas.querySelectorAll(tooltipSelector)
 			).filter((target) => {
+				if (!tooltipByNode.has(target)) return false;
 				const rect = target.getBoundingClientRect();
 				return rect.width > 0 && rect.height > 0
 					&& event.clientX >= rect.left && event.clientX < rect.right
@@ -2811,12 +2855,12 @@
 			})[0] || null;
 			const tooltipMove = (event) => {
 				const target = tooltipTargetAtPoint(event);
-				if (target) showDiffTooltip(target, target.dataset.visualPostCompareTooltip);
+				if (target) showDiffTooltip(target, tooltipByNode.get(target));
 				else hideDiffTooltip();
 			};
 			const tooltipClick = (event) => {
 				const target = tooltipTargetAtPoint(event);
-				if (target) showDiffTooltip(target, target.dataset.visualPostCompareTooltip);
+				if (target) showDiffTooltip(target, tooltipByNode.get(target));
 				else hideDiffTooltip(true);
 			};
 			const borderClick = (event) => {
@@ -2932,6 +2976,7 @@
 						);
 					}
 					if (preview && !isCurrentReference) {
+						restoreClassicDiffMetadata(preview, diffResult.classicMetadata);
 						decorateBlockImageDiffs(preview, blockIndex, isBlockEditorComparison);
 						highlightShortcodeFormatContainers(preview);
 						applyDiffMetadata(
@@ -3070,7 +3115,7 @@
 					hideDiffTooltip(true);
 				}
 			};
-		}, [comparison, diffResult.blocks, isBlockEditorComparison, blockIndex, historicalComparison]);
+		}, [comparison, diffResult, isBlockEditorComparison, blockIndex, historicalComparison]);
 
 		const markerLabel = (status) => {
 			if (status === 'added') {
@@ -3102,7 +3147,6 @@
 		const presentation = comparison.presentation || {};
 		const formattedTooltipProps = (caption) => ({
 			'aria-description': caption,
-			'data-visual-post-compare-tooltip': caption,
 			onMouseEnter: (event) => showDiffTooltip(event.currentTarget, caption),
 			onMouseLeave: () => scheduleHideDiffTooltip(),
 			onFocus: (event) => showDiffTooltip(event.currentTarget, caption),
@@ -3240,7 +3284,6 @@
 			: null;
 		const viewChangesTooltip = __('Click to view changes', 'revisionary');
 		const viewChangesTooltipProps = {
-			'data-visual-post-compare-tooltip': viewChangesTooltip,
 			onMouseEnter: (event) => showDiffTooltip(event.currentTarget, viewChangesTooltip),
 			onMouseLeave: () => scheduleHideDiffTooltip(),
 			onFocus: (event) => showDiffTooltip(event.currentTarget, viewChangesTooltip),
@@ -3315,7 +3358,7 @@
 					style: { top: marker.top + '%', '--vpc-marker-height': marker.height + '%' },
 					onMouseEnter: () => showDiffTooltip(
 						marker.node,
-						marker.node.dataset.visualPostCompareTooltip || markerLabel(marker.status)
+						tooltipByNode.get(marker.node) || markerLabel(marker.status)
 					),
 					onMouseLeave: () => hideDiffTooltip(),
 					onClick: () => {
@@ -3346,7 +3389,7 @@
 						}
 						showDiffTooltip(
 							marker.node,
-							marker.node.dataset.visualPostCompareTooltip || markerLabel(marker.status)
+							tooltipByNode.get(marker.node) || markerLabel(marker.status)
 						);
 					},
 				}))
@@ -3388,9 +3431,9 @@
                             el('button', { type: 'button', className: 'visual-post-compare-revision__sidebar-toggle',
                                 'aria-label': sidebarCollapsed ? __('Show sidebar', 'revisionary') : __('Collapse sidebar', 'revisionary'),
                                 'aria-expanded': !sidebarCollapsed, 'aria-controls': 'visual-post-compare-sidebar',
-                                onMouseEnter: (event) => showDiffTooltip(event.currentTarget, escapeTooltipText(sidebarCollapsed ? __('Show sidebar', 'revisionary') : __('Collapse sidebar', 'revisionary'))),
+                                onMouseEnter: (event) => showDiffTooltip(event.currentTarget, sidebarCollapsed ? __('Show sidebar', 'revisionary') : __('Collapse sidebar', 'revisionary')),
                                 onMouseLeave: () => scheduleHideDiffTooltip(),
-                                onFocus: (event) => showDiffTooltip(event.currentTarget, escapeTooltipText(sidebarCollapsed ? __('Show sidebar', 'revisionary') : __('Collapse sidebar', 'revisionary'))),
+                                onFocus: (event) => showDiffTooltip(event.currentTarget, sidebarCollapsed ? __('Show sidebar', 'revisionary') : __('Collapse sidebar', 'revisionary')),
                                 onBlur: () => hideDiffTooltip(),
                                 onClick: () => { hideDiffTooltip(); setSidebarCollapsed(!sidebarCollapsed); },
                             }, el('span', { className: 'collapse-button-icon', 'aria-hidden': true }))
@@ -3427,9 +3470,9 @@
 											'wp-block-post-title visual-post-compare-revision__post-title',
 											titleChanged ? 'is-revision-modified' : '',
 										].filter(Boolean).join(' '),
-										'data-visual-post-compare-tooltip': titleChanged
-											? (historicalComparison ? __('This title was changed', 'revisionary') : __('Change Title', 'revisionary'))
-											: undefined,
+										ref: titleChanged ? (node) => setNodeTooltip(node,
+											historicalComparison ? __('This title was changed', 'revisionary') : __('Change Title', 'revisionary')
+										) : undefined,
 									},
 									titleChanged && currentTitle
 										? el('del', { className: 'revision-diff-removed' }, currentTitle)

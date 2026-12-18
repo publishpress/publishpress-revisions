@@ -239,16 +239,38 @@ final class Visual_Post_Compare_Dedicated_Payload_Builder {
 	}
 
 	/**
+	 * Keep comparison attributes out of editable markup without changing stored content.
+	 */
+	private static function strip_comparison_attributes( $html, $shortcode_keys = array() ) {
+		if ( false === stripos( $html, 'data-visual-post-compare-' ) || ! class_exists( '\WP_HTML_Tag_Processor' ) ) {
+			return $html;
+		}
+
+		$tags = new \WP_HTML_Tag_Processor( $html );
+		while ( $tags->next_tag() ) {
+			foreach ( $tags->get_attribute_names_with_prefix( 'data-visual-post-compare-' ) as $name ) {
+				if ( in_array( $name, array( 'data-visual-post-compare-shortcode-start', 'data-visual-post-compare-shortcode-end' ), true )
+					&& isset( $shortcode_keys[ (string) $tags->get_attribute( $name ) ] ) ) {
+					continue;
+				}
+				$tags->remove_attribute( $name );
+			}
+		}
+
+		return $tags->get_updated_html();
+	}
+
+	/**
 	 * Processes registered shortcodes in Classic Editor content for comparison.
 	 *
-	 * Block Editor content is returned verbatim so its comparison path remains
-	 * unchanged. If a shortcode callback fails, the stored content is used.
+	 * Only Classic Editor content is expanded. If a shortcode callback fails,
+	 * the sanitized input is used.
 	 *
 	 * @param WP_Post $source_post Post being serialized.
 	 * @return string
 	 */
 	private static function comparison_content( \WP_Post $source_post ) {
-		$content = Visual_Post_Compare::strip_stray_empty_blocks( $source_post->post_content );
+		$content = self::strip_comparison_attributes( Visual_Post_Compare::strip_stray_empty_blocks( $source_post->post_content ) );
 
 		if ( has_blocks( $content ) || false === strpos( $content, '[' ) || ! function_exists( 'do_shortcode' ) ) {
 			return $content;
@@ -256,13 +278,17 @@ final class Visual_Post_Compare_Dedicated_Payload_Builder {
 
 		$had_global_post = isset( $GLOBALS['post'] );
 		$global_post     = $had_global_post ? $GLOBALS['post'] : null;
-		$context_filter  = static function ( $output, $tag, $attr, $match ) {
+		$shortcode_keys  = array();
+		$context_filter  = static function ( $output, $tag, $attr, $match ) use ( &$shortcode_keys ) {
 			if ( ! is_string( $output ) || false === strpos( $output, '<' ) ) {
 				return $output;
 			}
 
+			// Nested callbacks may already have produced legitimate shortcode markers.
+			$output = self::strip_comparison_attributes( $output, $shortcode_keys );
 			$source = isset( $match[0] ) ? preg_replace( '/\s+/', ' ', trim( (string) $match[0] ) ) : '';
 			$key    = sanitize_key( $tag ) . ':' . substr( md5( $source ), 0, 12 );
+			$shortcode_keys[ $key ] = true;
 
 			return sprintf(
 				'<!-- visual-post-compare-shortcode:%1$s --><span hidden aria-hidden="true" data-visual-post-compare-shortcode-start="%1$s"></span>%2$s<span hidden aria-hidden="true" data-visual-post-compare-shortcode-end="%1$s"></span><!-- /visual-post-compare-shortcode:%1$s -->',

@@ -1444,6 +1444,10 @@ function rvy_do_revision_restore( $revision_id, $actual_revision_status = '' ) {
 }
 
 function rvy_revision_delete() {
+	if (!rvy_get_option('revision_archive_deletion')) {
+		return false;
+	}
+
 	if (!isset($_GET['revision'])) {
 		return;
 	}
@@ -1515,6 +1519,10 @@ function rvy_revision_delete() {
 }
 
 function rvy_revision_bulk_delete() {
+	if (!rvy_get_option('revision_archive_deletion')) {
+		return false;
+	}
+
 	check_admin_referer( 'rvy-revisions' );
 	
 	$redirect = '';

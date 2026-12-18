@@ -447,7 +447,7 @@ class RevisionCreation {
         self::$activeWorkflowInserts[$token] = [
             'post_type' => $data['post_type'],
             'post_status' => $data['post_status'],
-            'post_mime_type' => $data['post_mime_type'],
+            'post_mime_type' => $data['post_mime_type'] ?? '',
         ];
         $data['_rvy_revision_insert_token'] = $token;
 

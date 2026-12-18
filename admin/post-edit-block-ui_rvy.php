@@ -156,7 +156,6 @@ class RVY_PostBlockEditUI {
 
             $args['createRevisionNonce'] = wp_create_nonce('create_revision');
             $args['submitRevisionNonce'] = wp_create_nonce('submit_revision');
-            $args['createScheduledRevisionNonce'] = wp_create_nonce('create_scheduled_revision');
             $args['authorSelectNonce'] = wp_create_nonce('author_select_' . $post->ID);
         }
 

@@ -166,10 +166,37 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 		}
 	}
 
+	/** Build only the scalar filters supported by the two revision queue views. */
+	private static function queue_filters( $input ) {
+		$filters = [];
+		foreach ( ['cat', 'published_post', 'post_author', 'author', 'paged'] as $key ) {
+			if ( isset( $input[$key] ) && is_scalar( $input[$key] ) && ctype_digit( (string) $input[$key] ) ) {
+				$filters[$key] = (int) $input[$key];
+			}
+		}
+
+		foreach ( ['post_type', 'post_status', 'orderby', 'order', 'lang'] as $key ) {
+			if ( isset( $input[$key] ) && is_string( $input[$key] ) ) {
+				$filters[$key] = sanitize_key( $input[$key] );
+			}
+		}
+
+		if ( isset( $input['s'] ) && is_string( $input['s'] ) ) {
+			$filters['s'] = sanitize_text_field( wp_unslash( $input['s'] ) );
+		}
+		if ( isset( $input['m'] ) && is_scalar( $input['m'] )
+			&& preg_match( '/^[0-9]{6}$/D', (string) $input['m'] )
+			&& checkdate( (int) substr( $input['m'], 4 ), 1, (int) substr( $input['m'], 0, 4 ) ) ) {
+			$filters['m'] = (string) $input['m'];
+		}
+
+		return $filters;
+	}
+
 	function do_query( $q = false ) {
 		global $wpdb, $current_user;
-		
-		if ( false === $q ) $q = $_REQUEST;										//phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		$q = self::queue_filters( false === $q ? $_REQUEST : $q ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list filters.
 
 		// === first, query published posts that have any Revisionary revisions ===
 
@@ -274,37 +301,27 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 		$this->published_post_ids_query = $pre_query->request;
 
 		// === now query the revisions ===
-		$qr = $q; 
-
-		unset($qr['post_author']);
-
+		$qr = array_intersect_key( $q, array_flip( ['author', 'cat', 'paged', 'lang', 's'] ) );
 		$qr['post_type'] = $qp['post_type'];
 
 		$permissions_compat_mode = rvy_get_option('permissions_compat_mode');
 
 		$qr['post_status'] = ($permissions_compat_mode) ? rvy_revision_statuses() : rvy_revision_base_statuses();
 
-		if (isset($qr['m']) && strlen($qr['m']) == 6) {
+		if ( isset( $q['m'] ) ) {
+			// Legacy month links opt into the publication date with an explicit scheduled MIME type.
+			$scheduled_month = 'future-revision' === ( $_REQUEST['post_mime_type'] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Read-only exact match against a fixed literal; normalization could change the match.
 			$qr['date_query'] = [
-				'column' => ( ! empty($_REQUEST['post_mime_type']) && 'future-revision' == $_REQUEST['post_mime_type'] ) ? 'post_date' : 'post_modified',  //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				'year' => substr($qr['m'], 0, 4),
-				'month' => substr($qr['m'], 4)
+				'column' => $scheduled_month ? 'post_date' : 'post_modified',
+				'year'   => (int) substr( $q['m'], 0, 4 ),
+				'month'  => (int) substr( $q['m'], 4 ),
 			];
-
-			unset($qr['m']);
 		}
 
-		if ( isset( $q['orderby'] ) && !in_array($q['orderby'], ['post_mime_type', 'post_type'], true) ) {
-			$qr['orderby'] = $q['orderby'];
-		} else {
-			$qr['orderby'] = ( ! empty($_REQUEST['post_mime_type']) && 'future-revision' == $_REQUEST['post_mime_type'] ) ? 'date' : 'modified';			//phpcs:ignore WordPress.Security.NonceVerification.Recommended									
-		}
-
-		if ( isset( $q['order'] ) && !in_array($q['orderby'], ['post_mime_type', 'post_type'], true ) ) {
-			$qr['order'] = $q['order'];
-		} else {
-			$qr['order'] = 'DESC';
-		}
+		$sort_keys = ['title', 'author', 'date', 'modified', 'post_status', 'date_sched', 'published_post', 'post_author'];
+		$qr['orderby'] = in_array( $q['orderby'] ?? '', $sort_keys, true )
+			? $q['orderby'] : ( $this->scheduled_only ? 'date' : 'modified' );
+		$qr['order'] = 'asc' === ( $q['order'] ?? '' ) ? 'ASC' : 'DESC';
 
 		$per_page = "revisions_per_page";
 		$qr['posts_per_page'] = $this->scheduled_only ? -1 : (int) get_user_option( $per_page );
@@ -402,10 +419,6 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 			if (!defined('PUBLISHPRESS_AUTHORS_DISABLE_FILTER_THE_AUTHOR')) {
 				define('PUBLISHPRESS_AUTHORS_DISABLE_FILTER_THE_AUTHOR', true);
 			}
-		}
-
-		if (!$this->scheduled_only && !empty($_REQUEST['s'])) {						//phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$qr['s'] = sanitize_text_field(wp_unslash($_REQUEST['s']));						//phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		}
 
 		$qr = apply_filters('revisionary_queue_vars', $qr);

@@ -215,6 +215,7 @@ function rvy_list_post_revisions( $post_id = 0, $status = '', $args = null ) {
 	$left_checked_done = false;
 	$right_checked_done = false;
 	$can_delete_any = false;
+	$archive_deletion_enabled = rvy_get_option('revision_archive_deletion');
 	
 	// TODO: should this buffer listed revision IDs instead of post ID ?
 	if ( defined('RVY_CONTENT_ROLES') ) {
@@ -290,7 +291,7 @@ function rvy_list_post_revisions( $post_id = 0, $status = '', $args = null ) {
 						$rows .= '<a href="' . esc_url(wp_nonce_url( $link, 'unschedule-revision_' . $revision->ID )) . '" class="rvy-unschedule">' . esc_html__('Unschedule', 'revisionary') . '</a>&nbsp;|&nbsp;';
 					}
 					
-					if ('inherit' == $status) {
+					if ('inherit' == $status && $archive_deletion_enabled) {
 						$link = "admin.php?page=rvy-revisions&amp;action=delete&amp;revision={$revision->ID}";
 
 						$delete_msg = esc_html__( "The revision will be deleted. Are you sure?", 'revisionary' );
@@ -327,7 +328,7 @@ function rvy_list_post_revisions( $post_id = 0, $status = '', $args = null ) {
 			}
 
 
-			if ( $post->ID != $revision->ID 
+			if ( $archive_deletion_enabled && $post->ID != $revision->ID
 			&& ( $can_edit_post || ( ('pending-revision' == $status) && rvy_is_post_author($revision) ) )	// allow submitters to delete their own still-pending revisions
 			) {
 				$rows .= "<td style='text-align:right'><input class='rvy-rev-chk' type='checkbox' name='delete_revisions[]' value='" . esc_attr($revision->ID) . "' aria-label='" . esc_attr__('Select revision for deletion', 'revisionary') . "' /></td>";
@@ -357,6 +358,7 @@ function rvy_list_post_revisions( $post_id = 0, $status = '', $args = null ) {
 	
 	if ( 'form-table' == $format ) : 
 		if ( $count > 1 ) :
+			if ( $can_delete_any ) :
 	?>
 <form action="" method="post">
 <?php
@@ -375,6 +377,7 @@ jQuery(document).ready( function($) {
 });
 /* ]]> */
 </script>
+<?php endif; ?>
 
 <table class="widefat post-revisions" cellspacing="0">
 	<col class="rvy-col1" />
@@ -391,7 +394,11 @@ esc_html_e( 'Modified Date', 'revisionary' );
 	<th scope="col"></th>
 		<th scope="col"><?php echo esc_html__( 'Author', 'revisionary' ); ?></th>
 		<th scope="col" class="action-links"><?php esc_html_e( 'Actions', 'revisionary' ); ?></th>
-	<th scope="col"  style='text-align:right'><input id='rvy-rev-checkall' type='checkbox' name='rvy-rev-checkall' value='' /></th>
+	<th scope="col" style="text-align:right">
+		<?php if ( $can_delete_any ) : ?>
+			<input id="rvy-rev-checkall" type="checkbox" name="rvy-rev-checkall" value="" />
+		<?php endif; ?>
+	</th>
 </tr>
 </thead>
 <tbody>
@@ -413,9 +420,8 @@ echo $rows; 														// phpcs:ignore WordPress.Security.EscapeOutput.Output
 </select>
 	<input type="submit" value="<?php echo esc_attr__('Apply', 'revisionary'); ?>" name="rvy-action" id="rvy-action" class="button-secondary action" />
 </div>
-<?php endif; ?>
-
 </form>
+<?php endif; ?>
 
 <?php
 	   endif; // more than one table row displayed

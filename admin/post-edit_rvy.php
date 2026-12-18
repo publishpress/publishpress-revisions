@@ -159,8 +159,6 @@ class RvyPostEdit {
 
                     $args['createRevisionNonce'] = wp_create_nonce('create_revision');
 
-                    $args['createScheduledRevisionNonce'] = wp_create_nonce('create_scheduled_revision');
-
                     $args['newRevisionDirectLink'] = (rvy_get_option('create_revision_direct_link')) 
                     ? rvy_creation_action_url($post->ID, 'revise')
                     : false;
