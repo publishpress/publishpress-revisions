@@ -1184,7 +1184,13 @@ add_action('rest_api_init', function () {
             $id = absint($request->get_param('id'));
             $alias = absint($request->get_param('post'));
             if (!$id && $alias && rvy_in_revision_workflow($alias)) {
-                return new WP_Error('revisionary_invalid_rest_create', __('A workflow revision cannot be published through a post creation request.', 'revisionary'), ['status' => 403]);
+                // For a new attachment, 'post' identifies its parent rather than a post to publish.
+                $authorized_attachment = ('attachment' === $type->name)
+                    && current_user_can('upload_files') && current_user_can('edit_post', $alias);
+
+                if (!$authorized_attachment) {
+                    return new WP_Error('revisionary_invalid_rest_create', __('A workflow revision cannot be published through a post creation request.', 'revisionary'), ['status' => 403]);
+                }
             }
             if ($id && rvy_in_revision_workflow($id)) {
                 $status = isset($prepared->post_status) ? $prepared->post_status : $request->get_param('status');
