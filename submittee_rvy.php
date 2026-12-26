@@ -13,6 +13,12 @@ class Revisionary_Submittee {
 		} elseif ( ! current_user_can( 'manage_options' ) )
 			 wp_die('');
 
+		// CSRF: verify the settings-form nonce before any option refresh, revision storage
+		// schema sync or CREATE INDEX runs. Previously the nonce was only checked inside the
+		// 'options' topic branch, so a submission with any other topic reached those side
+		// effects without a nonce.
+		check_admin_referer( 'rvy-update-options' );
+
 		if ( $customize_defaults )
 			$sitewide = true;		// default customization is only for per-site options, but is network-wide in terms of DB storage in sitemeta table
 		
