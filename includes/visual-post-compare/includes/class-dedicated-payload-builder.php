@@ -161,16 +161,20 @@ final class Visual_Post_Compare_Dedicated_Payload_Builder {
 
 		// Revisions can share a modified timestamp, so the ID is used as a stable
 		// chronological tie-breaker instead of relying on the limited slider set.
+		// Exclude autosaves from the comparison base, matching latest_revision().
+		$autosave_pattern = $wpdb->esc_like( $parent_id . '-autosave-' ) . '%';
 		$previous_id = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
 				"SELECT ID FROM {$wpdb->posts}
 				WHERE post_type = 'revision'
 				AND post_status = 'inherit'
 				AND post_parent = %d
+				AND post_name NOT LIKE %s
 				AND (post_modified_gmt < %s OR (post_modified_gmt = %s AND ID < %d))
 				ORDER BY post_modified_gmt DESC, ID DESC
 				LIMIT 1",
 				$parent_id,
+				$autosave_pattern,
 				$revision->post_modified_gmt,
 				$revision->post_modified_gmt,
 				$revision->ID
