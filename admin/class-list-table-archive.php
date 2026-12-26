@@ -1126,7 +1126,7 @@ class Revisionary_Archive_List_Table extends WP_List_Table {
 						$item->post_title
 					)
 				),
-				esc_html__($item->post_title),
+				esc_attr( wp_strip_all_tags( $item->post_title ) ),
 				_x( 'Diff', 'revisions', 'revisionary' )
 			);
 		}
