@@ -99,7 +99,7 @@ class PostEditorWorkflowUI {
             $vars['revisionEdits'] = '';
         }
                                                                                                         //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $redirect_arg = ( ! empty($_REQUEST['rvy_redirect']) ) ? "&rvy_redirect=" . esc_url_raw(wp_unslash($_REQUEST['rvy_redirect'])) : '';
+        $redirect_arg = ( ! empty($_REQUEST['rvy_redirect']) ) ? "&rvy_redirect=" . rawurlencode(esc_url_raw(wp_unslash($_REQUEST['rvy_redirect']))) : '';
 
         $draft_obj = get_post_status_object('draft-revision');
         $vars['draftStatusCaption'] = $draft_obj->label;
@@ -232,7 +232,7 @@ class PostEditorWorkflowUI {
             $vars['scheduledRevisionsURL'] = '';
         }
                                                                                                 //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $redirect_arg = ( ! empty($_REQUEST['rvy_redirect']) ) ? "&rvy_redirect=" . esc_url_raw(wp_unslash($_REQUEST['rvy_redirect'])) : '';
+        $redirect_arg = ( ! empty($_REQUEST['rvy_redirect']) ) ? "&rvy_redirect=" . rawurlencode(esc_url_raw(wp_unslash($_REQUEST['rvy_redirect']))) : '';
         $published_post_id = rvy_post_id($post->ID);
 
         $is_block_editor = \PublishPress\Revisions\Utils::isBlockEditorActive($post->post_type);
