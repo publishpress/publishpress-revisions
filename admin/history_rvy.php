@@ -457,6 +457,16 @@ class RevisionaryHistory
             return;
         }
 
+        // CSRF protection. This handler preempts core's get-revision-diffs and reads pending /
+        // scheduled revision content with a looser check than core's edit_post, so require the
+        // revisions nonce. Fall back to core's edit_post capability when the nonce is absent, so
+        // native revision diffs (core's nonce-less flow) still work for users who can edit the post.
+        if ( ! check_ajax_referer( 'revisions-ajax-nonce', 'nonce', false )
+            && ! current_user_can( 'edit_post', $post->ID )
+        ) {
+            wp_send_json_error();
+        }
+
         if (!current_user_can('read_post', $post->ID) || !rvy_can_read_post($post->ID)) {
             wp_send_json_error();
         }
@@ -1453,6 +1463,18 @@ class RevisionaryHistory
         <script type="text/javascript">
         /* <![CDATA[ */
         jQuery(document).ready( function($) {
+            // Attach the revisions nonce to the get-revision-diffs request so the server can
+            // verify it (core's revisions.js does not send one). Protects the handler from CSRF.
+            $.ajaxPrefilter( function( options ) {
+                if ( typeof options.data === 'string'
+                    && options.data.indexOf( 'action=get-revision-diffs' ) !== -1
+                    && options.data.indexOf( 'nonce=' ) === -1
+                    && window._wpRevisionsSettings && _wpRevisionsSettings.nonce
+                ) {
+                    options.data += '&nonce=' + encodeURIComponent( _wpRevisionsSettings.nonce );
+                }
+            } );
+
             var rvyEditURL = '';
             var rvySearchParams = '';
             var rvyRevisionID = '';
