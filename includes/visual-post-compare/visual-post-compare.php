@@ -85,7 +85,10 @@ final class Visual_Post_Compare {
 			// Viewing history follows the page-specific revision permission. Applying
 			// a historical revision still requires parent edit access below.
 			$can_edit = $parent_id && current_user_can( 'edit_post', $parent_id );
-			$can_revise = $parent_id && current_user_can( 'copy_post', $parent_id );
+			// Autosaves hold another user's unsaved edits; revision-creation (copy_post) access is
+			// not sufficient to read them. Require edit_post on the parent, matching
+			// rvy_can_read_native_revision().
+			$can_revise = $parent_id && ! wp_is_post_autosave( $revision ) && current_user_can( 'copy_post', $parent_id );
 			$can_read = $parent_id && self::can_access_comparison_post( $parent_id );
 			$allowed = $can_read && ( $can_edit || $can_revise );
 
